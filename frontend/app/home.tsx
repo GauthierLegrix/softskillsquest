@@ -70,14 +70,14 @@ export default function HomeScreen() {
           />
           <Text style={styles.welcomeTitle}>Bienvenue, {user?.username} !</Text>
           <Text style={styles.welcomeText}>
-            Cr\u00e9e ton personnage pour commencer l'aventure
+            Crée ton personnage pour commencer l'aventure
           </Text>
           <TouchableOpacity
             style={styles.createButton}
             onPress={() => router.push('/create-character')}
           >
             <Ionicons name="add-circle" size={24} color={COLORS.background} />
-            <Text style={styles.createButtonText}>Cr\u00e9er mon personnage</Text>
+            <Text style={styles.createButtonText}>Créer mon personnage</Text>
           </TouchableOpacity>
         </View>
       </SafeAreaView>

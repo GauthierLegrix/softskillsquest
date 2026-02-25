@@ -480,10 +480,13 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS.background,
   },
+  mapContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: HEADER_HEIGHT,
+  },
   mapImage: {
-    position: 'absolute',
-    top: HEADER_HEIGHT, // Position below header
-    left: 0,
     width: MAP_WIDTH,
     height: MAP_HEIGHT,
   },
@@ -494,22 +497,14 @@ const styles = StyleSheet.create({
     right: 0,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'flex-end',
     paddingHorizontal: SPACING.md,
-    paddingTop: 45,
+    paddingTop: 50,
     paddingBottom: SPACING.sm,
     backgroundColor: COLORS.white,
     zIndex: 1000,
     borderBottomWidth: 1,
     borderBottomColor: '#e0e0e0',
-  },
-  logoContainer: {
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  headerLogo: {
-    width: 100,
-    height: 50,
   },
   topButton: {
     width: 40,

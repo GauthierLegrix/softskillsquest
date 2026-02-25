@@ -110,15 +110,15 @@ export default function GameScreen() {
       onStartShouldSetPanResponder: () => true,
       onMoveShouldSetPanResponder: () => true,
       onPanResponderMove: (_, gesture) => {
-        const newX = Math.max(0.05, Math.min(0.95, playerPosRef.current.x + gesture.dx / SCREEN_WIDTH));
-        const newY = Math.max(0.05, Math.min(0.95, playerPosRef.current.y + gesture.dy / SCREEN_HEIGHT));
+        const newX = Math.max(0.05, Math.min(0.95, playerPosRef.current.x + gesture.dx / MAP_WIDTH));
+        const newY = Math.max(0.05, Math.min(0.95, playerPosRef.current.y + gesture.dy / MAP_HEIGHT));
         
         setPlayerPos({ x: newX, y: newY });
         checkNearbyNPCs(newX, newY);
       },
       onPanResponderRelease: (_, gesture) => {
-        const newX = Math.max(0.05, Math.min(0.95, playerPosRef.current.x + gesture.dx / SCREEN_WIDTH));
-        const newY = Math.max(0.05, Math.min(0.95, playerPosRef.current.y + gesture.dy / SCREEN_HEIGHT));
+        const newX = Math.max(0.05, Math.min(0.95, playerPosRef.current.x + gesture.dx / MAP_WIDTH));
+        const newY = Math.max(0.05, Math.min(0.95, playerPosRef.current.y + gesture.dy / MAP_HEIGHT));
         
         playerPosRef.current = { x: newX, y: newY };
         setPlayerPos({ x: newX, y: newY });

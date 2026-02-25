@@ -6,41 +6,46 @@
 ## What's Been Implemented
 
 ### Backend (100% fonctionnel)
-- [x] Authentication JWT (register, login) - Routes: `/api/auth/register`, `/api/auth/login`
+- [x] Authentication JWT (register, login) avec création automatique du profil joueur
 - [x] 12 NPCs avec données complètes
-- [x] 3 Quêtes complètes
+- [x] 3 Quêtes complètes avec système de complétion enrichi
 - [x] Chat NPC avec OpenAI GPT-4o - `/api/npc/chat`
 - [x] Endpoint avatar - `/api/player/avatar`
-- [x] Système de joueur complet
+- [x] Système de joueur complet avec relationships
 
-### Frontend - Dernières modifications (Session actuelle)
+### Frontend - Session actuelle
 
-#### Phase 1 : Nouvelle identité visuelle (COMPLÉTÉE)
-- [x] **Palette de couleurs** appliquée sur toutes les pages
-  - Primary: #feeb17 (Jaune)
-  - Background: #202020 (Noir/Gris foncé)
-  - Accents: pink (#d82887), green (#26a94f), orange (#ef7c19), blue (#108bcc)
-- [x] **Police Montserrat** intégrée via @expo-google-fonts/montserrat
-  - Appliquée sur tous les écrans: welcome, auth, home, game, profile, quests, quest
-  - Variantes utilisées: Light, Regular, Medium, SemiBold, Bold
-- [x] **Écran d'accueil** (welcome.tsx) - Design moderne avec gradient et features
-- [x] **Écrans d'authentification** refactorisés avec nouveau design
-  - login.tsx: Gradient background, boutons arrondis (pill-style), police Montserrat
-  - register.tsx: Même style cohérent, corrigé l'erreur COLORS.textGold
-- [x] **Redirection après login** → Vers `/game` (au lieu de `/home`)
+#### UI/UX Améliorations
+- [x] **Fond blanc** sur toutes les pages (welcome, auth, profile, quests)
+- [x] **Nouveau logo** intégré
+- [x] **Blocs noirs (#202020)** pour les cartes dans profil et quêtes
+- [x] **Contrastes améliorés** - texte blanc/gris sur fond noir, texte noir sur fond blanc
+- [x] **Police Montserrat** sur tous les écrans
 
-#### Fonctionnalités existantes
-- [x] Carte de bureau avec plan uploadé
-- [x] Déplacement par drag du marker joueur (joystick supprimé)
-- [x] Chat modal avec NPCs alimenté par LLM OpenAI
-- [x] Changement d'avatar (caméra + galerie via expo-image-picker)
-- [x] NPCs positionnés sur la carte
-- [x] Système de quêtes fonctionnel
+#### Page Mon Profil
+- [x] **Bouton déconnexion** ajouté
+- [x] **Avatars NPC réels** dans l'onglet Relations (remplace TopDownAvatar)
+- [x] **Section Ressources** cliquable avec partage PDF (mail, SMS, WhatsApp)
+- [x] **Section Badges** cliquable avec modal détails
+- [x] **Modal détails badge** avec XP, quête, compétences
+
+#### Page Quêtes
+- [x] **Modal résultat quête terminée** - XP, level up, compétences, feedback, tips, items, badges
+- [x] **Quêtes terminées cliquables** pour revoir le résultat
+
+#### Page Quest (détails)
+- [x] **Avatars NPC réels** pour quest giver et participants
+- [x] **DialogueBox** avec avatars NPC réels
+- [x] **DebriefModal refait** - fond blanc, couleurs lisibles (vert, violet, orange)
+
+#### Page Bureaux (Game)
+- [x] **Nouvelle carte** (947x1850px) intégrée
+- [x] **Header blanc** avec icônes simples (liste, profil)
+- [x] **Logo retiré** du header
+- [x] **Panneau NPC** fond blanc avec bordure
+- [x] **Fix interaction NPC** - utilise npcsRef pour PanResponder
 
 ## Tâches à venir (Priorité)
-
-### P1 - Navigation directe (FAIT)
-- [x] Après login → écran game directement
 
 ### P2 - Système de carrière Backend
 - [ ] Créer collections MongoDB pour Rôles et Parcours
@@ -58,27 +63,31 @@
 - [ ] Indices contextuels pendant les quêtes
 
 ## Backlog / Futur
+- [ ] **Remplacer les fichiers ressources PDF** par les bons documents
 - [ ] Migrer données hardcodées (NPCs, Quêtes) vers MongoDB
 - [ ] Système de relations joueur/NPC
 - [ ] Synchronisation cloud du progrès
+- [ ] Repositionner les NPCs sur la nouvelle carte des bureaux
 
-## API Endpoints clés
+## API Endpoints
 
 ### Authentication
-- `POST /api/auth/register` - Inscription
+- `POST /api/auth/register` - Inscription (crée automatiquement le profil joueur)
 - `POST /api/auth/login` - Connexion
 
 ### Game
 - `GET /api/quests` - Liste des quêtes
-- `GET /api/npcs` - Liste des NPCs
+- `GET /api/npcs` - Liste des NPCs  
 - `GET /api/player` - Données joueur
 - `POST /api/npc/chat` - Chat avec NPC (LLM)
 - `PUT /api/player/avatar` - Mise à jour avatar
+- `POST /api/quests/{quest_id}/complete` - Compléter une quête
 
 ## 3rd Party Integrations
-- **OpenAI GPT-4o** - Chat NPC intelligent (clé API dans backend/.env)
+- **OpenAI GPT-4o** - Chat NPC intelligent
 - **expo-image-picker** - Upload avatar
-- **expo-linear-gradient** - Effets visuels
+- **expo-sharing** - Partage de documents PDF
+- **expo-file-system** - Téléchargement fichiers
 - **@expo-google-fonts/montserrat** - Police personnalisée
 
 ## Architecture
@@ -87,23 +96,17 @@
 /app
 ├── backend/
 │   ├── .env              # MONGO_URL, DB_NAME, OPENAI_API_KEY, JWT_SECRET
-│   └── server.py         # FastAPI app avec auth, game logic, LLM chat
+│   └── server.py         # FastAPI app
 └── frontend/
-    ├── app/
-    │   ├── (auth)/       # login.tsx, register.tsx
-    │   ├── _layout.tsx   # Layout principal, charge les fonts
-    │   ├── welcome.tsx   # Écran d'accueil
-    │   ├── home.tsx      # Menu principal
-    │   ├── game.tsx      # Écran de jeu (carte + NPCs)
-    │   ├── profile.tsx   # Profil joueur
-    │   ├── quest.tsx     # Détails quête
-    │   └── quests.tsx    # Liste des quêtes
+    ├── app/              # Screens (Expo Router)
     ├── src/
-    │   ├── theme/colors.ts  # Palette et constantes design
-    │   ├── store/        # Zustand store
-    │   └── components/   # Composants réutilisables
+    │   ├── components/   # DialogueBox, DebriefModal, TopDownAvatar, etc.
+    │   ├── theme/        # colors.ts avec COLORS, SPACING, FONTS
+    │   └── store/        # Zustand store
     └── assets/
-        └── images/       # Logo, carte, sprites NPCs
+        ├── images/       # Logo, carte bureaux
+        │   └── npcs/     # 12 sprites NPC
+        └── resources/    # PDFs ressources
 ```
 
 ## Date de mise à jour

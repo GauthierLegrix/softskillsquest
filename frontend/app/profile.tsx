@@ -173,19 +173,16 @@ export default function ProfileScreen() {
     
     setIsSharing(true);
     try {
-      // Download PDF to local cache using new File API
+      // Download PDF to local cache
       const filename = `${selectedResource.name.replace(/\s+/g, '_')}.pdf`;
-      const fileUri = FileSystem.documentDirectory + filename;
+      const fileUri = FileSystem.cacheDirectory + filename;
       
-      // Use createDownloadResumable instead of deprecated downloadAsync
-      const downloadResumable = FileSystem.createDownloadResumable(
+      const downloadResult = await FileSystem.downloadAsync(
         RESOURCE_PDF_URL,
         fileUri
       );
       
-      const downloadResult = await downloadResumable.downloadAsync();
-      
-      if (!downloadResult || !downloadResult.uri) {
+      if (downloadResult.status !== 200) {
         Alert.alert('Erreur', 'Impossible de télécharger le document');
         setIsSharing(false);
         return;

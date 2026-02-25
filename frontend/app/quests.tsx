@@ -342,11 +342,11 @@ const styles = StyleSheet.create({
   questTitle: {
     fontFamily: 'Montserrat_600SemiBold',
     fontSize: FONTS.sizes.md,
-    color: COLORS.textPrimary,
+    color: COLORS.white,
     flex: 1,
   },
   questTitleLocked: {
-    color: COLORS.textSecondary,
+    color: '#808080',
   },
   statusBadge: {
     flexDirection: 'row',
@@ -363,12 +363,12 @@ const styles = StyleSheet.create({
   },
   questSummary: {
     fontSize: FONTS.sizes.sm,
-    color: COLORS.textSecondary,
+    color: '#b0b0b0',
     marginBottom: SPACING.sm,
     lineHeight: 18,
   },
   questSummaryLocked: {
-    color: COLORS.textSecondary,
+    color: '#606060',
   },
   questGiver: {
     flexDirection: 'row',
@@ -377,11 +377,11 @@ const styles = StyleSheet.create({
   },
   questGiverName: {
     fontSize: FONTS.sizes.sm,
-    color: COLORS.info,
+    color: COLORS.primary,
     marginLeft: SPACING.xs,
   },
   questGiverNameLocked: {
-    color: COLORS.textSecondary,
+    color: '#606060',
   },
   tagsContainer: {
     flexDirection: 'row',
@@ -389,19 +389,19 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   tag: {
-    backgroundColor: '#f0f0f0',
+    backgroundColor: '#404040',
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 4,
   },
   tagLocked: {
-    backgroundColor: 'rgba(100, 100, 100, 0.15)',
+    backgroundColor: '#303030',
   },
   tagText: {
     fontSize: FONTS.sizes.xs,
     color: COLORS.primary,
   },
   tagTextLocked: {
-    color: COLORS.textSecondary,
+    color: '#606060',
   },
 });

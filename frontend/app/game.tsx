@@ -182,7 +182,7 @@ export default function GameScreen() {
       {/* Fullscreen Map */}
       <ImageBackground
         source={require('../assets/images/office_map.png')}
-        style={styles.fullscreenMap}
+        style={StyleSheet.absoluteFill}
         resizeMode="cover"
       >
         {/* Top overlay with buttons */}
@@ -217,7 +217,8 @@ export default function GameScreen() {
               style={[
                 styles.npcContainer,
                 {
-                  left: pos.x * SCREEN_WIDTH - 22,
+                  left: `${pos.x * 100}%`,
+                  top: `${pos.y * 100}%`,
                   top: pos.y * SCREEN_HEIGHT - 22,
                 },
                 isNear && styles.npcHighlight,

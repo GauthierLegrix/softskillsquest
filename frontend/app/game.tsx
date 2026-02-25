@@ -442,7 +442,7 @@ export default function GameScreen() {
             )}
           </ScrollView>
 
-          {/* Chat Input */}
+          {/* Chat Input - with safe area padding for iPhone home indicator */}
           <KeyboardAvoidingView
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           >
@@ -465,7 +465,7 @@ export default function GameScreen() {
               </TouchableOpacity>
             </View>
           </KeyboardAvoidingView>
-        </SafeAreaView>
+        </View>
       </Modal>
     </View>
   );

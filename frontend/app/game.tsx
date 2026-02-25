@@ -88,14 +88,21 @@ export default function GameScreen() {
     loadPlayer();
   }, []);
 
-  // Check for nearby NPCs
+  // Ref to store the latest npcs for the PanResponder
+  const npcsRef = useRef(npcs);
+  useEffect(() => {
+    npcsRef.current = npcs;
+  }, [npcs]);
+
+  // Check for nearby NPCs - uses ref to get latest npcs
   const checkNearbyNPCs = useCallback((px: number, py: number) => {
-    const proximityThreshold = 0.10;
+    const proximityThreshold = 0.12; // Slightly larger threshold for easier interaction
+    const currentNpcs = npcsRef.current;
     
     for (const [npcId, pos] of Object.entries(NPC_POSITIONS)) {
       const distance = Math.sqrt(Math.pow(px - pos.x, 2) + Math.pow(py - pos.y, 2));
       if (distance < proximityThreshold) {
-        const npc = npcs.find(n => n.npc_id === npcId);
+        const npc = currentNpcs.find(n => n.npc_id === npcId);
         if (npc) {
           setNearbyNPC(npc);
           return;
@@ -103,7 +110,7 @@ export default function GameScreen() {
       }
     }
     setNearbyNPC(null);
-  }, [npcs]);
+  }, []);
 
   // Player drag responder
   const playerPanResponder = useRef(

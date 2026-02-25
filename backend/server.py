@@ -1115,6 +1115,23 @@ async def update_player_stats(stats_update: Dict[str, int], current_user: dict =
     
     return {"message": "Stats mises à jour", "stats": current_stats}
 
+class AvatarUpdate(BaseModel):
+    avatar_url: str
+
+@api_router.put("/player/avatar")
+async def update_player_avatar(avatar_update: AvatarUpdate, current_user: dict = Depends(get_current_user)):
+    """Update player avatar URL"""
+    player = await db.players.find_one({"user_id": current_user["_id"]})
+    if not player:
+        raise HTTPException(status_code=404, detail="Aucun personnage trouvé")
+    
+    await db.players.update_one(
+        {"_id": player["_id"]},
+        {"$set": {"avatar_url": avatar_update.avatar_url, "updated_at": datetime.utcnow()}}
+    )
+    
+    return {"message": "Avatar mis à jour", "avatar_url": avatar_update.avatar_url}
+
 # ============== NPC ENDPOINTS ==============
 
 @api_router.get("/npcs")

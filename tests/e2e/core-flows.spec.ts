@@ -102,7 +102,8 @@ test.describe('Soft Skills Quest - Core Flows', () => {
       // Check form fields
       await expect(page.getByPlaceholder("Nom d'utilisateur")).toBeVisible();
       await expect(page.getByPlaceholder('Email')).toBeVisible();
-      await expect(page.getByPlaceholder('Mot de passe')).toBeVisible();
+      // Use exact match for password field
+      await expect(page.getByPlaceholder('Mot de passe', { exact: true })).toBeVisible();
       await expect(page.getByPlaceholder('Confirmer le mot de passe')).toBeVisible();
       
       // Check buttons and links
@@ -120,11 +121,11 @@ test.describe('Soft Skills Quest - Core Flows', () => {
       // Fill form with mismatched passwords
       await page.getByPlaceholder("Nom d'utilisateur").fill('testuser123');
       await page.getByPlaceholder('Email').fill('test@example.com');
-      await page.getByPlaceholder('Mot de passe').first().fill('password123');
+      await page.getByPlaceholder('Mot de passe', { exact: true }).fill('password123');
       await page.getByPlaceholder('Confirmer le mot de passe').fill('differentpass');
       
-      // Submit
-      await page.getByRole('button').filter({ hasText: "S'inscrire" }).click({ force: true });
+      // Submit by clicking the button text, not a role
+      await page.locator('div').filter({ hasText: /^S'inscrire$/ }).click({ force: true });
       
       // Should show error
       await expect(page.getByText(/Les mots de passe ne correspondent pas/)).toBeVisible({ timeout: 5000 });

@@ -1404,8 +1404,19 @@ async def complete_quest(quest_id: str, current_user: dict = Depends(get_current
     
     for item in items:
         inventory.append(item)
+    
+    # Enrich badges with quest information
     for badge in badges:
-        player_badges.append(badge)
+        enriched_badge = {
+            **badge,
+            "quest_id": quest_id,
+            "quest_title": quest.get("title", ""),
+            "xp_earned": xp_gain,
+            "skills_touched": quest.get("skills_touched", []),
+            "obtained_at": datetime.utcnow().isoformat(),
+            "next_tip": resolution_state.get("debrief_tips", [None])[0] if resolution_state.get("debrief_tips") else None
+        }
+        player_badges.append(enriched_badge)
     
     # Update quest progress
     quest_progress = player.get("quest_progress", [])

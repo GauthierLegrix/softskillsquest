@@ -135,7 +135,7 @@ export default function CreateCharacterScreen() {
 
           {/* Stats Preview */}
           <View style={styles.statsPreview}>
-            <Text style={styles.sectionLabel}>Stats de d\u00e9part</Text>
+            <Text style={styles.sectionLabel}>Stats de départ</Text>
             <View style={styles.statsGrid}>
               <View style={styles.statItem}>
                 <Ionicons name="chatbubble" size={20} color={COLORS.primary} />
@@ -149,7 +149,7 @@ export default function CreateCharacterScreen() {
               </View>
               <View style={styles.statItem}>
                 <Ionicons name="shield" size={20} color={COLORS.primary} />
-                <Text style={styles.statName}>R\u00e9silience</Text>
+                <Text style={styles.statName}>Résilience</Text>
                 <Text style={styles.statValue}>5</Text>
               </View>
               <View style={styles.statItem}>

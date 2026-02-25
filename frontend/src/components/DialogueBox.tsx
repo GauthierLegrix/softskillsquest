@@ -80,6 +80,7 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({
     const npc = !isPlayer ? getNPC(dialogue.speaker) : null;
     const speakerName = isPlayer ? playerName : (npc?.name || 'Inconnu');
     const speakerColor = isPlayer ? COLORS.primary : (npc?.avatar_color || '#666666');
+    const npcSprite = npc ? NPC_SPRITES[npc.npc_id] : null;
     
     return (
       <TouchableOpacity 
@@ -88,11 +89,15 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({
         activeOpacity={0.9}
       >
         <View style={styles.speakerRow}>
-          <TopDownAvatar 
-            color={speakerColor} 
-            size={40}
-            isPlayer={isPlayer}
-          />
+          {!isPlayer && npcSprite ? (
+            <Image source={npcSprite} style={styles.speakerAvatar} />
+          ) : (
+            <TopDownAvatar 
+              color={speakerColor} 
+              size={40}
+              isPlayer={isPlayer}
+            />
+          )}
           <Text style={[styles.speakerName, { color: speakerColor }]}>
             {speakerName}
           </Text>

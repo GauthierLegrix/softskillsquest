@@ -143,6 +143,12 @@ export default function GameScreen() {
   const [editablePositions, setEditablePositions] = useState<Record<string, { x: number; y: number }>>({});
   const [showCoordinatesPanel, setShowCoordinatesPanel] = useState(false);
 
+  // Challenge state
+  const [activeChallenge, setActiveChallenge] = useState<any>(null);
+  const [challengeTimer, setChallengeTimer] = useState<number | null>(null);
+  const [challengeStatus, setChallengeStatus] = useState<'idle' | 'active' | 'success' | 'failed'>('idle');
+  const challengeTimerRef = useRef<NodeJS.Timeout | null>(null);
+
   // Get NPC positions based on completed quests
   // When Quest N is completed, use positions for Quest N+1
   const currentQuestId = useMemo((): string => {

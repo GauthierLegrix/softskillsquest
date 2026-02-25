@@ -573,7 +573,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: SPACING.md,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.backgroundLight,
+    borderBottomColor: '#404040',
   },
   relationInfo: {
     flex: 1,
@@ -582,11 +582,11 @@ const styles = StyleSheet.create({
   relationName: {
     fontFamily: 'Montserrat_600SemiBold',
     fontSize: FONTS.sizes.lg,
-    color: COLORS.textPrimary,
+    color: COLORS.white,
   },
   relationRole: {
     fontSize: FONTS.sizes.sm,
-    color: COLORS.textSecondary,
+    color: '#b0b0b0',
   },
   relationScoreRow: {
     flexDirection: 'row',
@@ -605,7 +605,7 @@ const styles = StyleSheet.create({
   relationScore: {
     fontSize: FONTS.sizes.md,
     fontWeight: 'bold',
-    color: COLORS.textPrimary,
+    color: COLORS.white,
     marginLeft: SPACING.sm,
   },
   emptyState: {
@@ -614,12 +614,12 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: FONTS.sizes.lg,
-    color: COLORS.textSecondary,
+    color: '#b0b0b0',
     marginTop: SPACING.md,
   },
   emptySubtext: {
     fontSize: FONTS.sizes.sm,
-    color: COLORS.textSecondary,
+    color: '#808080',
     marginTop: 4,
     textAlign: 'center',
   },
@@ -628,7 +628,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: SPACING.md,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.backgroundLight,
+    borderBottomColor: '#404040',
   },
   itemInfo: {
     flex: 1,
@@ -637,7 +637,7 @@ const styles = StyleSheet.create({
   itemName: {
     fontSize: FONTS.sizes.md,
     fontWeight: 'bold',
-    color: COLORS.textPrimary,
+    color: COLORS.white,
   },
   itemDesc: {
     fontSize: FONTS.sizes.sm,

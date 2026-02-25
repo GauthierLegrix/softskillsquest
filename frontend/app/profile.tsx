@@ -6,35 +6,103 @@ import {
   ScrollView,
   TouchableOpacity,
   ActivityIndicator,
+  Image,
+  Alert,
+  Modal,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import * as ImagePicker from 'expo-image-picker';
 import { useGameStore } from '../src/store/gameStore';
 import { TopDownAvatar } from '../src/components/TopDownAvatar';
 import { StatsBar } from '../src/components/StatsBar';
 import { StressMeter } from '../src/components/StressMeter';
 import { COLORS, SPACING, FONTS } from '../src/theme/colors';
+import api from '../src/services/api';
 
 export default function ProfileScreen() {
   const router = useRouter();
   const { player, npcs, loadPlayer, saveGame } = useGameStore();
   const [activeTab, setActiveTab] = useState<'stats' | 'relations' | 'inventory'>('stats');
   const [isSaving, setIsSaving] = useState(false);
+  const [avatarUri, setAvatarUri] = useState<string | null>(null);
+  const [showAvatarModal, setShowAvatarModal] = useState(false);
 
   useEffect(() => {
     loadPlayer();
   }, []);
 
+  // Load avatar from player data
+  useEffect(() => {
+    if (player?.avatar_url) {
+      setAvatarUri(player.avatar_url);
+    }
+  }, [player]);
+
   const handleSave = async () => {
     setIsSaving(true);
     try {
       await saveGame();
-      alert('Partie sauvegardée !');
+      Alert.alert('Succès', 'Partie sauvegardée !');
     } catch (error) {
-      alert('Erreur lors de la sauvegarde');
+      Alert.alert('Erreur', 'Erreur lors de la sauvegarde');
     } finally {
       setIsSaving(false);
+    }
+  };
+
+  // Pick image from gallery
+  const pickImageFromGallery = async () => {
+    const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (status !== 'granted') {
+      Alert.alert('Permission refusée', 'Nous avons besoin de la permission pour accéder à ta galerie.');
+      return;
+    }
+
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ['images'],
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 0.5,
+    });
+
+    if (!result.canceled && result.assets[0]) {
+      setAvatarUri(result.assets[0].uri);
+      setShowAvatarModal(false);
+      // Save to backend
+      await updateAvatar(result.assets[0].uri);
+    }
+  };
+
+  // Take photo with camera
+  const takePhoto = async () => {
+    const { status } = await ImagePicker.requestCameraPermissionsAsync();
+    if (status !== 'granted') {
+      Alert.alert('Permission refusée', 'Nous avons besoin de la permission pour utiliser la caméra.');
+      return;
+    }
+
+    const result = await ImagePicker.launchCameraAsync({
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 0.5,
+    });
+
+    if (!result.canceled && result.assets[0]) {
+      setAvatarUri(result.assets[0].uri);
+      setShowAvatarModal(false);
+      // Save to backend
+      await updateAvatar(result.assets[0].uri);
+    }
+  };
+
+  // Update avatar on backend
+  const updateAvatar = async (uri: string) => {
+    try {
+      await api.put('/player/avatar', { avatar_url: uri });
+    } catch (error) {
+      console.error('Error updating avatar:', error);
     }
   };
 

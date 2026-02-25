@@ -11,10 +11,11 @@ import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useGameStore } from '../src/store/gameStore';
-import { PixelAvatar } from '../src/components/PixelAvatar';
+import { TopDownAvatar } from '../src/components/TopDownAvatar';
 import { DialogueBox } from '../src/components/DialogueBox';
 import { DebriefModal } from '../src/components/DebriefModal';
 import { StressMeter } from '../src/components/StressMeter';
+import { COLORS, SPACING, FONTS } from '../src/theme/colors';
 
 export default function QuestScreen() {
   const router = useRouter();

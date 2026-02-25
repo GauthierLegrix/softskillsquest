@@ -1158,13 +1158,14 @@ async def get_available_quests(current_user: dict = Depends(get_current_user)):
     if not player:
         raise HTTPException(status_code=404, detail="Aucun personnage trouvé")
     
-    # For MVP, return only the first quest
-    return [FIRST_QUEST]
+    # Return all quests
+    return ALL_QUESTS
 
 @api_router.get("/quests/{quest_id}")
 async def get_quest(quest_id: str):
-    if quest_id == FIRST_QUEST["quest_id"]:
-        return FIRST_QUEST
+    quest = get_quest_by_id(quest_id)
+    if quest:
+        return quest
     raise HTTPException(status_code=404, detail="Quête non trouvée")
 
 @api_router.post("/quests/{quest_id}/start")

@@ -444,25 +444,25 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     padding: SPACING.md,
-    borderBottomWidth: 2,
-    borderBottomColor: COLORS.primary,
+    borderBottomWidth: 1,
+    borderBottomColor: '#e0e0e0',
   },
   headerTitle: {
     fontFamily: 'Montserrat_700Bold',
     fontSize: FONTS.sizes.lg,
-    color: COLORS.primary,
+    color: COLORS.dark,
   },
   content: {
     padding: SPACING.md,
   },
   playerCard: {
     flexDirection: 'row',
-    backgroundColor: COLORS.backgroundCard,
+    backgroundColor: COLORS.white,
     borderRadius: 16,
     padding: SPACING.md,
     marginBottom: SPACING.md,
     borderWidth: 1,
-    borderColor: COLORS.primary,
+    borderColor: '#e0e0e0',
   },
   playerInfo: {
     flex: 1,
@@ -471,12 +471,12 @@ const styles = StyleSheet.create({
   playerName: {
     fontFamily: 'Montserrat_700Bold',
     fontSize: FONTS.sizes.xl,
-    color: COLORS.textPrimary,
+    color: COLORS.dark,
   },
   playerLevel: {
     fontFamily: 'Montserrat_600SemiBold',
     fontSize: FONTS.sizes.md,
-    color: COLORS.primary,
+    color: COLORS.blue,
     marginBottom: SPACING.sm,
   },
   xpContainer: {
@@ -486,9 +486,11 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.md,
   },
   metricCard: {
-    backgroundColor: COLORS.backgroundCard,
+    backgroundColor: COLORS.white,
     borderRadius: 12,
     padding: SPACING.md,
+    borderWidth: 1,
+    borderColor: '#e0e0e0',
   },
   reputationSection: {
     marginBottom: SPACING.md,
@@ -496,7 +498,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontFamily: 'Montserrat_700Bold',
     fontSize: FONTS.sizes.lg,
-    color: COLORS.primary,
+    color: COLORS.dark,
     marginBottom: SPACING.md,
   },
   reputationGrid: {
@@ -504,10 +506,12 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   repItem: {
-    backgroundColor: COLORS.backgroundCard,
+    backgroundColor: COLORS.white,
     borderRadius: 12,
     padding: SPACING.md,
     alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#e0e0e0',
     flex: 1,
     marginHorizontal: 4,
   },

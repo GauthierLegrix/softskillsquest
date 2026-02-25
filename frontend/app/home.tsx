@@ -182,7 +182,7 @@ export default function HomeScreen() {
         {/* Logout */}
         <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
           <Ionicons name="log-out" size={20} color={COLORS.error} />
-          <Text style={styles.logoutText}>D\u00e9connexion</Text>
+          <Text style={styles.logoutText}>Déconnexion</Text>
         </TouchableOpacity>
       </ScrollView>
     </SafeAreaView>

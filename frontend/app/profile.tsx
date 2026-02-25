@@ -56,6 +56,10 @@ export default function ProfileScreen() {
   const [showAvatarModal, setShowAvatarModal] = useState(false);
   const [showBadgeModal, setShowBadgeModal] = useState(false);
   const [selectedBadge, setSelectedBadge] = useState<any>(null);
+  const [showPdfModal, setShowPdfModal] = useState(false);
+  const [selectedResource, setSelectedResource] = useState<any>(null);
+  const [isPdfLoading, setIsPdfLoading] = useState(true);
+  const [isSharing, setIsSharing] = useState(false);
 
   useEffect(() => {
     loadPlayer();

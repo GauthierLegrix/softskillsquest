@@ -21,12 +21,25 @@ const NPC_SPRITES: { [key: string]: any } = {
   NPC_EMMA_BIENETRE: require('../../assets/images/npcs/emma_bienetre.png'),
 };
 
+// Player avatar sprites mapping
+const PLAYER_AVATARS: { [key: string]: any } = {
+  'homme_1': require('../../assets/images/player_avatars/homme_1.png'),
+  'homme_2': require('../../assets/images/player_avatars/homme_2.png'),
+  'homme_3': require('../../assets/images/player_avatars/homme_3.png'),
+  'homme_4': require('../../assets/images/player_avatars/homme_4.png'),
+  'femme_1': require('../../assets/images/player_avatars/femme_1.png'),
+  'femme_2': require('../../assets/images/player_avatars/femme_2.png'),
+  'femme_3': require('../../assets/images/player_avatars/femme_3.png'),
+  'femme_4': require('../../assets/images/player_avatars/femme_4.png'),
+};
+
 interface DialogueBoxProps {
   dialogue?: DialogueLine;
   choices?: Choice[];
   prompt?: string;
   npcs: NPC[];
   playerName: string;
+  playerAvatar?: string;
   playerStats?: Record<string, number>;
   playerTalents?: string[];
   onAdvance?: () => void;
@@ -39,6 +52,7 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({
   prompt,
   npcs,
   playerName,
+  playerAvatar,
   playerStats = {},
   playerTalents = [],
   onAdvance,
@@ -74,38 +88,78 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({
     return null;
   };
   
-  // Render dialogue mode
+  // Render dialogue mode - Comic book style
   if (dialogue) {
     const isPlayer = dialogue.speaker === 'PLAYER';
     const npc = !isPlayer ? getNPC(dialogue.speaker) : null;
     const speakerName = isPlayer ? playerName : (npc?.name || 'Inconnu');
-    const speakerColor = isPlayer ? COLORS.primary : (npc?.avatar_color || '#666666');
     const npcSprite = npc ? NPC_SPRITES[npc.npc_id] : null;
+    const playerSprite = playerAvatar ? PLAYER_AVATARS[playerAvatar] : null;
     
     return (
       <TouchableOpacity 
-        style={styles.dialogueContainer} 
+        style={styles.comicContainer} 
         onPress={onAdvance}
         activeOpacity={0.9}
       >
-        <View style={styles.speakerRow}>
-          {!isPlayer && npcSprite ? (
-            <Image source={npcSprite} style={styles.speakerAvatar} />
-          ) : (
-            <TopDownAvatar 
-              color={speakerColor} 
-              size={40}
-              isPlayer={isPlayer}
-            />
-          )}
-          <Text style={[styles.speakerName, { color: speakerColor }]}>
-            {speakerName}
-          </Text>
-        </View>
-        <Text style={styles.dialogueText}>{dialogue.text}</Text>
-        <View style={styles.continueHint}>
-          <Ionicons name="chevron-forward" size={16} color={COLORS.primary} />
-          <Text style={styles.continueText}>Toucher pour continuer</Text>
+        {/* Comic style speech bubble */}
+        <View style={[
+          styles.speechBubbleWrapper,
+          isPlayer ? styles.playerBubbleWrapper : styles.npcBubbleWrapper
+        ]}>
+          {/* Avatar */}
+          <View style={[
+            styles.avatarContainer,
+            isPlayer ? styles.avatarRight : styles.avatarLeft
+          ]}>
+            {isPlayer ? (
+              playerSprite ? (
+                <Image source={playerSprite} style={styles.avatarImage} />
+              ) : (
+                <TopDownAvatar color={COLORS.primary} size={56} isPlayer />
+              )
+            ) : (
+              npcSprite ? (
+                <Image source={npcSprite} style={styles.avatarImage} />
+              ) : (
+                <TopDownAvatar color={npc?.avatar_color || '#666'} size={56} />
+              )
+            )}
+          </View>
+          
+          {/* Speech Bubble */}
+          <View style={[
+            styles.speechBubble,
+            isPlayer ? styles.playerBubble : styles.npcBubble
+          ]}>
+            {/* Bubble tail/pointer */}
+            <View style={[
+              styles.bubbleTail,
+              isPlayer ? styles.tailRight : styles.tailLeft
+            ]} />
+            
+            {/* Speaker name */}
+            <Text style={[
+              styles.speakerName,
+              isPlayer ? styles.playerName : styles.npcName
+            ]}>
+              {speakerName}
+            </Text>
+            
+            {/* Dialogue text */}
+            <Text style={styles.dialogueText}>{dialogue.text}</Text>
+            
+            {/* Continue hint */}
+            <View style={styles.continueHint}>
+              <Ionicons name="chevron-forward" size={14} color={isPlayer ? COLORS.primary : '#666'} />
+              <Text style={[
+                styles.continueText,
+                { color: isPlayer ? COLORS.primary : '#666' }
+              ]}>
+                Toucher pour continuer
+              </Text>
+            </View>
+          </View>
         </View>
       </TouchableOpacity>
     );
@@ -158,56 +212,133 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({
 };
 
 const styles = StyleSheet.create({
-  dialogueContainer: {
-    backgroundColor: COLORS.backgroundCard,
-    borderRadius: 12,
-    padding: SPACING.md,
-    borderWidth: 2,
-    borderColor: COLORS.primary,
+  // Comic book style container
+  comicContainer: {
+    width: '100%',
   },
-  speakerRow: {
+  speechBubbleWrapper: {
     flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: SPACING.md,
+    alignItems: 'flex-end',
+    paddingHorizontal: SPACING.sm,
   },
-  speakerAvatar: {
-    width: 40,
-    height: 40,
+  npcBubbleWrapper: {
+    flexDirection: 'row',
+  },
+  playerBubbleWrapper: {
+    flexDirection: 'row-reverse',
+  },
+  
+  // Avatar styles
+  avatarContainer: {
+    marginBottom: 8,
+  },
+  avatarLeft: {
+    marginRight: -8,
+    zIndex: 1,
+  },
+  avatarRight: {
+    marginLeft: -8,
+    zIndex: 1,
+  },
+  avatarImage: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    borderWidth: 3,
+    borderColor: COLORS.white,
+  },
+  
+  // Speech bubble styles
+  speechBubble: {
+    flex: 1,
     borderRadius: 20,
+    padding: SPACING.md,
+    paddingTop: SPACING.sm,
+    minHeight: 80,
+    position: 'relative',
   },
+  npcBubble: {
+    backgroundColor: COLORS.white,
+    borderWidth: 3,
+    borderColor: '#333',
+    marginLeft: 12,
+    borderBottomLeftRadius: 8,
+  },
+  playerBubble: {
+    backgroundColor: '#E8F5E9',
+    borderWidth: 3,
+    borderColor: COLORS.primary,
+    marginRight: 12,
+    borderBottomRightRadius: 8,
+  },
+  
+  // Bubble tail (pointer)
+  bubbleTail: {
+    position: 'absolute',
+    bottom: 12,
+    width: 0,
+    height: 0,
+    borderStyle: 'solid',
+  },
+  tailLeft: {
+    left: -15,
+    borderWidth: 10,
+    borderColor: 'transparent',
+    borderRightColor: '#333',
+    borderLeftWidth: 0,
+  },
+  tailRight: {
+    right: -15,
+    borderWidth: 10,
+    borderColor: 'transparent',
+    borderLeftColor: COLORS.primary,
+    borderRightWidth: 0,
+  },
+  
+  // Text styles
   speakerName: {
-    fontSize: FONTS.sizes.lg,
-    fontWeight: 'bold',
-    marginLeft: SPACING.md,
+    fontFamily: 'Montserrat_700Bold',
+    fontSize: FONTS.sizes.md,
+    marginBottom: SPACING.xs,
+  },
+  npcName: {
+    color: '#333',
+  },
+  playerName: {
+    color: COLORS.primary,
+    textAlign: 'right',
   },
   dialogueText: {
-    fontSize: FONTS.sizes.lg,
-    color: COLORS.textPrimary,
-    lineHeight: 24,
+    fontFamily: 'Montserrat_400Regular',
+    fontSize: FONTS.sizes.md,
+    color: '#222',
+    lineHeight: 22,
   },
   continueHint: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'flex-end',
-    marginTop: SPACING.md,
+    marginTop: SPACING.sm,
   },
   continueText: {
-    fontSize: FONTS.sizes.sm,
-    color: COLORS.primary,
+    fontFamily: 'Montserrat_400Regular',
+    fontSize: FONTS.sizes.xs,
     marginLeft: 4,
   },
+  
+  // Choice mode styles
   choiceContainer: {
-    backgroundColor: COLORS.backgroundCard,
-    borderRadius: 12,
+    backgroundColor: COLORS.white,
+    borderRadius: 16,
     padding: SPACING.md,
-    borderWidth: 2,
-    borderColor: COLORS.primary,
+    borderWidth: 3,
+    borderColor: '#333',
     maxHeight: 400,
   },
   promptText: {
+    fontFamily: 'Montserrat_700Bold',
     fontSize: FONTS.sizes.lg,
-    color: COLORS.primary,
-    fontWeight: 'bold',
+    color: '#333',
     marginBottom: SPACING.md,
     textAlign: 'center',
   },
@@ -215,20 +346,20 @@ const styles = StyleSheet.create({
     maxHeight: 320,
   },
   choiceButton: {
-    backgroundColor: COLORS.backgroundLight,
-    borderRadius: 8,
+    backgroundColor: '#f5f5f5',
+    borderRadius: 12,
     padding: 14,
     marginBottom: 10,
     borderWidth: 2,
-    borderColor: COLORS.primary,
+    borderColor: '#333',
   },
   choiceButtonLocked: {
-    borderColor: COLORS.textSecondary,
+    borderColor: '#999',
     opacity: 0.6,
   },
   conditionBadge: {
+    fontFamily: 'Montserrat_600SemiBold',
     fontSize: FONTS.sizes.xs,
-    fontWeight: 'bold',
     marginBottom: 6,
   },
   conditionMet: {
@@ -238,11 +369,12 @@ const styles = StyleSheet.create({
     color: COLORS.error,
   },
   choiceText: {
+    fontFamily: 'Montserrat_400Regular',
     fontSize: FONTS.sizes.md,
-    color: COLORS.textPrimary,
+    color: '#222',
     lineHeight: 20,
   },
   choiceTextLocked: {
-    color: COLORS.textSecondary,
+    color: '#888',
   },
 });

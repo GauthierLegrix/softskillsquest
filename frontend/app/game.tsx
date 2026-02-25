@@ -188,6 +188,154 @@ export default function GameScreen() {
     loadPlayer();
   }, []);
 
+  // Challenge detection - Check if a challenge should start when quests are completed
+  useEffect(() => {
+    const checkAndStartChallenge = async () => {
+      if (!player?.quest_progress || activeChallenge || challengeStatus !== 'idle') return;
+      
+      const completedQuests = player.quest_progress
+        .filter(qp => qp.status === 'completed')
+        .map(qp => qp.quest_id);
+      
+      // Check challenge progress to see if already done
+      const challengeProgress = player.challenge_progress || [];
+      
+      // Challenge 1: Quest 1 completed -> Sprint to Manager
+      if (completedQuests.includes('Q001_REUNION_TENDUE')) {
+        const ch1Progress = challengeProgress.find((cp: any) => cp.challenge_id === 'CH001_SPRINT_MANAGER');
+        if (!ch1Progress || (ch1Progress.status !== 'completed' && ch1Progress.status !== 'failed')) {
+          // Start Challenge 1
+          console.log('Starting Challenge 1: Sprint to Manager');
+          setActiveChallenge({
+            challenge_id: 'CH001_SPRINT_MANAGER',
+            title: 'Sprint vers le Manager',
+            type: 'timer',
+            time_limit: 8,
+            target_npc_id: 'NPC_SARAH_MANAGER',
+            target_name: 'Sarah (Manager)'
+          });
+          setChallengeTimer(8);
+          setChallengeStatus('active');
+          
+          // Start the API call
+          try {
+            await api.post('/challenges/CH001_SPRINT_MANAGER/start');
+          } catch (e) {
+            console.log('Challenge already started or error:', e);
+          }
+          return;
+        }
+      }
+      
+      // Challenge 2: Quest 2 completed -> Negotiate with Finance
+      if (completedQuests.includes('Q002_DEADLINE_IMPOSSIBLE')) {
+        const ch2Progress = challengeProgress.find((cp: any) => cp.challenge_id === 'CH002_NEGOCIATION_PLV');
+        if (!ch2Progress || (ch2Progress.status !== 'completed' && ch2Progress.status !== 'failed')) {
+          // Start Challenge 2 (conversation-based, no timer)
+          console.log('Starting Challenge 2: Negotiate PLV');
+          setActiveChallenge({
+            challenge_id: 'CH002_NEGOCIATION_PLV',
+            title: 'Négociation PLV',
+            type: 'conversation',
+            target_npc_id: 'NPC_ANTOINE_FINANCE',
+            target_name: 'Antoine (Contrôle financier)',
+            min_messages: 3,
+            success_keyword: 'je valide'
+          });
+          setChallengeStatus('active');
+          
+          try {
+            await api.post('/challenges/CH002_NEGOCIATION_PLV/start');
+          } catch (e) {
+            console.log('Challenge already started or error:', e);
+          }
+          return;
+        }
+      }
+    };
+    
+    checkAndStartChallenge();
+  }, [player?.quest_progress, player?.challenge_progress, activeChallenge, challengeStatus]);
+
+  // Timer countdown for Challenge 1
+  useEffect(() => {
+    if (challengeStatus === 'active' && activeChallenge?.type === 'timer' && challengeTimer !== null) {
+      if (challengeTimer <= 0) {
+        // Time's up - fail the challenge
+        handleChallengeFailure();
+        return;
+      }
+      
+      challengeTimerRef.current = setTimeout(() => {
+        setChallengeTimer(prev => (prev !== null ? prev - 1 : null));
+      }, 1000);
+      
+      return () => {
+        if (challengeTimerRef.current) {
+          clearTimeout(challengeTimerRef.current);
+        }
+      };
+    }
+  }, [challengeTimer, challengeStatus, activeChallenge]);
+
+  // Check if player reached target NPC for timer challenge
+  useEffect(() => {
+    if (challengeStatus === 'active' && activeChallenge?.type === 'timer' && nearbyNPC) {
+      if (nearbyNPC.npc_id === activeChallenge.target_npc_id) {
+        // Success! Player reached the target in time
+        handleChallengeSuccess();
+      }
+    }
+  }, [nearbyNPC, challengeStatus, activeChallenge]);
+
+  // Handle challenge success
+  const handleChallengeSuccess = async () => {
+    if (challengeTimerRef.current) {
+      clearTimeout(challengeTimerRef.current);
+    }
+    setChallengeStatus('success');
+    
+    try {
+      const response = await api.post(`/challenges/${activeChallenge.challenge_id}/complete`);
+      Alert.alert(
+        '🎉 Défi réussi !',
+        `+${response.data.xp_gained} XP\n${Object.entries(response.data.stats_gained).map(([k, v]) => `+${v} ${k}`).join('\n')}`,
+        [{ text: 'Super !', onPress: () => {
+          setActiveChallenge(null);
+          setChallengeTimer(null);
+          setChallengeStatus('idle');
+          loadPlayer(); // Reload player to update stats
+        }}]
+      );
+    } catch (e) {
+      console.error('Error completing challenge:', e);
+    }
+  };
+
+  // Handle challenge failure
+  const handleChallengeFailure = async () => {
+    if (challengeTimerRef.current) {
+      clearTimeout(challengeTimerRef.current);
+    }
+    setChallengeStatus('failed');
+    
+    try {
+      const response = await api.post(`/challenges/${activeChallenge.challenge_id}/fail`);
+      Alert.alert(
+        '😔 Défi échoué',
+        `${Object.entries(response.data.stats_lost).map(([k, v]) => `${v} ${k}`).join('\n')}`,
+        [{ text: 'OK', onPress: () => {
+          setActiveChallenge(null);
+          setChallengeTimer(null);
+          setChallengeStatus('idle');
+          loadPlayer();
+        }}]
+      );
+    } catch (e) {
+      console.error('Error failing challenge:', e);
+    }
+  };
+
   // Initialize editable positions when entering editor mode
   useEffect(() => {
     if (editorMode) {

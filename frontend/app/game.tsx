@@ -484,11 +484,10 @@ const styles = StyleSheet.create({
   },
   mapImage: {
     position: 'absolute',
-    top: '50%',
+    top: MAP_TOP,
     left: 0,
     width: MAP_WIDTH,
     height: MAP_HEIGHT,
-    marginTop: -MAP_HEIGHT / 2 + HEADER_HEIGHT / 2,
   },
   topOverlay: {
     position: 'absolute',

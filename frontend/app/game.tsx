@@ -880,8 +880,8 @@ const styles = StyleSheet.create({
     paddingTop: SPACING.md,
     paddingBottom: 34, // Safe area for iPhone home indicator
     borderTopWidth: 1,
-    borderTopColor: COLORS.backgroundLight,
-    backgroundColor: COLORS.backgroundCard,
+    borderTopColor: '#e0e0e0',
+    backgroundColor: COLORS.white,
   },
   chatInput: {
     flex: 1,

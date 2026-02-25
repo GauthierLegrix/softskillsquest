@@ -103,7 +103,7 @@ export default function QuestScreen() {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color="#4CAF50" />
+          <ActivityIndicator size="large" color={COLORS.primary} />
           <Text style={styles.loadingText}>Chargement de la quête...</Text>
         </View>
       </SafeAreaView>
@@ -119,13 +119,13 @@ export default function QuestScreen() {
         <ScrollView contentContainerStyle={styles.introContent}>
           {/* Back button */}
           <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
-            <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
+            <Ionicons name="arrow-back" size={24} color={COLORS.primary} />
           </TouchableOpacity>
 
           {/* Quest header */}
           <View style={styles.questHeader}>
             <View style={styles.questBadge}>
-              <Ionicons name="flag" size={32} color="#FFD700" />
+              <Ionicons name="flag" size={32} color={COLORS.primary} />
             </View>
             <Text style={styles.questTitle}>{currentQuest.title}</Text>
             <Text style={styles.questChapter}>Chapitre {currentQuest.chapter}</Text>
@@ -134,7 +134,7 @@ export default function QuestScreen() {
           {/* Quest giver */}
           {questGiver && (
             <View style={styles.questGiverCard}>
-              <PixelAvatar color={questGiver.avatar_color} size={56} />
+              <TopDownAvatar color={questGiver.avatar_color} size={56} />
               <View style={styles.questGiverInfo}>
                 <Text style={styles.questGiverLabel}>Donnée par</Text>
                 <Text style={styles.questGiverName}>{questGiver.name}</Text>

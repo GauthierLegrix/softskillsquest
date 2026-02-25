@@ -92,6 +92,21 @@ class QuestProgress(BaseModel):
     choices_made: List[str] = []
     completed_at: Optional[datetime] = None
 
+# Challenge Models
+class ChallengeReward(BaseModel):
+    xp: int = 0
+    stats: Dict[str, int] = {}  # e.g., {"influence": 5, "adaptabilite": 5}
+
+class ChallengePenalty(BaseModel):
+    stats: Dict[str, int] = {}  # e.g., {"influence": -5}
+
+class ChallengeProgress(BaseModel):
+    challenge_id: str
+    status: str = "locked"  # locked, available, in_progress, completed, failed
+    started_at: Optional[datetime] = None
+    completed_at: Optional[datetime] = None
+    messages_sent: int = 0  # For conversation challenges
+
 class PlayerCreate(BaseModel):
     avatar_name: str
 

@@ -179,47 +179,48 @@ export default function GameScreen() {
 
   return (
     <View style={styles.container}>
-      {/* Fullscreen Map */}
-      <ImageBackground
+      {/* Fullscreen Map Background */}
+      <Image
         source={require('../assets/images/office_map.png')}
-        style={StyleSheet.absoluteFill}
+        style={styles.mapImage}
         resizeMode="cover"
-      >
-        {/* Top overlay with buttons */}
-        <View style={styles.topOverlay}>
-          <TouchableOpacity style={styles.topButton} onPress={() => router.back()}>
-            <Ionicons name="arrow-back" size={22} color={COLORS.textPrimary} />
-          </TouchableOpacity>
-          
-          <View style={styles.topCenter}>
-            <Text style={styles.topTitle}>NOVA Corp</Text>
-            <Text style={styles.topSubtitle}>Jour {player?.current_day || 1}</Text>
-          </View>
-          
-          <View style={styles.topRight}>
-            <TouchableOpacity style={styles.topButton} onPress={() => router.push('/quests')}>
-              <Ionicons name="flag" size={22} color={COLORS.warning} />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.topButton} onPress={() => router.push('/profile')}>
-              <Ionicons name="stats-chart" size={22} color={COLORS.info} />
-            </TouchableOpacity>
-          </View>
+      />
+      
+      {/* Top overlay with buttons */}
+      <View style={styles.topOverlay}>
+        <TouchableOpacity style={styles.topButton} onPress={() => router.back()}>
+          <Ionicons name="arrow-back" size={22} color={COLORS.textPrimary} />
+        </TouchableOpacity>
+        
+        <View style={styles.topCenter}>
+          <Text style={styles.topTitle}>NOVA Corp</Text>
+          <Text style={styles.topSubtitle}>Jour {player?.current_day || 1}</Text>
         </View>
+        
+        <View style={styles.topRight}>
+          <TouchableOpacity style={styles.topButton} onPress={() => router.push('/quests')}>
+            <Ionicons name="flag" size={22} color={COLORS.warning} />
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.topButton} onPress={() => router.push('/profile')}>
+            <Ionicons name="stats-chart" size={22} color={COLORS.info} />
+          </TouchableOpacity>
+        </View>
+      </View>
 
-        {/* NPCs */}
-        {Object.entries(NPC_POSITIONS).map(([npcId, pos]) => {
-          const sprite = NPC_SPRITES[npcId];
-          const isNear = nearbyNPC?.npc_id === npcId;
-          
-          return (
-            <TouchableOpacity
-              key={npcId}
-              style={[
-                styles.npcContainer,
-                {
-                  left: `${pos.x * 100}%`,
-                  top: `${pos.y * 100}%`,
-                  transform: [{ translateX: -22 }, { translateY: -22 }],
+      {/* NPCs */}
+      {Object.entries(NPC_POSITIONS).map(([npcId, pos]) => {
+        const sprite = NPC_SPRITES[npcId];
+        const isNear = nearbyNPC?.npc_id === npcId;
+        
+        return (
+          <TouchableOpacity
+            key={npcId}
+            style={[
+              styles.npcContainer,
+              {
+                left: `${pos.x * 100}%`,
+                top: `${pos.y * 100}%`,
+                transform: [{ translateX: -22 }, { translateY: -22 }],
                   top: pos.y * SCREEN_HEIGHT - 22,
                 },
                 isNear && styles.npcHighlight,

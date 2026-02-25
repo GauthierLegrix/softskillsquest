@@ -392,6 +392,12 @@ export default function ProfileScreen() {
             )}
           </View>
         )}
+
+        {/* Logout Button */}
+        <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
+          <Ionicons name="log-out-outline" size={22} color={COLORS.error} />
+          <Text style={styles.logoutText}>Déconnexion</Text>
+        </TouchableOpacity>
       </ScrollView>
 
       {/* Avatar Change Modal */}

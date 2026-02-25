@@ -137,21 +137,37 @@ export default function GameScreen() {
   const [isSending, setIsSending] = useState(false);
   const chatScrollRef = useRef<ScrollView>(null);
 
-  // Get current active quest ID from player progress
-  const currentQuestId = useMemo((): string | null => {
-    if (!player?.quest_progress) return null;
-    const activeQuest = player.quest_progress.find(qp => qp.status === 'in_progress');
-    console.log('Active quest:', activeQuest?.quest_id || 'none');
-    return activeQuest?.quest_id || null;
+  // Get NPC positions based on completed quests
+  // When Quest N is completed, use positions for Quest N+1
+  const currentQuestId = useMemo((): string => {
+    if (!player?.quest_progress) return 'Q001_REUNION_TENDUE';
+    
+    const completedQuests = player.quest_progress.filter(qp => qp.status === 'completed');
+    const completedQuestIds = completedQuests.map(qp => qp.quest_id);
+    
+    console.log('Completed quests:', completedQuestIds);
+    
+    // Check which quest positions to use based on completed quests
+    if (completedQuestIds.includes('Q002_DEADLINE_IMPOSSIBLE')) {
+      // Quest 2 completed -> use Quest 3 positions
+      console.log('Using Quest 3 positions');
+      return 'Q003_CONFLIT_EQUIPE';
+    } else if (completedQuestIds.includes('Q001_REUNION_TENDUE')) {
+      // Quest 1 completed -> use Quest 2 positions
+      console.log('Using Quest 2 positions');
+      return 'Q002_DEADLINE_IMPOSSIBLE';
+    } else {
+      // No quest completed -> use Quest 1 positions
+      console.log('Using Quest 1 positions');
+      return 'Q001_REUNION_TENDUE';
+    }
   }, [player?.quest_progress]);
 
   // Get NPC positions based on current quest
   const npcPositions = useMemo((): Record<string, { x: number; y: number; room: string }> => {
-    if (currentQuestId && NPC_POSITIONS_BY_QUEST[currentQuestId]) {
-      console.log('Using positions for quest:', currentQuestId);
+    if (NPC_POSITIONS_BY_QUEST[currentQuestId]) {
       return NPC_POSITIONS_BY_QUEST[currentQuestId];
     }
-    console.log('Using default positions (Quest 1)');
     return DEFAULT_NPC_POSITIONS;
   }, [currentQuestId]);
 

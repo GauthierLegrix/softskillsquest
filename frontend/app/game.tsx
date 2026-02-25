@@ -30,10 +30,10 @@ const MAP_ASPECT_RATIO = 947 / 1393; // ~0.68
 const MAP_WIDTH = SCREEN_WIDTH;
 const MAP_HEIGHT = MAP_WIDTH / MAP_ASPECT_RATIO;
 const HEADER_HEIGHT = 95; // Height of the top overlay including safe area
+const BOTTOM_PANEL_HEIGHT = 120; // Space reserved for the NPC info panel
 
-// Calculate vertical offset to center the map
-const AVAILABLE_HEIGHT = SCREEN_HEIGHT - HEADER_HEIGHT;
-const MAP_TOP = HEADER_HEIGHT + (AVAILABLE_HEIGHT - MAP_HEIGHT) / 2;
+// Position map just below header, leaving space for bottom panel
+const MAP_TOP = HEADER_HEIGHT;
 
 // NPC sprite mapping
 const NPC_SPRITES: Record<string, any> = {

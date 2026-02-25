@@ -329,9 +329,12 @@ NPCS = [
     }
 ]
 
-# ============== FIRST QUEST DATA ==============
+# ============== QUEST DATA ==============
 
-FIRST_QUEST = {
+# List to store all quests
+ALL_QUESTS = []
+
+QUEST_001 = {
     "quest_id": "Q001_REUNION_TENDUE",
     "version": "1.0.0",
     "title": "La réunion tendue",

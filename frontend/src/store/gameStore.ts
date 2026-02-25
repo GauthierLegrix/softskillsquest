@@ -14,7 +14,8 @@ interface GameState {
   // NPCs
   npcs: NPC[];
   
-  // Current Quest
+  // Quests
+  availableQuests: Quest[];
   currentQuest: Quest | null;
   currentQuestState: QuestState | null;
   questDialogueIndex: number;
@@ -37,6 +38,7 @@ interface GameState {
   loadNPCs: () => Promise<void>;
   getNPCById: (npcId: string) => NPC | undefined;
   
+  loadAvailableQuests: () => Promise<void>;
   loadQuest: (questId: string) => Promise<void>;
   startQuest: (questId: string) => Promise<void>;
   advanceDialogue: () => void;

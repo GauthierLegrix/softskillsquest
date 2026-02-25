@@ -82,7 +82,7 @@ export const DebriefModal: React.FC<DebriefModalProps> = ({
             {data.items_received?.length > 0 && (
               <View style={styles.section}>
                 <Text style={styles.sectionTitle}>
-                  <Ionicons name="cube" size={18} color="#9C27B0" /> Objets re\u00e7us
+                  <Ionicons name="cube" size={18} color="#9C27B0" /> Objets reçus
                 </Text>
                 {data.items_received.map((item: any, index: number) => (
                   <View key={index} style={styles.itemRow}>

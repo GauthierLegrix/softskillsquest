@@ -41,7 +41,7 @@ export default function ProfileScreen() {
   if (!player) {
     return (
       <SafeAreaView style={styles.container}>
-        <ActivityIndicator size="large" color="#4CAF50" />
+        <ActivityIndicator size="large" color={COLORS.primary} />
       </SafeAreaView>
     );
   }
@@ -49,11 +49,11 @@ export default function ProfileScreen() {
   const getNPCById = (npcId: string) => npcs.find(n => n.npc_id === npcId);
 
   const getRelationColor = (score: number) => {
-    if (score >= 50) return '#4CAF50';
+    if (score >= 50) return COLORS.success;
     if (score >= 20) return '#8BC34A';
-    if (score >= -19) return '#FFC107';
+    if (score >= -19) return COLORS.warning;
     if (score >= -49) return '#FF9800';
-    return '#F44336';
+    return COLORS.error;
   };
 
   const getRelationLabel = (score: number) => {
@@ -77,14 +77,14 @@ export default function ProfileScreen() {
   };
 
   const statColors: Record<string, string> = {
-    communication: '#4CAF50',
-    leadership: '#FFD700',
-    resilience: '#2196F3',
-    influence: '#FF9800',
+    communication: COLORS.primary,
+    leadership: COLORS.primary,
+    resilience: COLORS.info,
+    influence: COLORS.warning,
     organisation: '#9C27B0',
     relationnel: '#E91E63',
-    analyse: '#00BCD4',
-    adaptabilite: '#8BC34A',
+    analyse: COLORS.info,
+    adaptabilite: COLORS.success,
   };
 
   return (
@@ -92,14 +92,14 @@ export default function ProfileScreen() {
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()}>
-          <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
+          <Ionicons name="arrow-back" size={24} color={COLORS.primary} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Mon Profil</Text>
         <TouchableOpacity onPress={handleSave} disabled={isSaving}>
           {isSaving ? (
-            <ActivityIndicator size="small" color="#4CAF50" />
+            <ActivityIndicator size="small" color={COLORS.primary} />
           ) : (
-            <Ionicons name="save" size={24} color="#4CAF50" />
+            <Ionicons name="save" size={24} color={COLORS.primary} />
           )}
         </TouchableOpacity>
       </View>
@@ -107,7 +107,7 @@ export default function ProfileScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         {/* Player Card */}
         <View style={styles.playerCard}>
-          <PixelAvatar color="#4CAF50" size={80} />
+          <TopDownAvatar color={COLORS.primary} size={80} isPlayer />
           <View style={styles.playerInfo}>
             <Text style={styles.playerName}>{player.avatar_name}</Text>
             <Text style={styles.playerLevel}>Niveau {player.level}</Text>
@@ -116,7 +116,7 @@ export default function ProfileScreen() {
                 label="XP"
                 value={player.xp}
                 maxValue={player.xp_to_next_level}
-                color="#FFD700"
+                color={COLORS.primary}
               />
             </View>
           </View>

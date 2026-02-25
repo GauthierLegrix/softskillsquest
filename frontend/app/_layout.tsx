@@ -1,48 +1,62 @@
-import React, { useEffect } from 'react';
-import { Stack, useRouter, useSegments } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import { useGameStore } from '../src/store/gameStore';
+import React, { useEffect, useState } from 'react';
 import { View, ActivityIndicator, StyleSheet } from 'react-native';
+import { Stack, useRouter, useSegments } from 'expo-router';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { useFonts, Montserrat_300Light, Montserrat_400Regular, Montserrat_500Medium, Montserrat_600SemiBold, Montserrat_700Bold } from '@expo-google-fonts/montserrat';
+import { useGameStore } from '../src/store/gameStore';
+import { COLORS } from '../src/theme/colors';
 
 export default function RootLayout() {
-  const router = useRouter();
-  const segments = useSegments();
   const { isAuthenticated, isLoading, checkAuth } = useGameStore();
+  const segments = useSegments();
+  const router = useRouter();
+
+  // Load Montserrat fonts
+  const [fontsLoaded] = useFonts({
+    Montserrat_300Light,
+    Montserrat_400Regular,
+    Montserrat_500Medium,
+    Montserrat_600SemiBold,
+    Montserrat_700Bold,
+  });
 
   useEffect(() => {
     checkAuth();
   }, []);
 
   useEffect(() => {
-    if (isLoading) return;
+    if (isLoading || !fontsLoaded) return;
 
     const inAuthGroup = segments[0] === '(auth)';
+    const inWelcome = segments[0] === 'welcome';
 
-    if (!isAuthenticated && !inAuthGroup) {
-      router.replace('/(auth)/login');
-    } else if (isAuthenticated && inAuthGroup) {
-      router.replace('/home');
+    if (!isAuthenticated && !inAuthGroup && !inWelcome) {
+      // Redirect to welcome page if not authenticated
+      router.replace('/welcome');
+    } else if (isAuthenticated && (inAuthGroup || inWelcome)) {
+      // Redirect to game if authenticated (directly to game screen)
+      router.replace('/game');
     }
-  }, [isAuthenticated, segments, isLoading]);
+  }, [isAuthenticated, isLoading, segments, fontsLoaded]);
 
-  if (isLoading) {
+  if (isLoading || !fontsLoaded) {
     return (
-      <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#4CAF50" />
+      <View style={styles.loading}>
+        <ActivityIndicator size="large" color={COLORS.primary} />
       </View>
     );
   }
 
   return (
-    <>
-      <StatusBar style="light" />
+    <SafeAreaProvider>
       <Stack
         screenOptions={{
           headerShown: false,
-          contentStyle: { backgroundColor: '#0a0a1a' },
+          contentStyle: { backgroundColor: COLORS.background },
           animation: 'fade',
         }}
       >
+        <Stack.Screen name="welcome" />
         <Stack.Screen name="(auth)" />
         <Stack.Screen name="home" />
         <Stack.Screen name="create-character" />
@@ -56,14 +70,14 @@ export default function RootLayout() {
         <Stack.Screen name="quest" />
         <Stack.Screen name="quests" />
       </Stack>
-    </>
+    </SafeAreaProvider>
   );
 }
 
 const styles = StyleSheet.create({
-  loadingContainer: {
+  loading: {
     flex: 1,
-    backgroundColor: '#0a0a1a',
+    backgroundColor: COLORS.background,
     justifyContent: 'center',
     alignItems: 'center',
   },

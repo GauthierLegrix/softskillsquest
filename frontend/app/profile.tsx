@@ -476,6 +476,91 @@ export default function ProfileScreen() {
           </View>
         </View>
       </Modal>
+
+      {/* Badge Details Modal */}
+      <Modal
+        visible={showBadgeModal}
+        transparent={true}
+        animationType="slide"
+        onRequestClose={() => setShowBadgeModal(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.badgeModalContent}>
+            {selectedBadge && (
+              <>
+                {/* Header */}
+                <View style={styles.badgeModalHeader}>
+                  <View style={styles.badgeModalIcon}>
+                    <Ionicons name="ribbon" size={40} color="#FF9800" />
+                  </View>
+                  <Text style={styles.badgeModalTitle}>{selectedBadge.name}</Text>
+                  <Text style={styles.badgeModalDesc}>{selectedBadge.description}</Text>
+                </View>
+
+                {/* Quest Info */}
+                {selectedBadge.quest_title && (
+                  <View style={styles.badgeQuestSection}>
+                    <Text style={styles.badgeSectionTitle}>Quête complétée</Text>
+                    <View style={styles.badgeQuestCard}>
+                      <Ionicons name="flag" size={20} color={COLORS.primary} />
+                      <Text style={styles.badgeQuestName}>{selectedBadge.quest_title}</Text>
+                    </View>
+                  </View>
+                )}
+
+                {/* XP Earned */}
+                {selectedBadge.xp_earned && (
+                  <View style={styles.badgeRewardSection}>
+                    <Text style={styles.badgeSectionTitle}>Récompenses obtenues</Text>
+                    <View style={styles.badgeRewardsRow}>
+                      <View style={styles.badgeRewardItem}>
+                        <Ionicons name="star" size={24} color={COLORS.primary} />
+                        <Text style={styles.badgeRewardValue}>+{selectedBadge.xp_earned} XP</Text>
+                      </View>
+                    </View>
+                  </View>
+                )}
+
+                {/* Skills Touched */}
+                {selectedBadge.skills_touched && selectedBadge.skills_touched.length > 0 && (
+                  <View style={styles.badgeSkillsSection}>
+                    <Text style={styles.badgeSectionTitle}>Compétences développées</Text>
+                    {selectedBadge.skills_touched.map((skill: any, index: number) => (
+                      <View key={index} style={styles.badgeSkillItem}>
+                        <Ionicons name="trending-up" size={16} color={COLORS.green} />
+                        <Text style={styles.badgeSkillName}>{skill.label}</Text>
+                        <Text style={styles.badgeSkillLevel}>{skill.level_hint}</Text>
+                      </View>
+                    ))}
+                  </View>
+                )}
+
+                {/* Debrief Tip */}
+                {selectedBadge.next_tip && (
+                  <View style={styles.badgeTipSection}>
+                    <Ionicons name="bulb" size={20} color={COLORS.primary} />
+                    <Text style={styles.badgeTipText}>{selectedBadge.next_tip}</Text>
+                  </View>
+                )}
+
+                {/* Obtained Date */}
+                {selectedBadge.obtained_at && (
+                  <Text style={styles.badgeObtainedDate}>
+                    Obtenu le {new Date(selectedBadge.obtained_at).toLocaleDateString('fr-FR')}
+                  </Text>
+                )}
+              </>
+            )}
+
+            <TouchableOpacity 
+              style={styles.badgeModalClose} 
+              onPress={() => setShowBadgeModal(false)}
+            >
+              <Text style={styles.badgeModalCloseText}>Fermer</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }

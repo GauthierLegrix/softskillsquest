@@ -225,7 +225,7 @@ export default function ProfileScreen() {
               
               return (
                 <View key={rel.npc_id} style={styles.relationCard}>
-                  <PixelAvatar color={npc.avatar_color} size={48} />
+                  <TopDownAvatar color={npc.avatar_color} size={48} />
                   <View style={styles.relationInfo}>
                     <Text style={styles.relationName}>{npc.name}</Text>
                     <Text style={styles.relationRole}>{npc.role}</Text>

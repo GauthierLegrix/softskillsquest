@@ -507,6 +507,12 @@ export default function ProfileScreen() {
           </View>
         )}
 
+        {/* Settings Button */}
+        <TouchableOpacity style={styles.settingsButton} onPress={() => router.push('/settings')}>
+          <Ionicons name="settings-outline" size={22} color={COLORS.dark} />
+          <Text style={styles.settingsText}>Mes paramètres</Text>
+        </TouchableOpacity>
+
         {/* Logout Button */}
         <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
           <Ionicons name="log-out-outline" size={22} color={COLORS.error} />

@@ -664,12 +664,42 @@ const styles = StyleSheet.create({
     marginTop: 4,
     textAlign: 'center',
   },
+  emptyStateSmall: {
+    alignItems: 'center',
+    paddingVertical: SPACING.lg,
+  },
+  emptyTextSmall: {
+    fontSize: FONTS.sizes.sm,
+    color: '#808080',
+    marginTop: SPACING.sm,
+  },
+  inventorySection: {
+    marginBottom: SPACING.lg,
+  },
+  inventorySectionTitle: {
+    fontFamily: 'Montserrat_700Bold',
+    fontSize: FONTS.sizes.md,
+    color: COLORS.primary,
+    marginBottom: SPACING.md,
+    paddingBottom: SPACING.sm,
+    borderBottomWidth: 1,
+    borderBottomColor: '#404040',
+  },
   inventoryItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: SPACING.md,
-    borderBottomWidth: 1,
-    borderBottomColor: '#404040',
+    backgroundColor: '#2a2a2a',
+    borderRadius: 10,
+    padding: SPACING.md,
+    marginBottom: SPACING.sm,
+  },
+  itemIconContainer: {
+    width: 40,
+    height: 40,
+    borderRadius: 10,
+    backgroundColor: 'rgba(254, 235, 23, 0.15)',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   itemInfo: {
     flex: 1,
@@ -682,12 +712,19 @@ const styles = StyleSheet.create({
   },
   itemDesc: {
     fontSize: FONTS.sizes.sm,
-    color: '#b0b0b0',
+    color: '#a0a0a0',
+    marginTop: 2,
   },
-  itemQty: {
-    fontSize: FONTS.sizes.md,
-    color: COLORS.primary,
+  itemQtyBadge: {
+    backgroundColor: COLORS.primary,
+    paddingHorizontal: SPACING.sm,
+    paddingVertical: 4,
+    borderRadius: 12,
+  },
+  itemQtyText: {
+    fontSize: FONTS.sizes.sm,
     fontWeight: 'bold',
+    color: COLORS.dark,
   },
   badgesSection: {
     marginTop: SPACING.lg,

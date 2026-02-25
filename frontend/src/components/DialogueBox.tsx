@@ -1,8 +1,9 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
-import { PixelAvatar } from './PixelAvatar';
+import { TopDownAvatar } from './TopDownAvatar';
 import { NPC, DialogueLine, Choice } from '../types/game';
 import { Ionicons } from '@expo/vector-icons';
+import { COLORS, FONTS, SPACING } from '../theme/colors';
 
 interface DialogueBoxProps {
   dialogue?: DialogueLine;
@@ -62,7 +63,7 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({
     const isPlayer = dialogue.speaker === 'PLAYER';
     const npc = !isPlayer ? getNPC(dialogue.speaker) : null;
     const speakerName = isPlayer ? playerName : (npc?.name || 'Inconnu');
-    const speakerColor = isPlayer ? '#4CAF50' : (npc?.avatar_color || '#666666');
+    const speakerColor = isPlayer ? COLORS.primary : (npc?.avatar_color || '#666666');
     
     return (
       <TouchableOpacity 
@@ -71,10 +72,10 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({
         activeOpacity={0.9}
       >
         <View style={styles.speakerRow}>
-          <PixelAvatar 
+          <TopDownAvatar 
             color={speakerColor} 
-            size={40} 
-            emote={dialogue.emote}
+            size={40}
+            isPlayer={isPlayer}
           />
           <Text style={[styles.speakerName, { color: speakerColor }]}>
             {speakerName}
@@ -82,7 +83,7 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({
         </View>
         <Text style={styles.dialogueText}>{dialogue.text}</Text>
         <View style={styles.continueHint}>
-          <Ionicons name="chevron-forward" size={16} color="#888" />
+          <Ionicons name="chevron-forward" size={16} color={COLORS.primary} />
           <Text style={styles.continueText}>Toucher pour continuer</Text>
         </View>
       </TouchableOpacity>
@@ -137,85 +138,85 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({
 
 const styles = StyleSheet.create({
   dialogueContainer: {
-    backgroundColor: 'rgba(0, 0, 0, 0.9)',
+    backgroundColor: COLORS.backgroundCard,
     borderRadius: 12,
-    padding: 16,
+    padding: SPACING.md,
     borderWidth: 2,
-    borderColor: '#444',
+    borderColor: COLORS.primary,
   },
   speakerRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 12,
+    marginBottom: SPACING.md,
   },
   speakerName: {
-    fontSize: 16,
+    fontSize: FONTS.sizes.lg,
     fontWeight: 'bold',
-    marginLeft: 12,
+    marginLeft: SPACING.md,
   },
   dialogueText: {
-    fontSize: 16,
-    color: '#FFFFFF',
+    fontSize: FONTS.sizes.lg,
+    color: COLORS.textPrimary,
     lineHeight: 24,
   },
   continueHint: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'flex-end',
-    marginTop: 12,
+    marginTop: SPACING.md,
   },
   continueText: {
-    fontSize: 12,
-    color: '#888',
+    fontSize: FONTS.sizes.sm,
+    color: COLORS.primary,
     marginLeft: 4,
   },
   choiceContainer: {
-    backgroundColor: 'rgba(0, 0, 0, 0.95)',
+    backgroundColor: COLORS.backgroundCard,
     borderRadius: 12,
-    padding: 16,
+    padding: SPACING.md,
     borderWidth: 2,
-    borderColor: '#666',
+    borderColor: COLORS.primary,
     maxHeight: 400,
   },
   promptText: {
-    fontSize: 16,
-    color: '#FFD700',
+    fontSize: FONTS.sizes.lg,
+    color: COLORS.primary,
     fontWeight: 'bold',
-    marginBottom: 16,
+    marginBottom: SPACING.md,
     textAlign: 'center',
   },
   choicesScroll: {
     maxHeight: 320,
   },
   choiceButton: {
-    backgroundColor: '#1a1a2e',
+    backgroundColor: COLORS.backgroundLight,
     borderRadius: 8,
     padding: 14,
     marginBottom: 10,
-    borderWidth: 1,
-    borderColor: '#4CAF50',
+    borderWidth: 2,
+    borderColor: COLORS.primary,
   },
   choiceButtonLocked: {
-    borderColor: '#666',
+    borderColor: COLORS.textSecondary,
     opacity: 0.6,
   },
   conditionBadge: {
-    fontSize: 11,
+    fontSize: FONTS.sizes.xs,
     fontWeight: 'bold',
     marginBottom: 6,
   },
   conditionMet: {
-    color: '#4CAF50',
+    color: COLORS.success,
   },
   conditionNotMet: {
-    color: '#FF5722',
+    color: COLORS.error,
   },
   choiceText: {
-    fontSize: 14,
-    color: '#FFFFFF',
+    fontSize: FONTS.sizes.md,
+    color: COLORS.textPrimary,
     lineHeight: 20,
   },
   choiceTextLocked: {
-    color: '#888',
+    color: COLORS.textSecondary,
   },
 });

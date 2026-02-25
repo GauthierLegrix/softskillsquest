@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import { COLORS, FONTS } from '../theme/colors';
 
 interface StatsBarProps {
   label: string;
@@ -13,16 +14,16 @@ export const StatsBar: React.FC<StatsBarProps> = ({
   label,
   value,
   maxValue = 100,
-  color = '#4CAF50',
+  color = COLORS.primary,
   showValue = true,
 }) => {
-  const percentage = (value / maxValue) * 100;
+  const percentage = Math.min((value / maxValue) * 100, 100);
   
   return (
     <View style={styles.container}>
       <View style={styles.labelRow}>
         <Text style={styles.label}>{label}</Text>
-        {showValue && <Text style={styles.value}>{value}</Text>}
+        {showValue && <Text style={[styles.value, { color }]}>{value}/{maxValue}</Text>}
       </View>
       <View style={styles.barBackground}>
         <View 
@@ -43,21 +44,20 @@ const styles = StyleSheet.create({
   labelRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 2,
+    marginBottom: 4,
   },
   label: {
-    fontSize: 12,
-    color: '#CCCCCC',
+    fontSize: FONTS.sizes.sm,
+    color: COLORS.textSecondary,
     fontWeight: '500',
   },
   value: {
-    fontSize: 12,
-    color: '#FFFFFF',
+    fontSize: FONTS.sizes.sm,
     fontWeight: 'bold',
   },
   barBackground: {
     height: 8,
-    backgroundColor: '#333333',
+    backgroundColor: COLORS.backgroundLight,
     borderRadius: 4,
     overflow: 'hidden',
   },

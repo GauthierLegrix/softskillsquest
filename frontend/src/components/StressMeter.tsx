@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { COLORS, FONTS, SPACING } from '../theme/colors';
 
 interface StressMeterProps {
   value: number;
@@ -9,15 +10,15 @@ interface StressMeterProps {
 
 export const StressMeter: React.FC<StressMeterProps> = ({ value, compact = false }) => {
   const getStressColor = () => {
-    if (value <= 30) return '#4CAF50';
-    if (value <= 60) return '#FF9800';
-    return '#F44336';
+    if (value <= 30) return COLORS.success;
+    if (value <= 60) return COLORS.warning;
+    return COLORS.error;
   };
   
   const getStressLabel = () => {
-    if (value <= 30) return 'Détendu';
+    if (value <= 30) return 'D\u00e9tendu';
     if (value <= 60) return 'Tendu';
-    return 'Stressé';
+    return 'Stress\u00e9';
   };
   
   const color = getStressColor();
@@ -51,29 +52,29 @@ export const StressMeter: React.FC<StressMeterProps> = ({ value, compact = false
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    backgroundColor: COLORS.backgroundCard,
     borderRadius: 8,
-    padding: 12,
+    padding: SPACING.md,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 8,
+    marginBottom: SPACING.sm,
   },
   label: {
-    color: '#FFFFFF',
-    fontSize: 14,
+    color: COLORS.textPrimary,
+    fontSize: FONTS.sizes.md,
     fontWeight: 'bold',
-    marginLeft: 8,
+    marginLeft: SPACING.sm,
     flex: 1,
   },
   statusLabel: {
-    fontSize: 12,
+    fontSize: FONTS.sizes.sm,
     fontWeight: '500',
   },
   barContainer: {
     height: 8,
-    backgroundColor: '#333',
+    backgroundColor: COLORS.backgroundLight,
     borderRadius: 4,
     overflow: 'hidden',
   },
@@ -82,7 +83,7 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   value: {
-    fontSize: 12,
+    fontSize: FONTS.sizes.sm,
     textAlign: 'right',
     marginTop: 4,
   },
@@ -94,7 +95,7 @@ const styles = StyleSheet.create({
   compactBar: {
     width: 50,
     height: 6,
-    backgroundColor: '#333',
+    backgroundColor: COLORS.backgroundLight,
     borderRadius: 3,
     marginHorizontal: 6,
     overflow: 'hidden',
@@ -104,7 +105,7 @@ const styles = StyleSheet.create({
     borderRadius: 3,
   },
   compactValue: {
-    fontSize: 12,
+    fontSize: FONTS.sizes.sm,
     fontWeight: 'bold',
     width: 24,
   },

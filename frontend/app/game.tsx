@@ -222,7 +222,7 @@ export default function GameScreen() {
               styles.npcContainer,
               {
                 left: pos.x * MAP_WIDTH - 22,
-                top: pos.y * MAP_HEIGHT - 22,
+                top: HEADER_HEIGHT + pos.y * MAP_HEIGHT - 22,
               },
               isNear && styles.npcHighlight,
             ]}

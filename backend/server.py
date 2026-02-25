@@ -938,6 +938,58 @@ def get_quest_by_id(quest_id: str):
             return quest
     return None
 
+# ============== CHALLENGE DATA ==============
+
+CHALLENGES_DATA = [
+    {
+        "challenge_id": "CH001_SPRINT_MANAGER",
+        "title": "Sprint vers le Manager",
+        "description": "Va voir Sarah (Manager) dans son bureau en moins de 8 secondes !",
+        "type": "timer",  # timer, conversation
+        "unlock_condition": {
+            "quest_completed": "Q001_REUNION_TENDUE"
+        },
+        "requirements": {
+            "time_limit_seconds": 8,
+            "target_npc_id": "NPC_SARAH_MANAGER"
+        },
+        "rewards": {
+            "xp": 100,
+            "stats": {"influence": 5, "adaptabilite": 5}
+        },
+        "penalties": {
+            "stats": {"influence": -5}
+        }
+    },
+    {
+        "challenge_id": "CH002_NEGOCIATION_PLV",
+        "title": "Négociation PLV",
+        "description": "Convaincs Antoine (Contrôle financier) d'investir dans la PLV. Tu dois lui envoyer au moins 3 messages et obtenir sa validation.",
+        "type": "conversation",
+        "unlock_condition": {
+            "quest_completed": "Q002_DEADLINE_IMPOSSIBLE"
+        },
+        "requirements": {
+            "target_npc_id": "NPC_ANTOINE_FINANCE",
+            "min_messages": 3,
+            "success_keyword": "je valide"
+        },
+        "rewards": {
+            "xp": 100,
+            "stats": {"resilience": 5, "leadership": 5, "relationnel": 5}
+        },
+        "penalties": {
+            "stats": {"leadership": -5, "communication": -5, "influence": -5}
+        }
+    }
+]
+
+def get_challenge_by_id(challenge_id: str):
+    for challenge in CHALLENGES_DATA:
+        if challenge["challenge_id"] == challenge_id:
+            return challenge
+    return None
+
 # ============== HELPER FUNCTIONS ==============
 
 def hash_password(password: str) -> str:

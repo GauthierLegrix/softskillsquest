@@ -25,7 +25,8 @@
 #### Page Mon Profil
 - [x] **Bouton déconnexion** ajouté
 - [x] **Avatars NPC réels** dans l'onglet Relations (remplace TopDownAvatar)
-- [x] **Section Ressources** cliquable avec partage PDF (mail, SMS, WhatsApp)
+- [x] **Section Ressources** cliquable avec visionneuse PDF intégrée (WebView + Google Docs Viewer)
+- [x] **Partage PDF** depuis la visionneuse (téléchargement + menu partage natif iOS)
 - [x] **Section Badges** cliquable avec modal détails
 - [x] **Modal détails badge** avec XP, quête, compétences
 

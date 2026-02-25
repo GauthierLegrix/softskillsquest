@@ -132,6 +132,12 @@ class ApplyChoiceRequest(BaseModel):
     choice_id: str
     effects: List[Dict[str, Any]]
 
+# Chat Model
+class NPCChatRequest(BaseModel):
+    npc_id: str
+    message: str
+    chat_history: List[Dict[str, str]] = []
+
 # ============== NPC DATA ==============
 
 NPCS = [

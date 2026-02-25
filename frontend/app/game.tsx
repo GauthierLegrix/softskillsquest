@@ -1487,4 +1487,57 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     zIndex: 2000,
   },
+  // Challenge Footer Styles
+  challengeFooter: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: '#202020',
+    paddingVertical: SPACING.md,
+    paddingHorizontal: SPACING.md,
+    paddingBottom: 34, // Safe area
+    zIndex: 1500,
+  },
+  challengeFooterContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  challengeIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: COLORS.primary,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: SPACING.md,
+  },
+  challengeInfo: {
+    flex: 1,
+  },
+  challengeTitle: {
+    fontFamily: 'Montserrat_700Bold',
+    fontSize: FONTS.sizes.md,
+    color: COLORS.white,
+  },
+  challengeDescription: {
+    fontFamily: 'Montserrat_400Regular',
+    fontSize: FONTS.sizes.sm,
+    color: '#aaa',
+    marginTop: 2,
+  },
+  timerBadge: {
+    backgroundColor: COLORS.primary,
+    paddingHorizontal: SPACING.md,
+    paddingVertical: SPACING.sm,
+    borderRadius: 20,
+  },
+  timerBadgeUrgent: {
+    backgroundColor: COLORS.error,
+  },
+  timerText: {
+    fontFamily: 'Montserrat_700Bold',
+    fontSize: FONTS.sizes.xl,
+    color: COLORS.dark,
+  },
 });

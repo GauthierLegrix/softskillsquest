@@ -599,11 +599,16 @@ const styles = StyleSheet.create({
     right: SPACING.md,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.85)',
+    backgroundColor: COLORS.white,
     borderRadius: 16,
     padding: SPACING.md,
-    borderWidth: 1,
-    borderColor: COLORS.primary,
+    borderWidth: 2,
+    borderColor: COLORS.dark,
+    elevation: 5,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
   },
   panelAvatar: {
     width: 50,
@@ -615,7 +620,7 @@ const styles = StyleSheet.create({
   },
   panelName: {
     fontFamily: 'Montserrat_600SemiBold',
-    color: COLORS.textPrimary,
+    color: COLORS.dark,
     fontSize: FONTS.sizes.md,
   },
   panelRole: {

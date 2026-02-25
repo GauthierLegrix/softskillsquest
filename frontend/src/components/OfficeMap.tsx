@@ -61,7 +61,7 @@ export const OFFICE_LAYOUT = {
     },
     {
       id: 'lounge',
-      name: 'D\u00e9tente',
+      name: 'Détente',
       x: 0.05,
       y: 0.8,
       width: 0.3,
@@ -70,7 +70,7 @@ export const OFFICE_LAYOUT = {
     },
     {
       id: 'cafeteria',
-      name: 'Caf\u00e9t\u00e9ria',
+      name: 'Cafétéria',
       x: 0.4,
       y: 0.8,
       width: 0.25,

@@ -28,7 +28,9 @@ export const DebriefModal: React.FC<DebriefModalProps> = ({
           <ScrollView showsVerticalScrollIndicator={false}>
             {/* Header */}
             <View style={styles.header}>
-              <Ionicons name="trophy" size={50} color={COLORS.primary} />
+              <View style={styles.trophyIcon}>
+                <Ionicons name="trophy" size={50} color="#d4a500" />
+              </View>
               <Text style={styles.title}>Quête Terminée !</Text>
             </View>
             
@@ -37,7 +39,7 @@ export const DebriefModal: React.FC<DebriefModalProps> = ({
               <Text style={styles.xpText}>+{data.xp_gained} XP</Text>
               {data.level_up && (
                 <View style={styles.levelUpBadge}>
-                  <Ionicons name="arrow-up" size={16} color={COLORS.primary} />
+                  <Ionicons name="arrow-up" size={16} color={COLORS.success} />
                   <Text style={styles.levelUpText}>Niveau {data.level} !</Text>
                 </View>
               )}
@@ -46,9 +48,10 @@ export const DebriefModal: React.FC<DebriefModalProps> = ({
             {/* Debrief */}
             {data.debrief && (
               <View style={styles.section}>
-                <Text style={styles.sectionTitle}>
-                  <Ionicons name="school" size={18} color={COLORS.success} /> {data.debrief.headline}
-                </Text>
+                <View style={styles.headlineRow}>
+                  <Ionicons name="school" size={20} color={COLORS.success} />
+                  <Text style={styles.sectionTitle}>{data.debrief.headline}</Text>
+                </View>
                 
                 {/* Skills touched */}
                 <View style={styles.skillsContainer}>
@@ -63,7 +66,7 @@ export const DebriefModal: React.FC<DebriefModalProps> = ({
                 {/* Feedback */}
                 {data.feedback && (
                   <View style={styles.feedbackBox}>
-                    <Ionicons name="chatbubble" size={16} color={COLORS.info} />
+                    <Ionicons name="chatbubble" size={18} color={COLORS.info} />
                     <Text style={styles.feedbackText}>{data.feedback}</Text>
                   </View>
                 )}
@@ -71,7 +74,7 @@ export const DebriefModal: React.FC<DebriefModalProps> = ({
                 {/* Tip */}
                 {data.debrief.next_tip && (
                   <View style={styles.tipBox}>
-                    <Ionicons name="bulb" size={16} color={COLORS.primary} />
+                    <Ionicons name="bulb" size={18} color="#8B6914" />
                     <Text style={styles.tipText}>{data.debrief.next_tip}</Text>
                   </View>
                 )}
@@ -81,12 +84,13 @@ export const DebriefModal: React.FC<DebriefModalProps> = ({
             {/* Items received */}
             {data.items_received?.length > 0 && (
               <View style={styles.section}>
-                <Text style={styles.sectionTitle}>
-                  <Ionicons name="cube" size={18} color="#9C27B0" /> Objets reçus
-                </Text>
+                <View style={styles.headlineRow}>
+                  <Ionicons name="cube" size={20} color="#9C27B0" />
+                  <Text style={styles.sectionTitle}>Objets reçus</Text>
+                </View>
                 {data.items_received.map((item: any, index: number) => (
                   <View key={index} style={styles.itemRow}>
-                    <Ionicons name="document-text" size={20} color="#9C27B0" />
+                    <Ionicons name="document-text" size={22} color="#7B1FA2" />
                     <View style={styles.itemInfo}>
                       <Text style={styles.itemName}>{item.name}</Text>
                       <Text style={styles.itemDesc}>{item.description}</Text>
@@ -99,12 +103,13 @@ export const DebriefModal: React.FC<DebriefModalProps> = ({
             {/* Badges received */}
             {data.badges_received?.length > 0 && (
               <View style={styles.section}>
-                <Text style={styles.sectionTitle}>
-                  <Ionicons name="medal" size={18} color={COLORS.warning} /> Badges obtenus
-                </Text>
+                <View style={styles.headlineRow}>
+                  <Ionicons name="medal" size={20} color="#E65100" />
+                  <Text style={styles.sectionTitle}>Badges obtenus</Text>
+                </View>
                 {data.badges_received.map((badge: any, index: number) => (
                   <View key={index} style={styles.badgeRow}>
-                    <Ionicons name="ribbon" size={24} color={COLORS.warning} />
+                    <Ionicons name="ribbon" size={24} color="#E65100" />
                     <View style={styles.badgeInfo}>
                       <Text style={styles.badgeName}>{badge.name}</Text>
                       <Text style={styles.badgeDesc}>{badge.description}</Text>
@@ -133,8 +138,8 @@ const styles = StyleSheet.create({
     padding: SPACING.lg,
   },
   container: {
-    backgroundColor: COLORS.backgroundCard,
-    borderRadius: 16,
+    backgroundColor: '#ffffff',
+    borderRadius: 20,
     padding: SPACING.lg,
     maxHeight: '90%',
     borderWidth: 3,
@@ -144,10 +149,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: SPACING.lg,
   },
+  trophyIcon: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+    backgroundColor: 'rgba(212, 165, 0, 0.15)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
   title: {
-    fontSize: FONTS.sizes.xxl,
-    fontWeight: 'bold',
-    color: COLORS.primary,
+    fontFamily: 'Montserrat_700Bold',
+    fontSize: 24,
+    color: '#1a5d1a', // Dark green, lisible sur blanc
     marginTop: SPACING.sm,
   },
   xpSection: {
@@ -155,32 +168,37 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.lg,
   },
   xpText: {
-    fontSize: FONTS.sizes.title,
-    fontWeight: 'bold',
+    fontFamily: 'Montserrat_700Bold',
+    fontSize: 40,
     color: COLORS.success,
   },
   levelUpBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 215, 0, 0.2)',
+    backgroundColor: 'rgba(38, 169, 79, 0.15)',
     paddingHorizontal: SPACING.md,
     paddingVertical: SPACING.sm,
     borderRadius: 20,
     marginTop: SPACING.sm,
   },
   levelUpText: {
-    color: COLORS.primary,
-    fontWeight: 'bold',
+    fontFamily: 'Montserrat_600SemiBold',
+    color: COLORS.success,
     marginLeft: 4,
   },
   section: {
     marginBottom: SPACING.lg,
   },
-  sectionTitle: {
-    fontSize: FONTS.sizes.lg,
-    fontWeight: 'bold',
-    color: COLORS.textPrimary,
+  headlineRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
     marginBottom: SPACING.md,
+  },
+  sectionTitle: {
+    fontFamily: 'Montserrat_600SemiBold',
+    fontSize: FONTS.sizes.lg,
+    color: '#202020',
+    marginLeft: SPACING.sm,
   },
   skillsContainer: {
     flexDirection: 'row',
@@ -188,7 +206,7 @@ const styles = StyleSheet.create({
     gap: SPACING.sm,
   },
   skillBadge: {
-    backgroundColor: 'rgba(76, 175, 80, 0.2)',
+    backgroundColor: 'rgba(38, 169, 79, 0.1)',
     borderRadius: 8,
     paddingHorizontal: SPACING.sm,
     paddingVertical: SPACING.xs,
@@ -196,51 +214,52 @@ const styles = StyleSheet.create({
     borderColor: COLORS.success,
   },
   skillName: {
+    fontFamily: 'Montserrat_600SemiBold',
     color: COLORS.success,
-    fontWeight: 'bold',
     fontSize: FONTS.sizes.sm,
   },
   skillLevel: {
-    color: '#81C784',
+    color: '#2d8f4e',
     fontSize: FONTS.sizes.xs,
   },
   feedbackBox: {
     flexDirection: 'row',
-    backgroundColor: 'rgba(33, 150, 243, 0.1)',
-    borderRadius: 8,
+    backgroundColor: 'rgba(16, 139, 204, 0.1)',
+    borderRadius: 10,
     padding: SPACING.md,
     marginTop: SPACING.md,
-    borderLeftWidth: 3,
+    borderLeftWidth: 4,
     borderLeftColor: COLORS.info,
   },
   feedbackText: {
-    color: COLORS.textPrimary,
+    color: '#1a1a1a',
     fontSize: FONTS.sizes.md,
     marginLeft: SPACING.sm,
     flex: 1,
-    lineHeight: 20,
+    lineHeight: 22,
   },
   tipBox: {
     flexDirection: 'row',
-    backgroundColor: 'rgba(255, 215, 0, 0.1)',
-    borderRadius: 8,
+    backgroundColor: 'rgba(139, 105, 20, 0.1)',
+    borderRadius: 10,
     padding: SPACING.md,
     marginTop: SPACING.md,
-    borderLeftWidth: 3,
-    borderLeftColor: COLORS.primary,
+    borderLeftWidth: 4,
+    borderLeftColor: '#8B6914',
   },
   tipText: {
-    color: COLORS.primary,
+    color: '#5c4a14',
     fontSize: FONTS.sizes.sm,
     marginLeft: SPACING.sm,
     flex: 1,
     fontStyle: 'italic',
+    lineHeight: 20,
   },
   itemRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(156, 39, 176, 0.1)',
-    borderRadius: 8,
+    backgroundColor: 'rgba(156, 39, 176, 0.08)',
+    borderRadius: 10,
     padding: SPACING.md,
     marginBottom: SPACING.sm,
   },
@@ -249,20 +268,20 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   itemName: {
-    color: '#CE93D8',
-    fontWeight: 'bold',
+    fontFamily: 'Montserrat_600SemiBold',
+    color: '#7B1FA2',
     fontSize: FONTS.sizes.md,
   },
   itemDesc: {
-    color: COLORS.textSecondary,
+    color: '#666666',
     fontSize: FONTS.sizes.sm,
     marginTop: 2,
   },
   badgeRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 152, 0, 0.1)',
-    borderRadius: 8,
+    backgroundColor: 'rgba(230, 81, 0, 0.08)',
+    borderRadius: 10,
     padding: SPACING.md,
     marginBottom: SPACING.sm,
   },
@@ -271,25 +290,25 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   badgeName: {
-    color: '#FFB74D',
-    fontWeight: 'bold',
+    fontFamily: 'Montserrat_600SemiBold',
+    color: '#E65100',
     fontSize: FONTS.sizes.md,
   },
   badgeDesc: {
-    color: COLORS.textSecondary,
+    color: '#666666',
     fontSize: FONTS.sizes.sm,
     marginTop: 2,
   },
   closeButton: {
     backgroundColor: COLORS.primary,
-    borderRadius: 8,
+    borderRadius: 12,
     paddingVertical: SPACING.md,
     alignItems: 'center',
     marginTop: SPACING.sm,
   },
   closeButtonText: {
-    color: COLORS.background,
+    fontFamily: 'Montserrat_700Bold',
+    color: '#202020',
     fontSize: FONTS.sizes.lg,
-    fontWeight: 'bold',
   },
 });

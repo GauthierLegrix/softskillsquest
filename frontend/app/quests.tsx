@@ -7,6 +7,7 @@ import {
   ScrollView,
   ActivityIndicator,
   RefreshControl,
+  Modal,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -21,6 +22,9 @@ export default function QuestsListScreen() {
   const { player, npcs, availableQuests, loadAvailableQuests, loadNPCs, loadPlayer } = useGameStore();
   const [isLoading, setIsLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [showResultModal, setShowResultModal] = useState(false);
+  const [selectedQuestResult, setSelectedQuestResult] = useState<any>(null);
+  const [selectedQuest, setSelectedQuest] = useState<Quest | null>(null);
 
   const loadData = async () => {
     try {

@@ -475,11 +475,11 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#1a1a2e',
+    alignItems: 'center',
   },
   mapImage: {
     position: 'absolute',
     top: 0,
-    left: 0,
     width: MAP_WIDTH,
     height: MAP_HEIGHT,
   },

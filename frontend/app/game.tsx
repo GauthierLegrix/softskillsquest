@@ -478,15 +478,13 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS.background,
   },
-  mapContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginTop: HEADER_HEIGHT,
-  },
   mapImage: {
+    position: 'absolute',
+    top: '50%',
+    left: 0,
     width: MAP_WIDTH,
     height: MAP_HEIGHT,
+    marginTop: -MAP_HEIGHT / 2 + HEADER_HEIGHT / 2,
   },
   topOverlay: {
     position: 'absolute',

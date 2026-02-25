@@ -7,7 +7,11 @@ import requests
 import os
 import uuid
 
-BASE_URL = os.environ.get('REACT_APP_BACKEND_URL', '').rstrip('/')
+# Try EXPO_PUBLIC_BACKEND_URL first, then REACT_APP_BACKEND_URL, then fallback to localhost
+BASE_URL = os.environ.get('EXPO_PUBLIC_BACKEND_URL', '') or \
+           os.environ.get('REACT_APP_BACKEND_URL', '') or \
+           'http://localhost:8001'
+BASE_URL = BASE_URL.rstrip('/')
 
 
 class TestPlayerCreateEndpoint:

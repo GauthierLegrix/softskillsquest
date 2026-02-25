@@ -48,10 +48,6 @@ export default function LoginScreen() {
 
   return (
     <View style={styles.container}>
-      <LinearGradient
-        colors={[COLORS.dark, '#1a1a1a', COLORS.dark]}
-        style={styles.background}
-      />
       <KeyboardAvoidingView
         style={styles.keyboardView}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -81,7 +77,7 @@ export default function LoginScreen() {
             ) : null}
 
             <View style={styles.inputContainer}>
-              <Ionicons name="mail" size={20} color={COLORS.primary} style={styles.inputIcon} />
+              <Ionicons name="mail" size={20} color={COLORS.dark} style={styles.inputIcon} />
               <TextInput
                 style={styles.input}
                 placeholder="Email"
@@ -95,7 +91,7 @@ export default function LoginScreen() {
             </View>
 
             <View style={styles.inputContainer}>
-              <Ionicons name="lock-closed" size={20} color={COLORS.primary} style={styles.inputIcon} />
+              <Ionicons name="lock-closed" size={20} color={COLORS.dark} style={styles.inputIcon} />
               <TextInput
                 style={styles.input}
                 placeholder="Mot de passe"
@@ -122,11 +118,11 @@ export default function LoginScreen() {
               disabled={isLoading}
             >
               {isLoading ? (
-                <ActivityIndicator color={COLORS.background} />
+                <ActivityIndicator color={COLORS.white} />
               ) : (
                 <>
                   <Text style={styles.loginButtonText}>Se connecter</Text>
-                  <Ionicons name="arrow-forward" size={20} color={COLORS.dark} />
+                  <Ionicons name="arrow-forward" size={20} color={COLORS.white} />
                 </>
               )}
             </TouchableOpacity>
@@ -149,14 +145,7 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.dark,
-  },
-  background: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
+    backgroundColor: COLORS.background,
   },
   keyboardView: {
     flex: 1,
@@ -171,13 +160,13 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.xl,
   },
   logo: {
-    width: 120,
-    height: 120,
+    width: 150,
+    height: 150,
   },
   title: {
     fontFamily: 'Montserrat_700Bold',
     fontSize: 28,
-    color: COLORS.white,
+    color: COLORS.textPrimary,
     marginTop: SPACING.md,
   },
   subtitle: {
@@ -192,7 +181,7 @@ const styles = StyleSheet.create({
   errorBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(216, 40, 135, 0.15)',
+    backgroundColor: 'rgba(216, 40, 135, 0.1)',
     borderRadius: 12,
     padding: SPACING.md,
     marginBottom: SPACING.md,
@@ -211,8 +200,8 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.backgroundLight,
     borderRadius: 16,
     marginBottom: SPACING.md,
-    borderWidth: 2,
-    borderColor: 'transparent',
+    borderWidth: 1,
+    borderColor: '#e0e0e0',
   },
   inputIcon: {
     paddingLeft: SPACING.md,
@@ -231,7 +220,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: COLORS.primary,
+    backgroundColor: COLORS.dark,
     borderRadius: 30,
     paddingVertical: SPACING.md,
     paddingHorizontal: SPACING.xl,
@@ -242,7 +231,7 @@ const styles = StyleSheet.create({
   },
   loginButtonText: {
     fontFamily: 'Montserrat_700Bold',
-    color: COLORS.dark,
+    color: COLORS.white,
     fontSize: FONTS.sizes.lg,
     marginRight: SPACING.sm,
   },
@@ -257,7 +246,7 @@ const styles = StyleSheet.create({
   },
   registerLink: {
     fontFamily: 'Montserrat_600SemiBold',
-    color: COLORS.primary,
+    color: COLORS.dark,
     marginLeft: SPACING.sm,
   },
 });

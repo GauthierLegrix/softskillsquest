@@ -449,6 +449,16 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 16,
   },
+  npcAvatarLarge: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+  },
+  npcAvatarMedium: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+  },
   questGiverInfo: {
     marginLeft: 16,
   },

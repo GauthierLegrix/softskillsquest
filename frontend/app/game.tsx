@@ -394,6 +394,9 @@ export default function GameScreen() {
           </TouchableOpacity>
         </View>
         <View style={styles.topRight}>
+          <TouchableOpacity style={styles.topButton} onPress={() => router.push('/challenges')}>
+            <Ionicons name="trophy" size={22} color={COLORS.primary} />
+          </TouchableOpacity>
           <TouchableOpacity style={styles.topButton} onPress={() => router.push('/quests')}>
             <Ionicons name="list" size={22} color={COLORS.dark} />
           </TouchableOpacity>

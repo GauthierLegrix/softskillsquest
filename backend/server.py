@@ -42,6 +42,7 @@ class UserCreate(BaseModel):
     email: EmailStr
     password: str
     username: str
+    selected_avatar: str = "homme_1"  # Default avatar
 
 class UserLogin(BaseModel):
     email: EmailStr

@@ -42,6 +42,12 @@ export default function QuestScreen() {
   
   const [isLoading, setIsLoading] = useState(true);
   const [questStarted, setQuestStarted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  
+  // Check if quest is already completed
+  const questProgress = player?.quest_progress?.find(qp => qp.quest_id === activeQuestId);
+  const isQuestCompleted = questProgress?.status === 'completed';
+  const isQuestInProgress = questProgress?.status === 'in_progress';
 
   useEffect(() => {
     const init = async () => {
@@ -56,16 +62,31 @@ export default function QuestScreen() {
     };
     init();
   }, [activeQuestId]);
+  
+  // Auto-start if quest is already in progress
+  useEffect(() => {
+    if (isQuestInProgress && !questStarted) {
+      setQuestStarted(true);
+      setQuestState(questProgress?.current_state || 'S1_INTRO');
+    }
+  }, [isQuestInProgress, questStarted, questProgress]);
 
   const handleStartQuest = async () => {
+    if (isQuestCompleted) {
+      setErrorMessage('Cette quête est déjà terminée. Choisis une autre quête !');
+      return;
+    }
+    
     setIsLoading(true);
+    setErrorMessage(null);
     try {
       await startQuest(activeQuestId);
       setQuestStarted(true);
-      // Auto-advance to first dialogue state
       setQuestState('S1_INTRO');
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error starting quest:', error);
+      const detail = error.response?.data?.detail || 'Erreur lors du démarrage de la quête';
+      setErrorMessage(detail);
     } finally {
       setIsLoading(false);
     }

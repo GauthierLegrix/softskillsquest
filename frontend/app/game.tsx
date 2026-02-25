@@ -31,6 +31,10 @@ const MAP_WIDTH = SCREEN_WIDTH;
 const MAP_HEIGHT = MAP_WIDTH / MAP_ASPECT_RATIO;
 const HEADER_HEIGHT = 95; // Height of the top overlay including safe area
 
+// Calculate vertical offset to center the map
+const AVAILABLE_HEIGHT = SCREEN_HEIGHT - HEADER_HEIGHT;
+const MAP_TOP = HEADER_HEIGHT + (AVAILABLE_HEIGHT - MAP_HEIGHT) / 2;
+
 // NPC sprite mapping
 const NPC_SPRITES: Record<string, any> = {
   'NPC_THOMAS_CEO': require('../assets/images/npcs/thomas_ceo.png'),

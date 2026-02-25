@@ -393,7 +393,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   tag: {
-    backgroundColor: 'rgba(255, 215, 0, 0.15)',
+    backgroundColor: '#f0f0f0',
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 4,

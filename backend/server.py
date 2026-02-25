@@ -1390,6 +1390,7 @@ async def complete_quest(quest_id: str, current_user: dict = Depends(get_current
     # Update player
     new_xp = player["xp"] + xp_gain
     new_level = player["level"]
+    old_level = player["level"]
     xp_to_next = player["xp_to_next_level"]
     
     # Level up check
@@ -1397,6 +1398,8 @@ async def complete_quest(quest_id: str, current_user: dict = Depends(get_current
         new_xp -= xp_to_next
         new_level += 1
         xp_to_next = get_xp_for_level(new_level)
+    
+    level_up = new_level > old_level
     
     # Update inventory and badges
     inventory = player.get("inventory", [])

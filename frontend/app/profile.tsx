@@ -636,7 +636,7 @@ export default function ProfileScreen() {
         animationType="slide"
         onRequestClose={() => setShowPdfModal(false)}
       >
-        <SafeAreaView style={styles.pdfModalContainer}>
+        <View style={[styles.pdfModalContainer, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
           {/* PDF Modal Header */}
           <View style={styles.pdfModalHeader}>
             <TouchableOpacity 
@@ -670,7 +670,7 @@ export default function ProfileScreen() {
               </View>
             )}
             <WebView
-              source={{ uri: `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(RESOURCE_PDF_URL)}` }}
+              source={{ uri: RESOURCE_PDF_URL }}
               style={styles.pdfWebView}
               onLoadStart={() => setIsPdfLoading(true)}
               onLoadEnd={() => setIsPdfLoading(false)}
@@ -678,9 +678,13 @@ export default function ProfileScreen() {
                 setIsPdfLoading(false);
                 Alert.alert('Erreur', 'Impossible de charger le document');
               }}
-              scalesPageToFit={true}
+              startInLoadingState={true}
               javaScriptEnabled={true}
               domStorageEnabled={true}
+              allowFileAccess={true}
+              allowUniversalAccessFromFileURLs={true}
+              originWhitelist={['*']}
+              mixedContentMode="always"
             />
           </View>
 
@@ -701,7 +705,7 @@ export default function ProfileScreen() {
               )}
             </TouchableOpacity>
           </View>
-        </SafeAreaView>
+        </View>
       </Modal>
     </SafeAreaView>
   );

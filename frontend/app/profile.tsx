@@ -175,7 +175,16 @@ export default function ProfileScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         {/* Player Card */}
         <View style={styles.playerCard}>
-          <TopDownAvatar color={COLORS.primary} size={80} isPlayer />
+          <TouchableOpacity onPress={() => setShowAvatarModal(true)} style={styles.avatarContainer}>
+            {avatarUri ? (
+              <Image source={{ uri: avatarUri }} style={styles.avatarImage} />
+            ) : (
+              <TopDownAvatar color={COLORS.primary} size={80} isPlayer />
+            )}
+            <View style={styles.avatarEditBadge}>
+              <Ionicons name="camera" size={16} color={COLORS.background} />
+            </View>
+          </TouchableOpacity>
           <View style={styles.playerInfo}>
             <Text style={styles.playerName}>{player.avatar_name}</Text>
             <Text style={styles.playerLevel}>Niveau {player.level}</Text>

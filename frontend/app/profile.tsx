@@ -434,7 +434,11 @@ export default function ProfileScreen() {
                 </View>
               ) : (
                 player.inventory.map((item, index) => (
-                  <View key={index} style={styles.inventoryItem}>
+                  <TouchableOpacity 
+                    key={index} 
+                    style={styles.inventoryItem}
+                    onPress={() => handleResourceClick(item)}
+                  >
                     <View style={styles.itemIconContainer}>
                       <Ionicons name="document-text" size={20} color={COLORS.primary} />
                     </View>
@@ -442,10 +446,10 @@ export default function ProfileScreen() {
                       <Text style={styles.itemName}>{item.name}</Text>
                       <Text style={styles.itemDesc}>{item.description}</Text>
                     </View>
-                    <View style={styles.itemQtyBadge}>
-                      <Text style={styles.itemQtyText}>x{item.qty}</Text>
+                    <View style={styles.resourceActions}>
+                      <Ionicons name="share-outline" size={20} color={COLORS.primary} />
                     </View>
-                  </View>
+                  </TouchableOpacity>
                 ))
               )}
             </View>

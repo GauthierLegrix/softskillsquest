@@ -182,22 +182,26 @@ export default function GameScreen() {
     npcsRef.current = npcs;
   }, [npcs]);
 
-  // Check for nearby NPCs - uses ref to get latest npcs
+  // Check for nearby NPCs - find the CLOSEST NPC to player
   const checkNearbyNPCs = useCallback((px: number, py: number) => {
-    const proximityThreshold = 0.12; // Slightly larger threshold for easier interaction
+    const proximityThreshold = 0.10; // Threshold for interaction
     const currentNpcs = npcsRef.current;
+    
+    let closestNpc: typeof currentNpcs[0] | null = null;
+    let closestDistance = Infinity;
     
     for (const [npcId, pos] of Object.entries(npcPositions)) {
       const distance = Math.sqrt(Math.pow(px - pos.x, 2) + Math.pow(py - pos.y, 2));
-      if (distance < proximityThreshold) {
+      if (distance < proximityThreshold && distance < closestDistance) {
         const npc = currentNpcs.find(n => n.npc_id === npcId);
         if (npc) {
-          setNearbyNPC(npc);
-          return;
+          closestNpc = npc;
+          closestDistance = distance;
         }
       }
     }
-    setNearbyNPC(null);
+    
+    setNearbyNPC(closestNpc);
   }, [npcPositions]);
 
   // Player drag responder

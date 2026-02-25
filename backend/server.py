@@ -541,6 +541,381 @@ QUEST_001 = {
     }
 }
 
+QUEST_002 = {
+    "quest_id": "Q002_DEADLINE_IMPOSSIBLE",
+    "version": "1.0.0",
+    "title": "Le deadline impossible",
+    "chapter": 1,
+    "summary": "Sarah t'annonce un délai serré sur un projet critique. Tu dois négocier ou t'adapter sans perdre ta crédibilité.",
+    "quest_giver_npc_id": "NPC_SARAH_MANAGER",
+    "primary_npc_ids": ["NPC_SARAH_MANAGER", "NPC_JULIEN_JUNIOR"],
+    "location": {
+        "map_id": "NOVA_FLOOR_01",
+        "required_room_id": "ROOM_MANAGER_OFFICE",
+        "trigger_zone_id": "ZONE_MANAGER_DESK"
+    },
+    "availability": {
+        "requires_quests_completed": ["Q001_REUNION_TENDUE"],
+        "requires_player_level_min": 1,
+        "requires_time": {
+            "day_min": 2,
+            "day_max": 7,
+            "time_block": "AFTERNOON"
+        }
+    },
+    "objectives": [
+        {"id": "OBJ_1", "type": "GO_TO", "target": "ROOM_MANAGER_OFFICE", "text": "Va voir Sarah dans son bureau."},
+        {"id": "OBJ_2", "type": "DIALOGUE", "target": "NPC_SARAH_MANAGER", "text": "Écoute la demande de Sarah."},
+        {"id": "OBJ_3", "type": "CHOICE", "target": "NPC_SARAH_MANAGER", "text": "Réponds à la demande de deadline."},
+        {"id": "OBJ_4", "type": "RESOLVE", "target": "SCENE_END", "text": "Conclure la discussion."}
+    ],
+    "tags": ["deadline", "negotiation", "stress", "time_management"],
+    "recommended_stats": {"ORGANISATION": 5, "RESILIENCE": 4, "COMMUNICATION": 4},
+    "state_machine": {
+        "start_state": "S0_ENTER_OFFICE",
+        "states": [
+            {
+                "id": "S0_ENTER_OFFICE",
+                "type": "TRIGGER",
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S1_INTRO"}]
+            },
+            {
+                "id": "S1_INTRO",
+                "type": "DIALOGUE_SCENE",
+                "participants": [
+                    {"npc_id": "NPC_SARAH_MANAGER", "role": "requester"}
+                ],
+                "dialogue": [
+                    {"speaker": "NPC_SARAH_MANAGER", "text": "Ah, tu tombes bien. J'ai une urgence.", "emote": "serious"},
+                    {"speaker": "NPC_SARAH_MANAGER", "text": "Le client veut la livraison vendredi. C'était prévu pour dans deux semaines.", "emote": "stressed"},
+                    {"speaker": "PLAYER", "text": "Vendredi ? C'est dans trois jours..."},
+                    {"speaker": "NPC_SARAH_MANAGER", "text": "Je sais. Mais c'est un client stratégique. Qu'est-ce que tu proposes ?", "emote": "expectant"}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S2_CHOICE"}]
+            },
+            {
+                "id": "S2_CHOICE",
+                "type": "CHOICE",
+                "prompt": "Sarah attend ta réponse sur ce délai impossible. Comment réagis-tu ?",
+                "choices": [
+                    {
+                        "id": "C_A_ACCEPT",
+                        "label": "« OK, je vais tout faire pour y arriver. Je reste tard s'il le faut. »",
+                        "conditions": [],
+                        "effects": [
+                            {"type": "STAT_DELTA", "stat": "RESILIENCE", "delta": 2},
+                            {"type": "STAT_DELTA", "stat": "ORGANISATION", "delta": -1},
+                            {"type": "RELATION_DELTA", "npc_id": "NPC_SARAH_MANAGER", "delta": 5},
+                            {"type": "REPUTATION_DELTA", "metric": "CREDIBILITY_MANAGERIAL", "delta": 2},
+                            {"type": "STRESS_DELTA", "delta": 15}
+                        ],
+                        "next_state": "S3_OUTCOME_A",
+                        "feedback": "Tu montres ta disponibilité, mais attention au risque de burnout. Accepter sans négocier peut créer un précédent."
+                    },
+                    {
+                        "id": "C_B_NEGOTIATE",
+                        "label": "« C'est serré. Qu'est-ce qu'on peut réduire du scope pour tenir le délai ? »",
+                        "conditions": [],
+                        "effects": [
+                            {"type": "STAT_DELTA", "stat": "COMMUNICATION", "delta": 2},
+                            {"type": "STAT_DELTA", "stat": "ORGANISATION", "delta": 2},
+                            {"type": "STAT_DELTA", "stat": "LEADERSHIP", "delta": 1},
+                            {"type": "RELATION_DELTA", "npc_id": "NPC_SARAH_MANAGER", "delta": 3},
+                            {"type": "REPUTATION_DELTA", "metric": "CREDIBILITY_MANAGERIAL", "delta": 3},
+                            {"type": "STRESS_DELTA", "delta": 5}
+                        ],
+                        "next_state": "S3_OUTCOME_B",
+                        "feedback": "Excellente approche ! Négocier le périmètre plutôt que le délai montre ta maturité professionnelle."
+                    },
+                    {
+                        "id": "C_C_REFUSE",
+                        "label": "« Non, c'est impossible. Je refuse de m'engager sur quelque chose d'irréaliste. »",
+                        "conditions": [],
+                        "effects": [
+                            {"type": "STAT_DELTA", "stat": "LEADERSHIP", "delta": -1},
+                            {"type": "STAT_DELTA", "stat": "RESILIENCE", "delta": 1},
+                            {"type": "RELATION_DELTA", "npc_id": "NPC_SARAH_MANAGER", "delta": -8},
+                            {"type": "REPUTATION_DELTA", "metric": "CREDIBILITY_MANAGERIAL", "delta": -3},
+                            {"type": "STRESS_DELTA", "delta": 10}
+                        ],
+                        "next_state": "S3_OUTCOME_C",
+                        "feedback": "Dire non est parfois nécessaire, mais la formulation compte. Un refus brutal peut nuire à ta relation."
+                    },
+                    {
+                        "id": "C_D_DELEGATE",
+                        "label": "« Je peux le faire si Julien m'aide. On se répartit le travail. »",
+                        "conditions": [{"type": "STAT_MIN", "stat": "RELATIONNEL", "value": 4}],
+                        "effects": [
+                            {"type": "STAT_DELTA", "stat": "LEADERSHIP", "delta": 2},
+                            {"type": "STAT_DELTA", "stat": "RELATIONNEL", "delta": 1},
+                            {"type": "RELATION_DELTA", "npc_id": "NPC_SARAH_MANAGER", "delta": 4},
+                            {"type": "RELATION_DELTA", "npc_id": "NPC_JULIEN_JUNIOR", "delta": 2},
+                            {"type": "REPUTATION_DELTA", "metric": "TRUST_SOCIAL", "delta": 2},
+                            {"type": "STRESS_DELTA", "delta": 8}
+                        ],
+                        "next_state": "S3_OUTCOME_D",
+                        "feedback": "Proposer une solution d'équipe montre ton sens du collectif et ta capacité à mobiliser les ressources."
+                    }
+                ]
+            },
+            {
+                "id": "S3_OUTCOME_A",
+                "type": "DIALOGUE_SCENE",
+                "dialogue": [
+                    {"speaker": "NPC_SARAH_MANAGER", "text": "Merci. Je savais que je pouvais compter sur toi.", "emote": "relieved"},
+                    {"speaker": "NPC_SARAH_MANAGER", "text": "Tiens-moi au courant si tu as besoin de quelque chose.", "emote": "supportive"}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S4_WRAP_UP"}]
+            },
+            {
+                "id": "S3_OUTCOME_B",
+                "type": "DIALOGUE_SCENE",
+                "dialogue": [
+                    {"speaker": "NPC_SARAH_MANAGER", "text": "Bonne question. On peut reporter la partie analytics à la phase 2.", "emote": "thoughtful"},
+                    {"speaker": "PLAYER", "text": "OK. Avec ça, c'est faisable. Je te fais un plan d'ici demain matin."},
+                    {"speaker": "NPC_SARAH_MANAGER", "text": "Parfait. C'est exactement ce qu'il me fallait.", "emote": "satisfied"}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S4_WRAP_UP"}]
+            },
+            {
+                "id": "S3_OUTCOME_C",
+                "type": "DIALOGUE_SCENE",
+                "dialogue": [
+                    {"speaker": "NPC_SARAH_MANAGER", "text": "...", "emote": "disappointed"},
+                    {"speaker": "NPC_SARAH_MANAGER", "text": "D'accord. Je vais voir avec quelqu'un d'autre alors.", "emote": "cold"}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S4_WRAP_UP"}]
+            },
+            {
+                "id": "S3_OUTCOME_D",
+                "type": "DIALOGUE_SCENE",
+                "dialogue": [
+                    {"speaker": "NPC_SARAH_MANAGER", "text": "Bonne idée. Je vais lui en parler.", "emote": "approving"},
+                    {"speaker": "NPC_SARAH_MANAGER", "text": "Vous formez une bonne équipe tous les deux.", "emote": "pleased"}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S4_WRAP_UP"}]
+            },
+            {
+                "id": "S4_WRAP_UP",
+                "type": "RESOLUTION",
+                "rewards": {
+                    "xp": 150,
+                    "items": [{"item_id": "ITEM_PLANNING_TEMPLATE", "qty": 1, "name": "Template de planning", "description": "Un modèle pour mieux gérer les délais serrés."}],
+                    "badges": [{"badge_id": "BADGE_DEADLINE_SURVIVOR", "name": "Survivant du deadline", "description": "Tu as géré ta première urgence client."}]
+                },
+                "debrief": {
+                    "headline": "Gérer une demande urgente",
+                    "skills_touched": [
+                        {"skill_id": "SKILL_NEGOCIATION", "label": "Négociation", "level_hint": "Base→Intermédiaire"},
+                        {"skill_id": "SKILL_GESTION_TEMPS", "label": "Gestion du temps", "level_hint": "Base→Intermédiaire"},
+                        {"skill_id": "SKILL_ASSERTIVITE", "label": "Assertivité", "level_hint": "Base"}
+                    ],
+                    "next_tip": "Astuce : Face à une demande impossible, négocie toujours le périmètre plutôt que de dire non ou de tout accepter."
+                },
+                "next_quest_id": "Q003_CONFLIT_EQUIPE"
+            }
+        ]
+    }
+}
+
+QUEST_003 = {
+    "quest_id": "Q003_CONFLIT_EQUIPE",
+    "version": "1.0.0",
+    "title": "Le conflit d'équipe",
+    "chapter": 1,
+    "summary": "Une tension éclate entre Marc et Julien à la cafétéria. Tu dois intervenir ou observer sans prendre parti.",
+    "quest_giver_npc_id": "NPC_LUCAS_DISCRET",
+    "primary_npc_ids": ["NPC_MARC_SENIOR", "NPC_JULIEN_JUNIOR", "NPC_LUCAS_DISCRET"],
+    "location": {
+        "map_id": "NOVA_FLOOR_01",
+        "required_room_id": "ROOM_CAFETERIA",
+        "trigger_zone_id": "ZONE_COFFEE_CORNER"
+    },
+    "availability": {
+        "requires_quests_completed": ["Q002_DEADLINE_IMPOSSIBLE"],
+        "requires_player_level_min": 2,
+        "requires_time": {
+            "day_min": 3,
+            "day_max": 10,
+            "time_block": "MIDDAY"
+        }
+    },
+    "objectives": [
+        {"id": "OBJ_1", "type": "GO_TO", "target": "ROOM_CAFETERIA", "text": "Va prendre un café."},
+        {"id": "OBJ_2", "type": "DIALOGUE", "target": "NPC_LUCAS_DISCRET", "text": "Lucas t'interpelle discrètement."},
+        {"id": "OBJ_3", "type": "CHOICE", "target": "NPC_MARC_SENIOR", "text": "Décide comment intervenir dans le conflit."},
+        {"id": "OBJ_4", "type": "RESOLVE", "target": "SCENE_END", "text": "Résoudre ou quitter la situation."}
+    ],
+    "tags": ["conflict", "mediation", "team", "emotional_intelligence"],
+    "recommended_stats": {"RELATIONNEL": 5, "COMMUNICATION": 4, "RESILIENCE": 4},
+    "state_machine": {
+        "start_state": "S0_ENTER_CAFE",
+        "states": [
+            {
+                "id": "S0_ENTER_CAFE",
+                "type": "TRIGGER",
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S1_INTRO"}]
+            },
+            {
+                "id": "S1_INTRO",
+                "type": "DIALOGUE_SCENE",
+                "participants": [
+                    {"npc_id": "NPC_LUCAS_DISCRET", "role": "informer"},
+                    {"npc_id": "NPC_MARC_SENIOR", "role": "aggressor"},
+                    {"npc_id": "NPC_JULIEN_JUNIOR", "role": "victim"}
+                ],
+                "dialogue": [
+                    {"speaker": "NPC_LUCAS_DISCRET", "text": "(chuchote) Hé... tu arrives au bon moment. Ça chauffe là-bas.", "emote": "worried"},
+                    {"speaker": "NPC_MARC_SENIOR", "text": "Non mais sérieusement, t'as fait quoi pendant deux jours ? C'est du travail de stagiaire ça !", "emote": "angry"},
+                    {"speaker": "NPC_JULIEN_JUNIOR", "text": "Je... j'ai fait ce qu'on m'a demandé. C'est pas ma faute si les specs étaient floues.", "emote": "defensive"},
+                    {"speaker": "NPC_LUCAS_DISCRET", "text": "(te regarde) Tu fais quoi ?", "emote": "questioning"}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S2_CHOICE"}]
+            },
+            {
+                "id": "S2_CHOICE",
+                "type": "CHOICE",
+                "prompt": "Le ton monte entre Marc et Julien. Plusieurs collègues observent la scène. Que fais-tu ?",
+                "choices": [
+                    {
+                        "id": "C_A_MEDIATE",
+                        "label": "« Hé, du calme. On peut discuter de ça tranquillement, non ? »",
+                        "conditions": [],
+                        "effects": [
+                            {"type": "STAT_DELTA", "stat": "RELATIONNEL", "delta": 2},
+                            {"type": "STAT_DELTA", "stat": "COMMUNICATION", "delta": 2},
+                            {"type": "STAT_DELTA", "stat": "LEADERSHIP", "delta": 1},
+                            {"type": "RELATION_DELTA", "npc_id": "NPC_MARC_SENIOR", "delta": -2},
+                            {"type": "RELATION_DELTA", "npc_id": "NPC_JULIEN_JUNIOR", "delta": 8},
+                            {"type": "RELATION_DELTA", "npc_id": "NPC_LUCAS_DISCRET", "delta": 5},
+                            {"type": "REPUTATION_DELTA", "metric": "TRUST_SOCIAL", "delta": 4},
+                            {"type": "STRESS_DELTA", "delta": 8}
+                        ],
+                        "next_state": "S3_OUTCOME_A",
+                        "feedback": "Tu as osé intervenir. C'est courageux et ça peut désamorcer la situation, mais attention à ne pas devenir la cible."
+                    },
+                    {
+                        "id": "C_B_SUPPORT_JULIEN",
+                        "label": "« Marc, c'est peut-être pas le lieu pour régler ça. Julien, viens on va parler ailleurs. »",
+                        "conditions": [],
+                        "effects": [
+                            {"type": "STAT_DELTA", "stat": "RELATIONNEL", "delta": 3},
+                            {"type": "STAT_DELTA", "stat": "RESILIENCE", "delta": 1},
+                            {"type": "RELATION_DELTA", "npc_id": "NPC_MARC_SENIOR", "delta": -6},
+                            {"type": "RELATION_DELTA", "npc_id": "NPC_JULIEN_JUNIOR", "delta": 12},
+                            {"type": "REPUTATION_DELTA", "metric": "TRUST_SOCIAL", "delta": 3},
+                            {"type": "STRESS_DELTA", "delta": 6}
+                        ],
+                        "next_state": "S3_OUTCOME_B",
+                        "feedback": "Tu as protégé Julien, mais tu risques de te mettre Marc à dos. Parfois, prendre parti a des conséquences."
+                    },
+                    {
+                        "id": "C_C_OBSERVE",
+                        "label": "(Observer sans intervenir et prendre son café)",
+                        "conditions": [],
+                        "effects": [
+                            {"type": "STAT_DELTA", "stat": "ANALYSE", "delta": 1},
+                            {"type": "STAT_DELTA", "stat": "RELATIONNEL", "delta": -1},
+                            {"type": "RELATION_DELTA", "npc_id": "NPC_JULIEN_JUNIOR", "delta": -3},
+                            {"type": "RELATION_DELTA", "npc_id": "NPC_LUCAS_DISCRET", "delta": -2},
+                            {"type": "REPUTATION_DELTA", "metric": "TRUST_SOCIAL", "delta": -2},
+                            {"type": "STRESS_DELTA", "delta": 3}
+                        ],
+                        "next_state": "S3_OUTCOME_C",
+                        "feedback": "Tu as choisi la prudence. C'est parfois sage, mais les autres ont remarqué ton silence."
+                    },
+                    {
+                        "id": "C_D_REDIRECT",
+                        "label": "« Marc, t'as deux minutes ? Sarah m'a parlé d'un truc sur le projet, ça t'intéresse. »",
+                        "conditions": [{"type": "STAT_MIN", "stat": "INFLUENCE", "value": 4}],
+                        "effects": [
+                            {"type": "STAT_DELTA", "stat": "INFLUENCE", "delta": 3},
+                            {"type": "STAT_DELTA", "stat": "COMMUNICATION", "delta": 1},
+                            {"type": "STAT_DELTA", "stat": "RELATIONNEL", "delta": 2},
+                            {"type": "RELATION_DELTA", "npc_id": "NPC_MARC_SENIOR", "delta": 2},
+                            {"type": "RELATION_DELTA", "npc_id": "NPC_JULIEN_JUNIOR", "delta": 5},
+                            {"type": "RELATION_DELTA", "npc_id": "NPC_LUCAS_DISCRET", "delta": 4},
+                            {"type": "REPUTATION_DELTA", "metric": "REPUTATION_INTERNAL", "delta": 3},
+                            {"type": "STRESS_DELTA", "delta": 2}
+                        ],
+                        "next_state": "S3_OUTCOME_D",
+                        "feedback": "Malin ! Tu as détourné l'attention de Marc sans confrontation directe. Technique efficace de désescalade."
+                    }
+                ]
+            },
+            {
+                "id": "S3_OUTCOME_A",
+                "type": "DIALOGUE_SCENE",
+                "dialogue": [
+                    {"speaker": "NPC_MARC_SENIOR", "text": "De quoi tu te mêles ?", "emote": "irritated"},
+                    {"speaker": "NPC_JULIEN_JUNIOR", "text": "Merci...", "emote": "grateful"},
+                    {"speaker": "NPC_MARC_SENIOR", "text": "(soupire) Bon. On en reparle plus tard. Mais c'est pas fini.", "emote": "frustrated"}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S4_WRAP_UP"}]
+            },
+            {
+                "id": "S3_OUTCOME_B",
+                "type": "DIALOGUE_SCENE",
+                "dialogue": [
+                    {"speaker": "NPC_MARC_SENIOR", "text": "Super, maintenant il a besoin d'un garde du corps.", "emote": "sarcastic"},
+                    {"speaker": "NPC_JULIEN_JUNIOR", "text": "Merci, vraiment. Je savais plus quoi dire.", "emote": "relieved"},
+                    {"speaker": "NPC_LUCAS_DISCRET", "text": "(te fait un signe de tête approbateur)", "emote": "approving"}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S4_WRAP_UP"}]
+            },
+            {
+                "id": "S3_OUTCOME_C",
+                "type": "DIALOGUE_SCENE",
+                "dialogue": [
+                    {"speaker": "NPC_MARC_SENIOR", "text": "(continue à critiquer Julien)", "emote": "aggressive"},
+                    {"speaker": "NPC_JULIEN_JUNIOR", "text": "(part précipitamment)", "emote": "upset"},
+                    {"speaker": "NPC_LUCAS_DISCRET", "text": "(te regarde avec déception)", "emote": "disappointed"}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S4_WRAP_UP"}]
+            },
+            {
+                "id": "S3_OUTCOME_D",
+                "type": "DIALOGUE_SCENE",
+                "dialogue": [
+                    {"speaker": "NPC_MARC_SENIOR", "text": "Ah oui ? OK, montre-moi. (s'éloigne avec toi)", "emote": "interested"},
+                    {"speaker": "NPC_JULIEN_JUNIOR", "text": "(te lance un regard reconnaissant)", "emote": "thankful"},
+                    {"speaker": "NPC_LUCAS_DISCRET", "text": "(sourit discrètement)", "emote": "impressed"}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S4_WRAP_UP"}]
+            },
+            {
+                "id": "S4_WRAP_UP",
+                "type": "RESOLUTION",
+                "rewards": {
+                    "xp": 180,
+                    "items": [{"item_id": "ITEM_MEDIATION_GUIDE", "qty": 1, "name": "Guide de médiation", "description": "Un aide-mémoire pour gérer les conflits en équipe."}],
+                    "badges": [{"badge_id": "BADGE_PEACEKEEPER", "name": "Gardien de la paix", "description": "Tu as navigué ton premier conflit d'équipe."}]
+                },
+                "debrief": {
+                    "headline": "Gérer un conflit interpersonnel",
+                    "skills_touched": [
+                        {"skill_id": "SKILL_MEDIATION", "label": "Médiation", "level_hint": "Base→Intermédiaire"},
+                        {"skill_id": "SKILL_INTELLIGENCE_EMOTIONNELLE", "label": "Intelligence émotionnelle", "level_hint": "Base→Intermédiaire"},
+                        {"skill_id": "SKILL_INFLUENCE", "label": "Influence", "level_hint": "Base"}
+                    ],
+                    "next_tip": "Astuce : Dans un conflit, évite de prendre parti publiquement. Cherche plutôt à déplacer la conversation ou à calmer les émotions."
+                },
+                "next_quest_id": "Q004_PRESENTATION_DIRECTION"
+            }
+        ]
+    }
+}
+
+# Populate ALL_QUESTS list
+ALL_QUESTS = [QUEST_001, QUEST_002, QUEST_003]
+
+# Helper to get quest by ID
+def get_quest_by_id(quest_id: str):
+    for quest in ALL_QUESTS:
+        if quest["quest_id"] == quest_id:
+            return quest
+    return None
+
 # ============== HELPER FUNCTIONS ==============
 
 def hash_password(password: str) -> str:

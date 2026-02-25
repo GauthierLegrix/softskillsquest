@@ -116,13 +116,13 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({
               playerSprite ? (
                 <Image source={playerSprite} style={styles.avatarImage} />
               ) : (
-                <TopDownAvatar color={COLORS.primary} size={56} isPlayer />
+                <TopDownAvatar color={COLORS.primary} size={44} isPlayer />
               )
             ) : (
               npcSprite ? (
                 <Image source={npcSprite} style={styles.avatarImage} />
               ) : (
-                <TopDownAvatar color={npc?.avatar_color || '#666'} size={56} />
+                <TopDownAvatar color={npc?.avatar_color || '#666'} size={44} />
               )
             )}
           </View>

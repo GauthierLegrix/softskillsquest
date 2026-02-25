@@ -290,7 +290,6 @@ export default function GameScreen() {
             <Text style={styles.hintText}>Glisse ton avatar vers un collègue</Text>
           </View>
         )}
-      </ImageBackground>
 
       {/* NPC Info Modal */}
       <Modal

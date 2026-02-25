@@ -181,6 +181,70 @@ export default function GameScreen() {
     loadPlayer();
   }, []);
 
+  // Initialize editable positions when entering editor mode
+  useEffect(() => {
+    if (editorMode) {
+      const positions: Record<string, { x: number; y: number }> = {};
+      Object.entries(npcPositions).forEach(([npcId, pos]) => {
+        positions[npcId] = { x: pos.x, y: pos.y };
+      });
+      setEditablePositions(positions);
+      setShowCoordinatesPanel(true);
+    }
+  }, [editorMode, npcPositions]);
+
+  // Get positions to display (editable in editor mode, normal otherwise)
+  const displayPositions = editorMode ? editablePositions : npcPositions;
+
+  // Handle NPC drag in editor mode
+  const handleNpcDrag = (npcId: string, gestureState: any) => {
+    const newX = Math.max(0, Math.min(1, gestureState.moveX / MAP_WIDTH));
+    const newY = Math.max(0, Math.min(1, (gestureState.moveY - MAP_TOP) / MAP_HEIGHT));
+    
+    setEditablePositions(prev => ({
+      ...prev,
+      [npcId]: { x: newX, y: newY }
+    }));
+  };
+
+  // Generate coordinates text for copying
+  const generateCoordinatesText = () => {
+    const lines = Object.entries(editablePositions).map(([npcId, pos]) => {
+      const npcName = NPC_NAMES[npcId] || npcId;
+      return `'${npcId}': { x: ${pos.x.toFixed(2)}, y: ${pos.y.toFixed(2)} }, // ${npcName}`;
+    });
+    return lines.join('\n');
+  };
+
+  // Copy coordinates to clipboard
+  const copyCoordinates = async () => {
+    const text = generateCoordinatesText();
+    console.log('=== COORDINATES FOR QUEST ===');
+    console.log(text);
+    console.log('=============================');
+    Alert.alert(
+      'Coordonnées copiées',
+      'Les coordonnées ont été affichées dans les logs. Envoyez-moi une capture d\'écran du panneau de coordonnées.',
+      [{ text: 'OK' }]
+    );
+  };
+
+  // NPC Names for display
+  const NPC_NAMES: Record<string, string> = {
+    'NPC_THOMAS_CEO': '1. Thomas (CEO)',
+    'NPC_EMMA_BIENETRE': '2. Emma',
+    'NPC_LUCAS_DISCRET': '3. Lucas',
+    'NPC_HUGO_IT': '4. Hugo',
+    'NPC_AMINA_RH': '5. Amina',
+    'NPC_SOFIA_CONSULTANT': '6. Sofia',
+    'NPC_SARAH_MANAGER': '7. Sarah',
+    'NPC_MARC_SENIOR': '8. Marc',
+    'NPC_LEA_COMMERCIAL': '9. Léa',
+    'NPC_CLARA_COMM': '10. Clara',
+    'NPC_ANTOINE_FINANCE': '11. Antoine',
+    'NPC_JULIEN_JUNIOR': '12. Julien',
+  };
+
   // Ref to store the latest npcs for the PanResponder
   const npcsRef = useRef(npcs);
   useEffect(() => {

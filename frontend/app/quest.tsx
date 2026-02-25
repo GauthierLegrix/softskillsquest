@@ -341,6 +341,7 @@ export default function QuestScreen() {
               dialogue={currentQuestState.dialogue[questDialogueIndex]}
               npcs={npcs}
               playerName={player?.avatar_name || 'Joueur'}
+              playerAvatar={player?.selected_avatar}
               onAdvance={handleAdvance}
             />
           )}
@@ -351,6 +352,7 @@ export default function QuestScreen() {
               prompt={currentQuestState.prompt}
               npcs={npcs}
               playerName={player?.avatar_name || 'Joueur'}
+              playerAvatar={player?.selected_avatar}
               playerStats={player?.stats}
               playerTalents={player?.talents}
               onSelectChoice={handleSelectChoice}

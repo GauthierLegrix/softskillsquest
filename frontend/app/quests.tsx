@@ -233,6 +233,128 @@ export default function QuestsListScreen() {
           );
         })}
       </ScrollView>
+
+      {/* Quest Result Modal */}
+      <Modal
+        visible={showResultModal}
+        transparent={true}
+        animationType="slide"
+        onRequestClose={() => setShowResultModal(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.resultModalContent}>
+            <ScrollView showsVerticalScrollIndicator={false}>
+              {selectedQuestResult && selectedQuest && (
+                <>
+                  {/* Header with Trophy */}
+                  <View style={styles.resultHeader}>
+                    <View style={styles.trophyIcon}>
+                      <Ionicons name="trophy" size={50} color="#FFD700" />
+                    </View>
+                    <Text style={styles.resultTitle}>Quête Terminée !</Text>
+                    <Text style={styles.resultQuestName}>{selectedQuest.title}</Text>
+                  </View>
+
+                  {/* XP Gained */}
+                  <View style={styles.xpSection}>
+                    <View style={styles.xpBadge}>
+                      <Ionicons name="star" size={24} color={COLORS.primary} />
+                      <Text style={styles.xpValue}>+{selectedQuestResult.xp_gained} XP</Text>
+                    </View>
+                    {selectedQuestResult.level_up && (
+                      <View style={styles.levelUpBadge}>
+                        <Ionicons name="arrow-up-circle" size={20} color={COLORS.green} />
+                        <Text style={styles.levelUpText}>Niveau {selectedQuestResult.new_level} !</Text>
+                      </View>
+                    )}
+                  </View>
+
+                  {/* Badge Earned */}
+                  {selectedQuestResult.badge_name && (
+                    <View style={styles.badgeEarnedSection}>
+                      <View style={styles.badgeEarnedIcon}>
+                        <Ionicons name="ribbon" size={30} color="#FF9800" />
+                      </View>
+                      <Text style={styles.badgeEarnedName}>{selectedQuestResult.badge_name}</Text>
+                    </View>
+                  )}
+
+                  {/* Skills Improved */}
+                  {selectedQuestResult.skills_touched && selectedQuestResult.skills_touched.length > 0 && (
+                    <View style={styles.skillsSection}>
+                      <Text style={styles.sectionLabel}>Compétences développées</Text>
+                      {selectedQuestResult.skills_touched.map((skill: any, index: number) => (
+                        <View key={index} style={styles.skillRow}>
+                          <View style={styles.skillInfo}>
+                            <Ionicons name="trending-up" size={18} color={COLORS.green} />
+                            <Text style={styles.skillName}>{skill.label}</Text>
+                          </View>
+                          <View style={styles.skillLevel}>
+                            <Text style={styles.skillLevelText}>{skill.level_hint}</Text>
+                          </View>
+                        </View>
+                      ))}
+                    </View>
+                  )}
+
+                  {/* Feedback Message */}
+                  {selectedQuestResult.debrief_message && (
+                    <View style={styles.feedbackBox}>
+                      <Ionicons name="chatbubble-ellipses" size={20} color={COLORS.info} />
+                      <Text style={styles.feedbackText}>{selectedQuestResult.debrief_message}</Text>
+                    </View>
+                  )}
+
+                  {/* Tips */}
+                  {selectedQuestResult.debrief_tips && selectedQuestResult.debrief_tips.length > 0 && (
+                    <View style={styles.tipsBox}>
+                      <Ionicons name="bulb" size={20} color="#8B7355" />
+                      <Text style={styles.tipsText}>{selectedQuestResult.debrief_tips[0]}</Text>
+                    </View>
+                  )}
+
+                  {/* Items Received */}
+                  {selectedQuestResult.items_received && selectedQuestResult.items_received.length > 0 && (
+                    <View style={styles.itemsSection}>
+                      <Text style={styles.sectionLabel}>Objets reçus</Text>
+                      {selectedQuestResult.items_received.map((item: any, index: number) => (
+                        <View key={index} style={styles.itemRow}>
+                          <Ionicons name="document-text" size={20} color={COLORS.primary} />
+                          <Text style={styles.itemName}>{item.name}</Text>
+                        </View>
+                      ))}
+                    </View>
+                  )}
+
+                  {/* Badges Received */}
+                  {selectedQuestResult.badges_received && selectedQuestResult.badges_received.length > 0 && (
+                    <View style={styles.badgesSection}>
+                      <Text style={styles.sectionLabel}>Badges obtenus</Text>
+                      {selectedQuestResult.badges_received.map((badge: any, index: number) => (
+                        <View key={index} style={styles.badgeRow}>
+                          <Ionicons name="ribbon" size={20} color="#FF9800" />
+                          <View style={styles.badgeInfo}>
+                            <Text style={styles.badgeName}>{badge.name}</Text>
+                            <Text style={styles.badgeDesc}>{badge.description}</Text>
+                          </View>
+                        </View>
+                      ))}
+                    </View>
+                  )}
+                </>
+              )}
+            </ScrollView>
+
+            {/* Close Button */}
+            <TouchableOpacity 
+              style={styles.continueButton} 
+              onPress={() => setShowResultModal(false)}
+            >
+              <Text style={styles.continueButtonText}>Continuer</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }

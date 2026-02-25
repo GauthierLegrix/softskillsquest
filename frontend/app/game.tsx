@@ -283,7 +283,7 @@ export default function GameScreen() {
       </View>
 
       {/* NPCs */}
-      {Object.entries(NPC_POSITIONS).map(([npcId, pos]) => {
+      {Object.entries(getNPCPositions()).map(([npcId, pos]) => {
         const sprite = NPC_SPRITES[npcId];
         const isNear = nearbyNPC?.npc_id === npcId;
         

@@ -252,8 +252,8 @@ const styles = StyleSheet.create({
     marginLeft: SPACING.md,
   },
   headerTitle: {
+    fontFamily: 'Montserrat_700Bold',
     fontSize: FONTS.sizes.xl,
-    fontWeight: 'bold',
     color: COLORS.primary,
   },
   headerSubtitle: {
@@ -288,8 +288,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   progressValue: {
+    fontFamily: 'Montserrat_700Bold',
     fontSize: FONTS.sizes.xxl,
-    fontWeight: 'bold',
     color: COLORS.primary,
   },
   progressLabel: {
@@ -303,8 +303,8 @@ const styles = StyleSheet.create({
     marginHorizontal: SPACING.md,
   },
   sectionTitle: {
+    fontFamily: 'Montserrat_700Bold',
     fontSize: FONTS.sizes.lg,
-    fontWeight: 'bold',
     color: COLORS.textPrimary,
     marginBottom: SPACING.md,
   },
@@ -331,8 +331,8 @@ const styles = StyleSheet.create({
     marginRight: SPACING.md,
   },
   questNumberText: {
+    fontFamily: 'Montserrat_600SemiBold',
     fontSize: FONTS.sizes.md,
-    fontWeight: 'bold',
   },
   questInfo: {
     flex: 1,
@@ -344,8 +344,8 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   questTitle: {
+    fontFamily: 'Montserrat_600SemiBold',
     fontSize: FONTS.sizes.md,
-    fontWeight: 'bold',
     color: COLORS.textPrimary,
     flex: 1,
   },
@@ -361,8 +361,8 @@ const styles = StyleSheet.create({
     marginLeft: SPACING.sm,
   },
   statusText: {
+    fontFamily: 'Montserrat_600SemiBold',
     fontSize: FONTS.sizes.xs,
-    fontWeight: 'bold',
     marginLeft: 4,
   },
   questSummary: {

@@ -227,7 +227,7 @@ export default function GameScreen() {
               styles.npcContainer,
               {
                 left: pos.x * MAP_WIDTH - 22,
-                top: HEADER_HEIGHT + pos.y * MAP_HEIGHT - 22,
+                top: MAP_TOP + pos.y * MAP_HEIGHT - 22,
               },
               isNear && styles.npcHighlight,
             ]}
@@ -257,7 +257,7 @@ export default function GameScreen() {
             styles.playerMarker,
             {
               left: playerPos.x * MAP_WIDTH - 18,
-              top: HEADER_HEIGHT + playerPos.y * MAP_HEIGHT - 18,
+              top: MAP_TOP + playerPos.y * MAP_HEIGHT - 18,
             },
           ]}
         >

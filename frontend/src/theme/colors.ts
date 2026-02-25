@@ -1,4 +1,4 @@
-// Theme colors - New brand colors
+// Theme colors - New brand colors (Light theme)
 export const COLORS = {
   // Primary colors (brand)
   primary: '#feeb17',        // Yellow - dominant
@@ -13,15 +13,15 @@ export const COLORS = {
   orange: '#ef7c19',
   blue: '#108bcc',
   
-  // Background colors
-  background: '#202020',     // Dark (from brand)
-  backgroundLight: '#2a2a2a',
-  backgroundCard: '#333333',
+  // Background colors (WHITE THEME)
+  background: '#ffffff',     // White background
+  backgroundLight: '#f5f5f5',
+  backgroundCard: '#f0f0f0',
   
-  // Text colors
-  textPrimary: '#ffffff',
-  textSecondary: '#b0b0b0',
-  textYellow: '#feeb17',
+  // Text colors (adapted for white background)
+  textPrimary: '#202020',    // Dark text on white
+  textSecondary: '#666666',
+  textYellow: '#d4a500',     // Darker yellow for readability on white
   
   // Status colors (using brand colors)
   success: '#26a94f',        // Green
@@ -46,11 +46,11 @@ export const COLORS = {
   },
   
   // Office map colors
-  floor: '#2A2A2A',
-  wall: '#404040',
-  furniture: '#3A3A3A',
-  desk: '#5D4E37',
-  chair: '#4A4A4A',
+  floor: '#e0e0e0',
+  wall: '#c0c0c0',
+  furniture: '#d0d0d0',
+  desk: '#8B7355',
+  chair: '#a0a0a0',
   plant: '#26a94f',
 };
 

@@ -467,8 +467,8 @@ const styles = StyleSheet.create({
   },
   fullscreenMap: {
     flex: 1,
-    width: SCREEN_WIDTH,
-    height: SCREEN_HEIGHT,
+    width: '100%',
+    height: '100%',
   },
   topOverlay: {
     position: 'absolute',
@@ -479,10 +479,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: SPACING.md,
-    paddingTop: 50,
-    paddingBottom: SPACING.md,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    zIndex: 10,
+    paddingTop: 40,
+    paddingBottom: SPACING.sm,
+    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+    zIndex: 100,
   },
   topButton: {
     width: 40,

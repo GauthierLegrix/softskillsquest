@@ -847,7 +847,9 @@ const styles = StyleSheet.create({
   chatInputContainer: {
     flexDirection: 'row',
     alignItems: 'flex-end',
-    padding: SPACING.md,
+    paddingHorizontal: SPACING.md,
+    paddingTop: SPACING.md,
+    paddingBottom: 34, // Safe area for iPhone home indicator
     borderTopWidth: 1,
     borderTopColor: COLORS.backgroundLight,
     backgroundColor: COLORS.backgroundCard,

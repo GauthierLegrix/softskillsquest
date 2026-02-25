@@ -60,6 +60,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   isLoading: true,
   player: null,
   npcs: [],
+  availableQuests: [],
   currentQuest: null,
   currentQuestState: null,
   questDialogueIndex: 0,

@@ -378,40 +378,54 @@ export default function ProfileScreen() {
 
         {activeTab === 'inventory' && (
           <View style={styles.tabContent}>
-            {player.inventory.length === 0 ? (
-              <View style={styles.emptyState}>
-                <Ionicons name="cube-outline" size={48} color="#444" />
-                <Text style={styles.emptyText}>Inventaire vide</Text>
-                <Text style={styles.emptySubtext}>Complète des quêtes pour obtenir des objets</Text>
-              </View>
-            ) : (
-              player.inventory.map((item, index) => (
-                <View key={index} style={styles.inventoryItem}>
-                  <Ionicons name="document-text" size={24} color="#9C27B0" />
-                  <View style={styles.itemInfo}>
-                    <Text style={styles.itemName}>{item.name}</Text>
-                    <Text style={styles.itemDesc}>{item.description}</Text>
-                  </View>
-                  <Text style={styles.itemQty}>x{item.qty}</Text>
+            {/* Ressources Section */}
+            <View style={styles.inventorySection}>
+              <Text style={styles.inventorySectionTitle}>Ressources</Text>
+              {player.inventory.length === 0 ? (
+                <View style={styles.emptyStateSmall}>
+                  <Ionicons name="folder-open-outline" size={32} color="#606060" />
+                  <Text style={styles.emptyTextSmall}>Aucune ressource</Text>
                 </View>
-              ))
-            )}
-
-            {/* Badges */}
-            {player.badges.length > 0 && (
-              <View style={styles.badgesSection}>
-                <Text style={styles.badgesSectionTitle}>Badges</Text>
-                {player.badges.map((badge, index) => (
-                  <View key={index} style={styles.badgeItem}>
-                    <Ionicons name="ribbon" size={24} color="#FF9800" />
-                    <View style={styles.badgeInfo}>
-                      <Text style={styles.badgeName}>{badge.name}</Text>
-                      <Text style={styles.badgeDesc}>{badge.description}</Text>
+              ) : (
+                player.inventory.map((item, index) => (
+                  <View key={index} style={styles.inventoryItem}>
+                    <View style={styles.itemIconContainer}>
+                      <Ionicons name="document-text" size={20} color={COLORS.primary} />
+                    </View>
+                    <View style={styles.itemInfo}>
+                      <Text style={styles.itemName}>{item.name}</Text>
+                      <Text style={styles.itemDesc}>{item.description}</Text>
+                    </View>
+                    <View style={styles.itemQtyBadge}>
+                      <Text style={styles.itemQtyText}>x{item.qty}</Text>
                     </View>
                   </View>
-                ))}
-              </View>
-            )}
+                ))
+              )}
+            </View>
+
+            {/* Badges Section */}
+            <View style={styles.inventorySection}>
+              <Text style={styles.inventorySectionTitle}>Badges</Text>
+              {player.badges.length === 0 ? (
+                <View style={styles.emptyStateSmall}>
+                  <Ionicons name="ribbon-outline" size={32} color="#606060" />
+                  <Text style={styles.emptyTextSmall}>Aucun badge</Text>
+                </View>
+              ) : (
+                player.badges.map((badge, index) => (
+                  <View key={index} style={styles.inventoryItem}>
+                    <View style={[styles.itemIconContainer, { backgroundColor: 'rgba(255, 152, 0, 0.2)' }]}>
+                      <Ionicons name="ribbon" size={20} color="#FF9800" />
+                    </View>
+                    <View style={styles.itemInfo}>
+                      <Text style={styles.itemName}>{badge.name}</Text>
+                      <Text style={styles.itemDesc}>{badge.description}</Text>
+                    </View>
+                  </View>
+                ))
+              )}
+            </View>
           </View>
         )}
 

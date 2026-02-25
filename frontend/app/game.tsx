@@ -775,7 +775,7 @@ const styles = StyleSheet.create({
     right: 0,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'flex-end',
+    justifyContent: 'space-between',
     paddingHorizontal: SPACING.md,
     paddingTop: 50,
     paddingBottom: SPACING.sm,
@@ -783,6 +783,9 @@ const styles = StyleSheet.create({
     zIndex: 1000,
     borderBottomWidth: 1,
     borderBottomColor: '#e0e0e0',
+  },
+  topLeft: {
+    flexDirection: 'row',
   },
   topButton: {
     width: 40,

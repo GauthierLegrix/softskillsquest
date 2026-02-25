@@ -476,7 +476,7 @@ const styles = StyleSheet.create({
     top: 0,
     left: 0,
     width: SCREEN_WIDTH,
-    height: SCREEN_WIDTH, // Square
+    height: SCREEN_WIDTH,
   },
   topOverlay: {
     position: 'absolute',

@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { useRouter, Link } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useGameStore } from '../../src/store/gameStore';
 import { COLORS, SPACING, FONTS } from '../../src/theme/colors';
 
@@ -36,7 +37,7 @@ export default function LoginScreen() {
 
     try {
       await login(email, password);
-      router.replace('/home');
+      router.replace('/game');
     } catch (err: any) {
       const message = err.response?.data?.detail || 'Erreur de connexion';
       setError(message);
@@ -46,98 +47,119 @@ export default function LoginScreen() {
   };
 
   return (
-    <KeyboardAvoidingView
-      style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-    >
-      <ScrollView
-        contentContainerStyle={styles.scrollContent}
-        keyboardShouldPersistTaps="handled"
+    <View style={styles.container}>
+      <LinearGradient
+        colors={[COLORS.dark, '#1a1a1a', COLORS.dark]}
+        style={styles.background}
+      />
+      <KeyboardAvoidingView
+        style={styles.keyboardView}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
-        {/* Logo */}
-        <View style={styles.header}>
-          <Image
-            source={require('../../assets/images/logo.png')}
-            style={styles.logo}
-            resizeMode="contain"
-          />
-        </View>
-
-        {/* Login Form */}
-        <View style={styles.form}>
-          {error ? (
-            <View style={styles.errorBox}>
-              <Ionicons name="alert-circle" size={20} color={COLORS.error} />
-              <Text style={styles.errorText}>{error}</Text>
-            </View>
-          ) : null}
-
-          <View style={styles.inputContainer}>
-            <Ionicons name="mail" size={20} color={COLORS.primary} style={styles.inputIcon} />
-            <TextInput
-              style={styles.input}
-              placeholder="Email"
-              placeholderTextColor={COLORS.textSecondary}
-              value={email}
-              onChangeText={setEmail}
-              keyboardType="email-address"
-              autoCapitalize="none"
-              autoCorrect={false}
+        <ScrollView
+          contentContainerStyle={styles.scrollContent}
+          keyboardShouldPersistTaps="handled"
+        >
+          {/* Logo */}
+          <View style={styles.header}>
+            <Image
+              source={require('../../assets/images/logo.png')}
+              style={styles.logo}
+              resizeMode="contain"
             />
+            <Text style={styles.title}>Connexion</Text>
+            <Text style={styles.subtitle}>Reprends ton aventure</Text>
           </View>
 
-          <View style={styles.inputContainer}>
-            <Ionicons name="lock-closed" size={20} color={COLORS.primary} style={styles.inputIcon} />
-            <TextInput
-              style={styles.input}
-              placeholder="Mot de passe"
-              placeholderTextColor={COLORS.textSecondary}
-              value={password}
-              onChangeText={setPassword}
-              secureTextEntry={!showPassword}
-            />
-            <TouchableOpacity
-              onPress={() => setShowPassword(!showPassword)}
-              style={styles.eyeIcon}
-            >
-              <Ionicons
-                name={showPassword ? 'eye-off' : 'eye'}
-                size={20}
-                color={COLORS.textSecondary}
+          {/* Login Form */}
+          <View style={styles.form}>
+            {error ? (
+              <View style={styles.errorBox}>
+                <Ionicons name="alert-circle" size={20} color={COLORS.error} />
+                <Text style={styles.errorText}>{error}</Text>
+              </View>
+            ) : null}
+
+            <View style={styles.inputContainer}>
+              <Ionicons name="mail" size={20} color={COLORS.primary} style={styles.inputIcon} />
+              <TextInput
+                style={styles.input}
+                placeholder="Email"
+                placeholderTextColor={COLORS.textSecondary}
+                value={email}
+                onChangeText={setEmail}
+                keyboardType="email-address"
+                autoCapitalize="none"
+                autoCorrect={false}
               />
-            </TouchableOpacity>
-          </View>
+            </View>
 
-          <TouchableOpacity
-            style={[styles.loginButton, isLoading && styles.loginButtonDisabled]}
-            onPress={handleLogin}
-            disabled={isLoading}
-          >
-            {isLoading ? (
-              <ActivityIndicator color={COLORS.background} />
-            ) : (
-              <Text style={styles.loginButtonText}>Se connecter</Text>
-            )}
-          </TouchableOpacity>
-
-          <View style={styles.registerContainer}>
-            <Text style={styles.registerText}>Pas encore de compte ?</Text>
-            <Link href="/(auth)/register" asChild>
-              <TouchableOpacity>
-                <Text style={styles.registerLink}>S'inscrire</Text>
+            <View style={styles.inputContainer}>
+              <Ionicons name="lock-closed" size={20} color={COLORS.primary} style={styles.inputIcon} />
+              <TextInput
+                style={styles.input}
+                placeholder="Mot de passe"
+                placeholderTextColor={COLORS.textSecondary}
+                value={password}
+                onChangeText={setPassword}
+                secureTextEntry={!showPassword}
+              />
+              <TouchableOpacity
+                onPress={() => setShowPassword(!showPassword)}
+                style={styles.eyeIcon}
+              >
+                <Ionicons
+                  name={showPassword ? 'eye-off' : 'eye'}
+                  size={20}
+                  color={COLORS.textSecondary}
+                />
               </TouchableOpacity>
-            </Link>
+            </View>
+
+            <TouchableOpacity
+              style={[styles.loginButton, isLoading && styles.loginButtonDisabled]}
+              onPress={handleLogin}
+              disabled={isLoading}
+            >
+              {isLoading ? (
+                <ActivityIndicator color={COLORS.background} />
+              ) : (
+                <>
+                  <Text style={styles.loginButtonText}>Se connecter</Text>
+                  <Ionicons name="arrow-forward" size={20} color={COLORS.dark} />
+                </>
+              )}
+            </TouchableOpacity>
+
+            <View style={styles.registerContainer}>
+              <Text style={styles.registerText}>Pas encore de compte ?</Text>
+              <Link href="/(auth)/register" asChild>
+                <TouchableOpacity>
+                  <Text style={styles.registerLink}>S'inscrire</Text>
+                </TouchableOpacity>
+              </Link>
+            </View>
           </View>
-        </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: COLORS.dark,
+  },
+  background: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+  },
+  keyboardView: {
+    flex: 1,
   },
   scrollContent: {
     flexGrow: 1,
@@ -149,8 +171,20 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.xl,
   },
   logo: {
-    width: 250,
-    height: 150,
+    width: 120,
+    height: 120,
+  },
+  title: {
+    fontFamily: 'Montserrat_700Bold',
+    fontSize: 28,
+    color: COLORS.white,
+    marginTop: SPACING.md,
+  },
+  subtitle: {
+    fontFamily: 'Montserrat_400Regular',
+    fontSize: 14,
+    color: COLORS.textSecondary,
+    marginTop: SPACING.xs,
   },
   form: {
     width: '100%',
@@ -158,7 +192,7 @@ const styles = StyleSheet.create({
   errorBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(244, 67, 54, 0.1)',
+    backgroundColor: 'rgba(216, 40, 135, 0.15)',
     borderRadius: 12,
     padding: SPACING.md,
     marginBottom: SPACING.md,
@@ -166,6 +200,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.error,
   },
   errorText: {
+    fontFamily: 'Montserrat_400Regular',
     color: COLORS.error,
     marginLeft: SPACING.sm,
     flex: 1,
@@ -174,10 +209,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: COLORS.backgroundLight,
-    borderRadius: 12,
+    borderRadius: 16,
     marginBottom: SPACING.md,
     borderWidth: 2,
-    borderColor: COLORS.backgroundCard,
+    borderColor: 'transparent',
   },
   inputIcon: {
     paddingLeft: SPACING.md,
@@ -187,36 +222,42 @@ const styles = StyleSheet.create({
     padding: SPACING.md,
     color: COLORS.textPrimary,
     fontSize: FONTS.sizes.lg,
+    fontFamily: 'Montserrat_400Regular',
   },
   eyeIcon: {
     padding: SPACING.md,
   },
   loginButton: {
-    backgroundColor: COLORS.primary,
-    borderRadius: 12,
-    padding: SPACING.md,
+    flexDirection: 'row',
     alignItems: 'center',
-    marginTop: SPACING.sm,
+    justifyContent: 'center',
+    backgroundColor: COLORS.primary,
+    borderRadius: 30,
+    paddingVertical: SPACING.md,
+    paddingHorizontal: SPACING.xl,
+    marginTop: SPACING.md,
   },
   loginButtonDisabled: {
     opacity: 0.7,
   },
   loginButtonText: {
-    color: COLORS.background,
+    fontFamily: 'Montserrat_700Bold',
+    color: COLORS.dark,
     fontSize: FONTS.sizes.lg,
-    fontWeight: 'bold',
+    marginRight: SPACING.sm,
   },
   registerContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    marginTop: SPACING.lg,
+    marginTop: SPACING.xl,
   },
   registerText: {
+    fontFamily: 'Montserrat_400Regular',
     color: COLORS.textSecondary,
   },
   registerLink: {
+    fontFamily: 'Montserrat_600SemiBold',
     color: COLORS.primary,
-    fontWeight: 'bold',
     marginLeft: SPACING.sm,
   },
 });

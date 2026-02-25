@@ -372,8 +372,8 @@ export default function GameScreen() {
         transparent={false}
         onRequestClose={() => setShowChatModal(false)}
       >
-        <SafeAreaView style={styles.chatContainer}>
-          {/* Chat Header */}
+        <View style={styles.chatContainer}>
+          {/* Chat Header - with safe area padding for iPhone */}
           <View style={styles.chatHeader}>
             <TouchableOpacity 
               style={styles.chatCloseButton} 

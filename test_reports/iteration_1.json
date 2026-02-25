@@ -1,0 +1,94 @@
+{
+  "summary": "Backend API tests completed successfully - All 30 tests passing. Verified auth, NPCs, quests, and player endpoints with French UTF-8 support.",
+  "mode": "generate",
+  "baseline_commit": "4d4a145cf5d8984da332a610ce3b0f72eebfe6e3",
+  "head_commit": "4d4a145cf5d8984da332a610ce3b0f72eebfe6e3",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "regression_results": {
+    "total_specs": 30,
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0
+  },
+  "specs_created": [
+    "/app/backend/tests/test_auth_api.py",
+    "/app/backend/tests/test_npcs_api.py",
+    "/app/backend/tests/test_quests_api.py",
+    "/app/backend/tests/test_player_api.py",
+    "/app/backend/tests/conftest.py"
+  ],
+  "specs_updated": [],
+  "quarantined_tests": [],
+  "test_report_links": [
+    "/app/backend/tests/test_auth_api.py",
+    "/app/backend/tests/test_npcs_api.py",
+    "/app/backend/tests/test_quests_api.py",
+    "/app/backend/tests/test_player_api.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "updated_files": [
+    "/app/backend/tests/__init__.py",
+    "/app/backend/tests/conftest.py",
+    "/app/backend/tests/test_auth_api.py",
+    "/app/backend/tests/test_npcs_api.py",
+    "/app/backend/tests/test_quests_api.py",
+    "/app/backend/tests/test_player_api.py"
+  ],
+  "success_rate": {
+    "backend": "100%",
+    "frontend": "N/A (backend-only test run)"
+  },
+  "seed_data_creation": "No seed data required - using unique test users with UUID prefixes (TEST_*)",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Backend tests fully implemented and passing. Tests cover: auth registration/login (6 tests), NPCs endpoint with UTF-8 validation (6 tests), quests endpoint with French text validation (8 tests), player creation/retrieval with JWT auth (10 tests). All tests use unique identifiers to avoid conflicts.",
+  "test_details": {
+    "auth_tests": [
+      "test_register_new_user_success",
+      "test_register_duplicate_email_fails",
+      "test_register_duplicate_username_fails",
+      "test_login_success",
+      "test_login_wrong_password_fails",
+      "test_login_nonexistent_user_fails"
+    ],
+    "npcs_tests": [
+      "test_get_all_npcs_returns_12",
+      "test_npcs_have_required_fields",
+      "test_npcs_have_valid_french_utf8",
+      "test_npcs_include_expected_characters",
+      "test_get_single_npc_success",
+      "test_get_nonexistent_npc_returns_404"
+    ],
+    "quests_tests": [
+      "test_get_quests_returns_3_quests",
+      "test_quests_have_french_utf8_text",
+      "test_quests_have_required_fields",
+      "test_quests_include_expected_ids",
+      "test_get_quests_without_auth_fails",
+      "test_get_single_quest_success",
+      "test_get_nonexistent_quest_returns_404",
+      "test_quest_dialogue_has_french_text"
+    ],
+    "player_tests": [
+      "test_create_player_success",
+      "test_create_player_initializes_correct_stats",
+      "test_create_player_without_auth_fails",
+      "test_create_duplicate_player_fails",
+      "test_get_player_success",
+      "test_get_player_without_auth_fails",
+      "test_get_player_no_character_returns_404",
+      "test_get_player_verifies_data_persistence",
+      "test_invalid_token_rejected",
+      "test_malformed_auth_header_rejected"
+    ]
+  }
+}

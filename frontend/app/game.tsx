@@ -370,7 +370,10 @@ export default function GameScreen() {
         <SafeAreaView style={styles.chatContainer}>
           {/* Chat Header */}
           <View style={styles.chatHeader}>
-            <TouchableOpacity onPress={() => setShowChatModal(false)}>
+            <TouchableOpacity 
+              style={styles.chatCloseButton} 
+              onPress={() => setShowChatModal(false)}
+            >
               <Ionicons name="arrow-back" size={24} color={COLORS.primary} />
             </TouchableOpacity>
             {selectedNPC && (
@@ -386,6 +389,12 @@ export default function GameScreen() {
                 </View>
               </View>
             )}
+            <TouchableOpacity 
+              style={styles.chatCloseButtonX} 
+              onPress={() => setShowChatModal(false)}
+            >
+              <Ionicons name="close" size={28} color="#FF5252" />
+            </TouchableOpacity>
           </View>
 
           {/* Chat Messages */}

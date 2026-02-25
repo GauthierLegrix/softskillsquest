@@ -106,6 +106,27 @@ export default function ProfileScreen() {
     }
   };
 
+  // Handle logout
+  const { logout } = useGameStore();
+  
+  const handleLogout = () => {
+    Alert.alert(
+      'Déconnexion',
+      'Es-tu sûr de vouloir te déconnecter ?',
+      [
+        { text: 'Annuler', style: 'cancel' },
+        { 
+          text: 'Déconnexion', 
+          style: 'destructive',
+          onPress: async () => {
+            await logout();
+            router.replace('/welcome');
+          }
+        },
+      ]
+    );
+  };
+
   if (!player) {
     return (
       <SafeAreaView style={styles.container}>

@@ -362,6 +362,15 @@ export default function GameScreen() {
       
       {/* Top overlay with buttons - positioned at top */}
       <View style={styles.topOverlay}>
+        <View style={styles.topLeft}>
+          {/* Editor Mode Toggle */}
+          <TouchableOpacity 
+            style={[styles.topButton, editorMode && styles.editorButtonActive]} 
+            onPress={() => setEditorMode(!editorMode)}
+          >
+            <Ionicons name="construct" size={20} color={editorMode ? COLORS.white : COLORS.dark} />
+          </TouchableOpacity>
+        </View>
         <View style={styles.topRight}>
           <TouchableOpacity style={styles.topButton} onPress={() => router.push('/quests')}>
             <Ionicons name="list" size={22} color={COLORS.dark} />
@@ -372,11 +381,50 @@ export default function GameScreen() {
         </View>
       </View>
 
-      {/* NPCs */}
-      {Object.entries(npcPositions).map(([npcId, pos]) => {
+      {/* Editor Mode Banner */}
+      {editorMode && (
+        <View style={styles.editorBanner}>
+          <Text style={styles.editorBannerText}>MODE ÉDITEUR - Glissez les NPCs</Text>
+        </View>
+      )}
+
+      {/* NPCs - Draggable in editor mode */}
+      {Object.entries(displayPositions).map(([npcId, pos]) => {
         const sprite = NPC_SPRITES[npcId];
         const isNear = nearbyNPC?.npc_id === npcId;
         
+        if (editorMode) {
+          // Draggable NPC in editor mode
+          return (
+            <View
+              key={npcId}
+              style={[
+                styles.npcContainer,
+                styles.npcEditorMode,
+                {
+                  left: pos.x * MAP_WIDTH - 22,
+                  top: MAP_TOP + pos.y * MAP_HEIGHT - 22,
+                },
+              ]}
+              {...createNpcPanResponder(npcId).panHandlers}
+            >
+              {sprite && (
+                <Image
+                  source={sprite}
+                  style={styles.npcSprite}
+                  resizeMode="contain"
+                />
+              )}
+              <View style={styles.npcNumberBadge}>
+                <Text style={styles.npcNumberText}>
+                  {NPC_NAMES[npcId]?.split('.')[0] || '?'}
+                </Text>
+              </View>
+            </View>
+          );
+        }
+        
+        // Normal NPC (not in editor mode)
         return (
           <TouchableOpacity
             key={npcId}
@@ -398,6 +446,14 @@ export default function GameScreen() {
           >
             {sprite && (
               <Image
+                source={sprite}
+                style={styles.npcSprite}
+                resizeMode="contain"
+              />
+            )}
+          </TouchableOpacity>
+        );
+      })}
                 source={sprite}
                 style={styles.npcSprite}
                 resizeMode="contain"

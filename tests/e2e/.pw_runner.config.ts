@@ -11,7 +11,7 @@ export default defineConfig({
     ['json', { outputFile: '/root/.emergent/automation_output/20260225_143446/results.json' }],
   ],
   use: {
-    baseURL: 'https://quest-adventure-197.preview.emergentagent.com',
+    baseURL: 'https://quest-corporate.preview.emergentagent.com',
     screenshot: 'only-on-failure',
     trace: 'off',
     headless: true,

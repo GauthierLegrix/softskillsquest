@@ -416,7 +416,14 @@ export default function ProfileScreen() {
                 </View>
               ) : (
                 player.badges.map((badge, index) => (
-                  <View key={index} style={styles.inventoryItem}>
+                  <TouchableOpacity 
+                    key={index} 
+                    style={styles.inventoryItem}
+                    onPress={() => {
+                      setSelectedBadge(badge);
+                      setShowBadgeModal(true);
+                    }}
+                  >
                     <View style={[styles.itemIconContainer, { backgroundColor: 'rgba(255, 152, 0, 0.2)' }]}>
                       <Ionicons name="ribbon" size={20} color="#FF9800" />
                     </View>
@@ -424,7 +431,8 @@ export default function ProfileScreen() {
                       <Text style={styles.itemName}>{badge.name}</Text>
                       <Text style={styles.itemDesc}>{badge.description}</Text>
                     </View>
-                  </View>
+                    <Ionicons name="chevron-forward" size={20} color="#808080" />
+                  </TouchableOpacity>
                 ))
               )}
             </View>

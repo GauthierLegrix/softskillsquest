@@ -219,8 +219,8 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.lg,
   },
   welcomeTitle: {
+    fontFamily: 'Montserrat_700Bold',
     fontSize: FONTS.sizes.xxl,
-    fontWeight: 'bold',
     color: COLORS.textPrimary,
     marginBottom: SPACING.md,
   },
@@ -239,9 +239,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: SPACING.lg,
   },
   createButtonText: {
+    fontFamily: 'Montserrat_600SemiBold',
     color: COLORS.background,
     fontSize: FONTS.sizes.lg,
-    fontWeight: 'bold',
     marginLeft: SPACING.sm,
   },
   header: {
@@ -258,8 +258,8 @@ const styles = StyleSheet.create({
     marginLeft: SPACING.md,
   },
   playerName: {
+    fontFamily: 'Montserrat_700Bold',
     fontSize: FONTS.sizes.xl,
-    fontWeight: 'bold',
     color: COLORS.textPrimary,
   },
   playerLevel: {
@@ -288,8 +288,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   statValue: {
+    fontFamily: 'Montserrat_600SemiBold',
     fontSize: FONTS.sizes.lg,
-    fontWeight: 'bold',
     color: COLORS.primary,
   },
   statLabel: {
@@ -301,8 +301,8 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.lg,
   },
   sectionTitle: {
+    fontFamily: 'Montserrat_700Bold',
     fontSize: FONTS.sizes.lg,
-    fontWeight: 'bold',
     color: COLORS.primary,
     marginBottom: SPACING.md,
   },
@@ -328,8 +328,8 @@ const styles = StyleSheet.create({
     marginLeft: SPACING.md,
   },
   actionTitle: {
+    fontFamily: 'Montserrat_600SemiBold',
     fontSize: FONTS.sizes.lg,
-    fontWeight: 'bold',
     color: COLORS.textPrimary,
   },
   actionSubtitle: {

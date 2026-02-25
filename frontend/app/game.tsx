@@ -480,8 +480,8 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 0,
     left: 0,
-    width: SCREEN_WIDTH,
-    height: SCREEN_WIDTH,
+    width: MAP_WIDTH,
+    height: MAP_HEIGHT,
   },
   topOverlay: {
     position: 'absolute',

@@ -241,10 +241,10 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
   avatarImage: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    borderWidth: 3,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    borderWidth: 2,
     borderColor: COLORS.white,
   },
   

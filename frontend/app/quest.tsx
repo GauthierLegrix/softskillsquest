@@ -175,7 +175,11 @@ export default function QuestScreen() {
           {/* Quest giver */}
           {questGiver && (
             <View style={styles.questGiverCard}>
-              <TopDownAvatar color={questGiver.avatar_color} size={56} />
+              {NPC_SPRITES[questGiver.npc_id] ? (
+                <Image source={NPC_SPRITES[questGiver.npc_id]} style={styles.npcAvatarLarge} />
+              ) : (
+                <TopDownAvatar color={questGiver.avatar_color} size={56} />
+              )}
               <View style={styles.questGiverInfo}>
                 <Text style={styles.questGiverLabel}>Donnée par</Text>
                 <Text style={styles.questGiverName}>{questGiver.name}</Text>

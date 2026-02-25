@@ -63,21 +63,59 @@ const PLAYER_AVATARS: Record<string, any> = {
   'femme_4': require('../assets/images/player_avatars/femme_4.png'),
 };
 
-// NPC positions on the map (relative 0-1, based on the new square map)
-const NPC_POSITIONS: Record<string, { x: number; y: number; room: string }> = {
-  'NPC_THOMAS_CEO': { x: 0.85, y: 0.05, room: 'Bureau Manager' },
-  'NPC_SARAH_MANAGER': { x: 0.75, y: 0.10, room: 'Bureau Manager' },
-  'NPC_MARC_SENIOR': { x: 0.15, y: 0.15, room: 'Open Space' },
-  'NPC_AMINA_RH': { x: 0.75, y: 0.28, room: 'Bureau RH' },
-  'NPC_JULIEN_JUNIOR': { x: 0.25, y: 0.30, room: 'Open Space' },
-  'NPC_CLARA_COMM': { x: 0.15, y: 0.45, room: 'Open Space' },
-  'NPC_HUGO_IT': { x: 0.30, y: 0.55, room: 'Open Space' },
-  'NPC_LEA_COMMERCIAL': { x: 0.10, y: 0.65, room: 'Salle de Repos' },
-  'NPC_ANTOINE_FINANCE': { x: 0.85, y: 0.90, room: 'Bureau' },
-  'NPC_SOFIA_CONSULTANT': { x: 0.70, y: 0.60, room: 'Salle de Réunion' },
-  'NPC_LUCAS_DISCRET': { x: 0.25, y: 0.80, room: 'Salle de Repos' },
-  'NPC_EMMA_BIENETRE': { x: 0.55, y: 0.95, room: 'Accueil' },
+// NPC positions per quest (relative 0-1)
+// Legend: 1=CEO Thomas, 2=Emma, 3=Lucas, 4=Hugo, 5=Amina, 6=Sofia, 7=Sarah, 8=Marc, 9=Léa, 10=Clara, 11=Antoine, 12=Julien
+const NPC_POSITIONS_BY_QUEST: Record<string, Record<string, { x: number; y: number; room: string }>> = {
+  // Quest 1 - Réunion tendue
+  'Q001_REUNION_TENDUE': {
+    'NPC_THOMAS_CEO': { x: 0.17, y: 0.72, room: 'Salle de Repos' },        // Marker 1
+    'NPC_EMMA_BIENETRE': { x: 0.28, y: 0.58, room: 'Salle de Repos' },     // Marker 2
+    'NPC_LUCAS_DISCRET': { x: 0.17, y: 0.42, room: 'Open Space' },         // Marker 3
+    'NPC_HUGO_IT': { x: 0.23, y: 0.23, room: 'Open Space' },               // Marker 4
+    'NPC_AMINA_RH': { x: 0.69, y: 0.22, room: 'Bureau RH' },               // Marker 5
+    'NPC_SOFIA_CONSULTANT': { x: 0.49, y: 0.34, room: 'Couloir' },         // Marker 6
+    'NPC_SARAH_MANAGER': { x: 0.68, y: 0.56, room: 'Salle de Réunion' },   // Marker 7
+    'NPC_MARC_SENIOR': { x: 0.78, y: 0.59, room: 'Salle de Réunion' },     // Marker 8
+    'NPC_LEA_COMMERCIAL': { x: 0.75, y: 0.69, room: 'Salle de Réunion' },  // Marker 9
+    'NPC_CLARA_COMM': { x: 0.56, y: 0.57, room: 'Salle de Réunion' },      // Marker 10
+    'NPC_ANTOINE_FINANCE': { x: 0.83, y: 0.75, room: 'Bureau' },           // Marker 11
+    'NPC_JULIEN_JUNIOR': { x: 0.47, y: 0.68, room: 'Salle de Réunion' },   // Marker 12
+  },
+  // Quest 2 - Deadline impossible
+  'Q002_DEADLINE_IMPOSSIBLE': {
+    'NPC_THOMAS_CEO': { x: 0.67, y: 0.64, room: 'Entrée Réunion' },        // Marker 1
+    'NPC_EMMA_BIENETRE': { x: 0.52, y: 0.36, room: 'Couloir' },            // Marker 2
+    'NPC_LUCAS_DISCRET': { x: 0.17, y: 0.55, room: 'Open Space' },         // Marker 3
+    'NPC_HUGO_IT': { x: 0.19, y: 0.38, room: 'Open Space' },               // Marker 4
+    'NPC_AMINA_RH': { x: 0.69, y: 0.52, room: 'Bureau RH' },               // Marker 5
+    'NPC_SOFIA_CONSULTANT': { x: 0.59, y: 0.60, room: 'Bureau RH' },       // Marker 6
+    'NPC_SARAH_MANAGER': { x: 0.69, y: 0.24, room: 'Bureau Manager' },     // Marker 7
+    'NPC_MARC_SENIOR': { x: 0.27, y: 0.19, room: 'Open Space' },           // Marker 8
+    'NPC_LEA_COMMERCIAL': { x: 0.33, y: 0.19, room: 'Open Space' },        // Marker 9
+    'NPC_CLARA_COMM': { x: 0.66, y: 0.70, room: 'Entrée' },                // Marker 10
+    'NPC_ANTOINE_FINANCE': { x: 0.75, y: 0.67, room: 'Entrée' },           // Marker 11
+    'NPC_JULIEN_JUNIOR': { x: 0.26, y: 0.77, room: 'Open Space' },         // Marker 12
+  },
+  // Quest 3 - Conflit équipe
+  'Q003_CONFLIT_EQUIPE': {
+    'NPC_THOMAS_CEO': { x: 0.88, y: 0.70, room: 'Entrée' },                // Marker 1
+    'NPC_EMMA_BIENETRE': { x: 0.35, y: 0.70, room: 'Salle de Repos' },     // Marker 2
+    'NPC_LUCAS_DISCRET': { x: 0.42, y: 0.62, room: 'Salle de Repos' },     // Marker 3
+    'NPC_HUGO_IT': { x: 0.26, y: 0.13, room: 'Open Space' },               // Marker 4
+    'NPC_AMINA_RH': { x: 0.76, y: 0.18, room: 'Bureau RH' },               // Marker 5
+    'NPC_SOFIA_CONSULTANT': { x: 0.46, y: 0.55, room: 'Salle de Repos' },  // Marker 6
+    'NPC_SARAH_MANAGER': { x: 0.74, y: 0.07, room: 'Bureau Manager' },     // Marker 7
+    'NPC_MARC_SENIOR': { x: 0.33, y: 0.67, room: 'Salle de Repos' },       // Marker 8
+    'NPC_LEA_COMMERCIAL': { x: 0.26, y: 0.22, room: 'Open Space' },        // Marker 9
+    'NPC_CLARA_COMM': { x: 0.16, y: 0.55, room: 'Salle de Repos' },        // Marker 10
+    'NPC_ANTOINE_FINANCE': { x: 0.80, y: 0.79, room: 'Bureau' },           // Marker 11
+    'NPC_JULIEN_JUNIOR': { x: 0.35, y: 0.67, room: 'Salle de Repos' },     // Marker 12
+  },
 };
+
+// Default positions (used when no quest is active)
+const DEFAULT_NPC_POSITIONS: Record<string, { x: number; y: number; room: string }> = 
+  NPC_POSITIONS_BY_QUEST['Q001_REUNION_TENDUE'];
 
 export default function GameScreen() {
   const router = useRouter();

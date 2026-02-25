@@ -239,18 +239,19 @@ export default function QuestScreen() {
                     positions[index] || {},
                   ]}
                 >
-                  <PixelAvatar 
+                  <TopDownAvatar 
                     color={npc.avatar_color} 
                     size={48} 
-                    name={npc.name.split(' ')[0]}
                   />
+                  <Text style={styles.npcLabel}>{npc.name.split(' ')[0]}</Text>
                 </View>
               );
             })}
 
             {/* Player */}
             <View style={styles.playerPosition}>
-              <PixelAvatar color="#4CAF50" size={48} name="Vous" />
+              <TopDownAvatar color={COLORS.primary} size={48} isPlayer />
+              <Text style={styles.npcLabel}>Vous</Text>
             </View>
           </View>
         </View>

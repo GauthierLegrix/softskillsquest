@@ -38,7 +38,7 @@ export default function CreateCharacterScreen() {
     }
 
     if (avatarName.length < 2) {
-      setError('Le nom doit contenir au moins 2 caract\u00e8res');
+      setError('Le nom doit contenir au moins 2 caractères');
       return;
     }
 
@@ -49,7 +49,7 @@ export default function CreateCharacterScreen() {
       await createPlayer(avatarName.trim());
       router.replace('/home');
     } catch (err: any) {
-      const message = err.response?.data?.detail || 'Erreur lors de la cr\u00e9ation';
+      const message = err.response?.data?.detail || 'Erreur lors de la création';
       setError(message);
     } finally {
       setIsLoading(false);

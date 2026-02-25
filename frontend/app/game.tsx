@@ -599,9 +599,9 @@ const styles = StyleSheet.create({
   },
   playerRing: {
     position: 'absolute',
-    width: 54,
-    height: 54,
-    borderRadius: 27,
+    width: 46,
+    height: 46,
+    borderRadius: 23,
     borderWidth: 2,
     borderColor: COLORS.primary,
     opacity: 0.5,

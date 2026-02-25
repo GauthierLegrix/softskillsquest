@@ -25,6 +25,11 @@ import api from '../src/services/api';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
+// Map dimensions based on actual image (947 x 1393)
+const MAP_ASPECT_RATIO = 947 / 1393; // ~0.68
+const MAP_WIDTH = SCREEN_WIDTH;
+const MAP_HEIGHT = MAP_WIDTH / MAP_ASPECT_RATIO;
+
 // NPC sprite mapping
 const NPC_SPRITES: Record<string, any> = {
   'NPC_THOMAS_CEO': require('../assets/images/npcs/thomas_ceo.png'),

@@ -38,56 +38,49 @@
 - [x] Endpoints de progression de quête (start, choice, complete)
 - [x] Sauvegarde/chargement de partie
 
-### ✅ Frontend - UI de base
+### ✅ Frontend - UI complète
 - [x] Écran de connexion/inscription avec thème jaune/noir
 - [x] Logo intégré
 - [x] Écran d'accueil avec stats joueur
 - [x] Écran de création de personnage
-- [x] Écran de liste des quêtes (nouveau)
-- [x] Écran de détail/gameplay de quête
+- [x] Écran de liste des quêtes (`quests.tsx`) - affiche les 3 quêtes
+- [x] Écran de détail/gameplay de quête avec gestion quêtes terminées
 - [x] Écran de profil joueur
-- [x] Écran de jeu (carte) avec joystick et NPCs
+- [x] Écran de jeu (carte) avec joystick et NPCs - carte pleine largeur
 
-### ✅ Corrections appliquées
-- [x] Encodage UTF-8 français corrigé dans tous les fichiers frontend
-- [x] 3 quêtes ajoutées au backend
-- [x] Navigation vers liste des quêtes depuis l'accueil
+### ✅ Corrections appliquées (25 fév 2026)
+- [x] Encodage UTF-8 français corrigé dans `register.tsx`
+- [x] Encodage UTF-8 corrigé dans `home.tsx`, `create-character.tsx`, etc.
+- [x] 3 quêtes complètes ajoutées au backend
+- [x] Carte du bureau élargie (pleine largeur écran)
+- [x] Gestion des quêtes terminées (empêche de recommencer)
+- [x] Affichage des erreurs lors du démarrage de quête
 
 ## Known Issues / In Progress
 
 ### 🔴 Haute priorité
-1. **Mouvement joueur limité** - Le joystick fonctionne mais le personnage est contraint dans une zone restreinte
+1. **Mouvement joueur limité** - Le joystick fonctionne mais le personnage est contraint
 
 ### 🟡 Moyenne priorité
-2. **Carte de bureau** - Utilise `office_map.png` générique (utilisateur a fourni `plan-bureaux.jpg` mais non intégré)
-3. **Sprites NPC** - Les 12 sprites sont présents mais positionnement à affiner
+2. **Positionnement NPCs** - À affiner sur la carte
 
 ### 🔵 Backlog
 - Migration des données hardcodées vers MongoDB
 - Implémentation du système de relations (calcul de scores)
 - Synchronisation cloud de la progression
-- Amélioration de la détection de collision sur la carte
-
-## Assets disponibles
-- `/app/frontend/assets/images/logo.png` - Logo du jeu
-- `/app/frontend/assets/images/office_map.png` - Carte actuelle
-- `/app/frontend/assets/images/npcs/` - 12 sprites NPC top-down
 
 ## API Endpoints
 
 ### Auth
 - `POST /api/auth/register` - Créer un compte
 - `POST /api/auth/login` - Se connecter
-- `GET /api/auth/me` - Obtenir infos utilisateur
 
-### Player
+### Player  
 - `POST /api/player/create` - Créer personnage
 - `GET /api/player` - Obtenir profil joueur
-- `PUT /api/player/stats` - Mettre à jour stats
 
 ### NPCs
 - `GET /api/npcs` - Liste des 12 NPCs
-- `GET /api/npcs/{id}` - Détail NPC
 
 ### Quests
 - `GET /api/quests` - Liste des 3 quêtes
@@ -96,13 +89,8 @@
 - `POST /api/quests/{id}/choice` - Appliquer un choix
 - `POST /api/quests/{id}/complete` - Terminer quête
 
-### Save
-- `POST /api/save` - Sauvegarder
-- `GET /api/save` - Charger
-
 ## Test Coverage
 - 30 tests backend passés (pytest)
-- Couverture: auth, NPCs, quests, player
 
 ## Date de mise à jour
 25 février 2026

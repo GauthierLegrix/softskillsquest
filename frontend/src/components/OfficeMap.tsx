@@ -25,7 +25,7 @@ export const OFFICE_LAYOUT = {
     },
     {
       id: 'meeting_small',
-      name: 'Salle de r\u00e9union',
+      name: 'Salle de réunion',
       x: 0.65,
       y: 0.05,
       width: 0.3,
@@ -34,7 +34,7 @@ export const OFFICE_LAYOUT = {
     },
     {
       id: 'meeting_large',
-      name: 'Conf\u00e9rence',
+      name: 'Conférence',
       x: 0.65,
       y: 0.35,
       width: 0.3,

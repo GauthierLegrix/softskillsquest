@@ -99,7 +99,7 @@ export default function QuestScreen() {
 
   const handleCloseDebrief = () => {
     closeDebrief();
-    router.replace('/home');
+    router.replace('/quests');
   };
 
   if (isLoading && !currentQuest) {

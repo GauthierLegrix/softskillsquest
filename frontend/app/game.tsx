@@ -189,7 +189,7 @@ export default function GameScreen() {
       {/* Top overlay with buttons */}
       <View style={styles.topOverlay}>
         <TouchableOpacity style={styles.topButton} onPress={() => router.back()}>
-          <Ionicons name="arrow-back" size={22} color={COLORS.textPrimary} />
+          <Ionicons name="arrow-back" size={22} color="#FFFFFF" />
         </TouchableOpacity>
         
         <View style={styles.topCenter}>
@@ -199,10 +199,10 @@ export default function GameScreen() {
         
         <View style={styles.topRight}>
           <TouchableOpacity style={styles.topButton} onPress={() => router.push('/quests')}>
-            <Ionicons name="flag" size={22} color={COLORS.warning} />
+            <Ionicons name="flag" size={22} color="#FF9800" />
           </TouchableOpacity>
           <TouchableOpacity style={styles.topButton} onPress={() => router.push('/profile')}>
-            <Ionicons name="stats-chart" size={22} color={COLORS.info} />
+            <Ionicons name="stats-chart" size={22} color="#2196F3" />
           </TouchableOpacity>
         </View>
       </View>

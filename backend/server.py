@@ -1142,7 +1142,28 @@ async def get_player(current_user: dict = Depends(get_current_user)):
     player = await db.players.find_one({"user_id": current_user["_id"]})
     if not player:
         raise HTTPException(status_code=404, detail="Aucun personnage trouvé")
-    player["id"] = player.pop("_id")
+    
+    # Convert _id to id and ensure JSON serializable
+    player["id"] = str(player.pop("_id"))
+    
+    # Convert datetime fields to ISO strings
+    if player.get("created_at"):
+        player["created_at"] = player["created_at"].isoformat() if hasattr(player["created_at"], 'isoformat') else str(player["created_at"])
+    if player.get("updated_at"):
+        player["updated_at"] = player["updated_at"].isoformat() if hasattr(player["updated_at"], 'isoformat') else str(player["updated_at"])
+    
+    # Clean relationships - ensure last_interaction is serializable
+    if player.get("relationships"):
+        for rel in player["relationships"]:
+            if rel.get("last_interaction") and hasattr(rel["last_interaction"], 'isoformat'):
+                rel["last_interaction"] = rel["last_interaction"].isoformat()
+    
+    # Clean quest_progress - ensure dates are serializable
+    if player.get("quest_progress"):
+        for qp in player["quest_progress"]:
+            if qp.get("completed_at") and hasattr(qp["completed_at"], 'isoformat'):
+                qp["completed_at"] = qp["completed_at"].isoformat()
+    
     return player
 
 @api_router.put("/player/stats")

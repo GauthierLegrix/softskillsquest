@@ -581,6 +581,7 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     borderWidth: 2,
     borderColor: COLORS.primary,
+    resizeMode: 'contain',
   },
   playerInner: {
     width: 30,

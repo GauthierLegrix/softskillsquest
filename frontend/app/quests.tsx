@@ -1,0 +1,411 @@
+import React, { useEffect, useState } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  ScrollView,
+  ActivityIndicator,
+  RefreshControl,
+} from 'react-native';
+import { useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useGameStore } from '../src/store/gameStore';
+import { TopDownAvatar } from '../src/components/TopDownAvatar';
+import { COLORS, SPACING, FONTS } from '../src/theme/colors';
+import { Quest } from '../src/types/game';
+
+export default function QuestsListScreen() {
+  const router = useRouter();
+  const { player, npcs, availableQuests, loadAvailableQuests, loadNPCs, loadPlayer } = useGameStore();
+  const [isLoading, setIsLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const loadData = async () => {
+    try {
+      await Promise.all([loadPlayer(), loadNPCs(), loadAvailableQuests()]);
+    } catch (error) {
+      console.error('Error loading quests:', error);
+    } finally {
+      setIsLoading(false);
+      setRefreshing(false);
+    }
+  };
+
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  const handleRefresh = () => {
+    setRefreshing(true);
+    loadData();
+  };
+
+  const getQuestStatus = (quest: Quest): 'completed' | 'in_progress' | 'available' | 'locked' => {
+    const progress = player?.quest_progress?.find(qp => qp.quest_id === quest.quest_id);
+    if (progress?.status === 'completed') return 'completed';
+    if (progress?.status === 'in_progress') return 'in_progress';
+    
+    // Check requirements
+    const requiredQuests = quest.availability?.requires_quests_completed || [];
+    const completedQuests = player?.quest_progress?.filter(qp => qp.status === 'completed').map(qp => qp.quest_id) || [];
+    const allRequirementsMet = requiredQuests.every(rq => completedQuests.includes(rq));
+    
+    if (!allRequirementsMet) return 'locked';
+    return 'available';
+  };
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'completed': return COLORS.success;
+      case 'in_progress': return COLORS.warning;
+      case 'available': return COLORS.primary;
+      default: return COLORS.textSecondary;
+    }
+  };
+
+  const getStatusLabel = (status: string) => {
+    switch (status) {
+      case 'completed': return 'Terminée';
+      case 'in_progress': return 'En cours';
+      case 'available': return 'Disponible';
+      default: return 'Verrouillée';
+    }
+  };
+
+  const getStatusIcon = (status: string) => {
+    switch (status) {
+      case 'completed': return 'checkmark-circle';
+      case 'in_progress': return 'time';
+      case 'available': return 'play-circle';
+      default: return 'lock-closed';
+    }
+  };
+
+  const handleQuestPress = (quest: Quest) => {
+    const status = getQuestStatus(quest);
+    if (status === 'locked') return;
+    
+    router.push({
+      pathname: '/quest',
+      params: { questId: quest.quest_id }
+    });
+  };
+
+  if (isLoading) {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color={COLORS.primary} />
+          <Text style={styles.loadingText}>Chargement des quêtes...</Text>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  return (
+    <SafeAreaView style={styles.container}>
+      {/* Header */}
+      <View style={styles.header}>
+        <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
+          <Ionicons name="arrow-back" size={24} color={COLORS.primary} />
+        </TouchableOpacity>
+        <View style={styles.headerCenter}>
+          <Text style={styles.headerTitle}>Quêtes</Text>
+          <Text style={styles.headerSubtitle}>Chapitre {player?.current_chapter || 1}</Text>
+        </View>
+        <View style={styles.headerRight}>
+          <Text style={styles.questCount}>{availableQuests.length}</Text>
+        </View>
+      </View>
+
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} tintColor={COLORS.primary} />
+        }
+      >
+        {/* Progress summary */}
+        <View style={styles.progressCard}>
+          <View style={styles.progressStat}>
+            <Text style={styles.progressValue}>
+              {player?.quest_progress?.filter(qp => qp.status === 'completed').length || 0}
+            </Text>
+            <Text style={styles.progressLabel}>Terminées</Text>
+          </View>
+          <View style={styles.progressDivider} />
+          <View style={styles.progressStat}>
+            <Text style={styles.progressValue}>
+              {player?.quest_progress?.filter(qp => qp.status === 'in_progress').length || 0}
+            </Text>
+            <Text style={styles.progressLabel}>En cours</Text>
+          </View>
+          <View style={styles.progressDivider} />
+          <View style={styles.progressStat}>
+            <Text style={styles.progressValue}>{availableQuests.length}</Text>
+            <Text style={styles.progressLabel}>Total</Text>
+          </View>
+        </View>
+
+        {/* Quests list */}
+        <Text style={styles.sectionTitle}>Missions disponibles</Text>
+        
+        {availableQuests.map((quest, index) => {
+          const status = getQuestStatus(quest);
+          const questGiver = npcs.find(n => n.npc_id === quest.quest_giver_npc_id);
+          const isLocked = status === 'locked';
+          
+          return (
+            <TouchableOpacity
+              key={quest.quest_id}
+              style={[styles.questCard, isLocked && styles.questCardLocked]}
+              onPress={() => handleQuestPress(quest)}
+              disabled={isLocked}
+            >
+              {/* Quest number */}
+              <View style={[styles.questNumber, { borderColor: getStatusColor(status) }]}>
+                <Text style={[styles.questNumberText, { color: getStatusColor(status) }]}>
+                  {index + 1}
+                </Text>
+              </View>
+
+              {/* Quest info */}
+              <View style={styles.questInfo}>
+                <View style={styles.questHeader}>
+                  <Text style={[styles.questTitle, isLocked && styles.questTitleLocked]}>
+                    {quest.title}
+                  </Text>
+                  <View style={[styles.statusBadge, { backgroundColor: getStatusColor(status) + '30' }]}>
+                    <Ionicons name={getStatusIcon(status) as any} size={14} color={getStatusColor(status)} />
+                    <Text style={[styles.statusText, { color: getStatusColor(status) }]}>
+                      {getStatusLabel(status)}
+                    </Text>
+                  </View>
+                </View>
+                
+                <Text style={[styles.questSummary, isLocked && styles.questSummaryLocked]} numberOfLines={2}>
+                  {quest.summary}
+                </Text>
+
+                {/* Quest giver */}
+                {questGiver && (
+                  <View style={styles.questGiver}>
+                    <TopDownAvatar color={isLocked ? COLORS.textSecondary : questGiver.avatar_color} size={24} />
+                    <Text style={[styles.questGiverName, isLocked && styles.questGiverNameLocked]}>
+                      {questGiver.name}
+                    </Text>
+                  </View>
+                )}
+
+                {/* Tags */}
+                <View style={styles.tagsContainer}>
+                  {quest.tags.slice(0, 3).map(tag => (
+                    <View key={tag} style={[styles.tag, isLocked && styles.tagLocked]}>
+                      <Text style={[styles.tagText, isLocked && styles.tagTextLocked]}>{tag}</Text>
+                    </View>
+                  ))}
+                </View>
+              </View>
+
+              {/* Arrow */}
+              <Ionicons 
+                name={isLocked ? 'lock-closed' : 'chevron-forward'} 
+                size={20} 
+                color={isLocked ? COLORS.textSecondary : COLORS.primary} 
+              />
+            </TouchableOpacity>
+          );
+        })}
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: COLORS.background,
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  loadingText: {
+    color: COLORS.textSecondary,
+    marginTop: SPACING.md,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: SPACING.md,
+    paddingVertical: SPACING.md,
+    borderBottomWidth: 2,
+    borderBottomColor: COLORS.primary,
+  },
+  backButton: {
+    padding: SPACING.xs,
+  },
+  headerCenter: {
+    flex: 1,
+    marginLeft: SPACING.md,
+  },
+  headerTitle: {
+    fontSize: FONTS.sizes.xl,
+    fontWeight: 'bold',
+    color: COLORS.primary,
+  },
+  headerSubtitle: {
+    fontSize: FONTS.sizes.sm,
+    color: COLORS.textSecondary,
+  },
+  headerRight: {
+    backgroundColor: COLORS.primary,
+    paddingHorizontal: SPACING.md,
+    paddingVertical: SPACING.xs,
+    borderRadius: 20,
+  },
+  questCount: {
+    color: COLORS.background,
+    fontWeight: 'bold',
+  },
+  scrollContent: {
+    padding: SPACING.md,
+    paddingBottom: SPACING.xl,
+  },
+  progressCard: {
+    flexDirection: 'row',
+    backgroundColor: COLORS.backgroundCard,
+    borderRadius: 12,
+    padding: SPACING.lg,
+    marginBottom: SPACING.lg,
+    borderWidth: 1,
+    borderColor: COLORS.primary,
+  },
+  progressStat: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  progressValue: {
+    fontSize: FONTS.sizes.xxl,
+    fontWeight: 'bold',
+    color: COLORS.primary,
+  },
+  progressLabel: {
+    fontSize: FONTS.sizes.sm,
+    color: COLORS.textSecondary,
+    marginTop: 4,
+  },
+  progressDivider: {
+    width: 1,
+    backgroundColor: COLORS.backgroundLight,
+    marginHorizontal: SPACING.md,
+  },
+  sectionTitle: {
+    fontSize: FONTS.sizes.lg,
+    fontWeight: 'bold',
+    color: COLORS.textPrimary,
+    marginBottom: SPACING.md,
+  },
+  questCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: COLORS.backgroundCard,
+    borderRadius: 12,
+    padding: SPACING.md,
+    marginBottom: SPACING.md,
+    borderWidth: 1,
+    borderColor: COLORS.backgroundLight,
+  },
+  questCardLocked: {
+    opacity: 0.6,
+  },
+  questNumber: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    borderWidth: 2,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: SPACING.md,
+  },
+  questNumberText: {
+    fontSize: FONTS.sizes.md,
+    fontWeight: 'bold',
+  },
+  questInfo: {
+    flex: 1,
+  },
+  questHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 4,
+  },
+  questTitle: {
+    fontSize: FONTS.sizes.md,
+    fontWeight: 'bold',
+    color: COLORS.textPrimary,
+    flex: 1,
+  },
+  questTitleLocked: {
+    color: COLORS.textSecondary,
+  },
+  statusBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 10,
+    marginLeft: SPACING.sm,
+  },
+  statusText: {
+    fontSize: FONTS.sizes.xs,
+    fontWeight: 'bold',
+    marginLeft: 4,
+  },
+  questSummary: {
+    fontSize: FONTS.sizes.sm,
+    color: COLORS.textSecondary,
+    marginBottom: SPACING.sm,
+    lineHeight: 18,
+  },
+  questSummaryLocked: {
+    color: COLORS.textSecondary,
+  },
+  questGiver: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: SPACING.sm,
+  },
+  questGiverName: {
+    fontSize: FONTS.sizes.sm,
+    color: COLORS.info,
+    marginLeft: SPACING.xs,
+  },
+  questGiverNameLocked: {
+    color: COLORS.textSecondary,
+  },
+  tagsContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 4,
+  },
+  tag: {
+    backgroundColor: 'rgba(255, 215, 0, 0.15)',
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 4,
+  },
+  tagLocked: {
+    backgroundColor: 'rgba(100, 100, 100, 0.15)',
+  },
+  tagText: {
+    fontSize: FONTS.sizes.xs,
+    color: COLORS.primary,
+  },
+  tagTextLocked: {
+    color: COLORS.textSecondary,
+  },
+});

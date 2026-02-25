@@ -251,7 +251,7 @@ export default function GameScreen() {
             styles.playerMarker,
             {
               left: playerPos.x * SCREEN_WIDTH - 18,
-              top: playerPos.y * SCREEN_HEIGHT - 18,
+              top: playerPos.y * SCREEN_WIDTH - 18, // Use SCREEN_WIDTH for square map
             },
           ]}
         >

@@ -466,11 +466,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#1a1a2e',
   },
   mapImage: {
-    width: SCREEN_WIDTH,
-    height: SCREEN_WIDTH, // Square map (1:1 aspect ratio based on the image)
-    position: 'absolute',
-    top: 0,
-    left: 0,
+    width: '100%',
+    height: undefined,
+    aspectRatio: 1, // Square map
   },
   topOverlay: {
     position: 'absolute',

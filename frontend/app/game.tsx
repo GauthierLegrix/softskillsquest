@@ -1184,10 +1184,6 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.backgroundLight,
   },
   // Editor Mode Styles
-  topLeft: {
-    position: 'absolute',
-    left: SPACING.md,
-  },
   editorButtonActive: {
     backgroundColor: COLORS.primary,
   },

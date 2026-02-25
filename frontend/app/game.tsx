@@ -25,8 +25,8 @@ import api from '../src/services/api';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
-// Map dimensions based on actual image (947 x 1393)
-const MAP_ASPECT_RATIO = 947 / 1393; // ~0.68
+// Map dimensions based on actual image (947 x 1693)
+const MAP_ASPECT_RATIO = 947 / 1693; // ~0.56
 const MAP_WIDTH = SCREEN_WIDTH;
 const MAP_HEIGHT = MAP_WIDTH / MAP_ASPECT_RATIO;
 const HEADER_HEIGHT = 95; // Height of the top overlay including safe area

@@ -20,8 +20,8 @@ import { COLORS, SPACING, FONTS } from '../src/theme/colors';
 import { NPC } from '../src/types/game';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
-const MAP_WIDTH = SCREEN_WIDTH * 0.95;
-const MAP_HEIGHT = MAP_WIDTH * 1.2; // Aspect ratio based on image
+const MAP_WIDTH = SCREEN_WIDTH; // Full width
+const MAP_HEIGHT = SCREEN_HEIGHT * 0.75; // 75% of screen height for better view
 
 // NPC sprite mapping
 const NPC_SPRITES: Record<string, any> = {

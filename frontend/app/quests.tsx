@@ -91,6 +91,17 @@ export default function QuestsListScreen() {
     const status = getQuestStatus(quest);
     if (status === 'locked') return;
     
+    // If quest is completed, show the result modal
+    if (status === 'completed') {
+      const progress = player?.quest_progress?.find(qp => qp.quest_id === quest.quest_id);
+      if (progress?.completion_result) {
+        setSelectedQuest(quest);
+        setSelectedQuestResult(progress.completion_result);
+        setShowResultModal(true);
+        return;
+      }
+    }
+    
     router.push({
       pathname: '/quest',
       params: { questId: quest.quest_id }

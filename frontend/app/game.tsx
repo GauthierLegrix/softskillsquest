@@ -7,167 +7,172 @@ import {
   Dimensions,
   Modal,
   ScrollView,
+  Image,
+  ImageBackground,
+  PanResponder,
   Animated,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useGameStore } from '../src/store/gameStore';
-import { TopDownAvatar } from '../src/components/TopDownAvatar';
-import { Joystick } from '../src/components/Joystick';
 import { COLORS, SPACING, FONTS } from '../src/theme/colors';
 import { NPC } from '../src/types/game';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 const MAP_WIDTH = SCREEN_WIDTH * 0.95;
-const MAP_HEIGHT = SCREEN_HEIGHT * 0.55;
+const MAP_HEIGHT = MAP_WIDTH * 1.2; // Aspect ratio based on image
 
-// Office layout with rooms and furniture
-const ROOMS = [
-  { id: 'open_space', name: 'Open Space', x: 0.02, y: 0.35, width: 0.55, height: 0.4, color: '#1A1A1A' },
-  { id: 'meeting_small', name: 'Salle de réunion', x: 0.6, y: 0.02, width: 0.38, height: 0.28, color: '#151515' },
-  { id: 'meeting_large', name: 'Conférence', x: 0.6, y: 0.35, width: 0.38, height: 0.35, color: '#151515' },
-  { id: 'manager_office', name: 'Bureau Manager', x: 0.02, y: 0.02, width: 0.27, height: 0.25, color: '#181818' },
-  { id: 'hr_office', name: 'Bureau RH', x: 0.32, y: 0.02, width: 0.25, height: 0.25, color: '#181818' },
-  { id: 'lounge', name: 'Salle détente', x: 0.02, y: 0.8, width: 0.3, height: 0.18, color: '#121212' },
-  { id: 'cafeteria', name: 'Cafétéria', x: 0.35, y: 0.8, width: 0.25, height: 0.18, color: '#121212' },
-  { id: 'corridor', name: 'Couloir', x: 0.02, y: 0.28, width: 0.95, height: 0.05, color: '#252525' },
-];
-
-// Furniture positions
-const FURNITURE = [
-  // Open space desks
-  { type: 'desk', x: 0.08, y: 0.42, w: 0.12, h: 0.08 },
-  { type: 'desk', x: 0.23, y: 0.42, w: 0.12, h: 0.08 },
-  { type: 'desk', x: 0.38, y: 0.42, w: 0.12, h: 0.08 },
-  { type: 'desk', x: 0.08, y: 0.55, w: 0.12, h: 0.08 },
-  { type: 'desk', x: 0.23, y: 0.55, w: 0.12, h: 0.08 },
-  { type: 'desk', x: 0.38, y: 0.55, w: 0.12, h: 0.08 },
-  { type: 'desk', x: 0.08, y: 0.68, w: 0.12, h: 0.08 },
-  { type: 'desk', x: 0.23, y: 0.68, w: 0.12, h: 0.08 },
-  // Meeting room table
-  { type: 'table', x: 0.68, y: 0.08, w: 0.22, h: 0.15 },
-  // Conference table
-  { type: 'table', x: 0.65, y: 0.42, w: 0.28, h: 0.2 },
-  // Manager desk
-  { type: 'desk', x: 0.08, y: 0.08, w: 0.14, h: 0.1 },
-  // HR desk
-  { type: 'desk', x: 0.38, y: 0.08, w: 0.14, h: 0.1 },
-  // Lounge sofa
-  { type: 'sofa', x: 0.06, y: 0.85, w: 0.12, h: 0.08 },
-  { type: 'sofa', x: 0.2, y: 0.85, w: 0.08, h: 0.08 },
-  // Cafeteria tables
-  { type: 'table', x: 0.4, y: 0.85, w: 0.08, h: 0.06 },
-  { type: 'table', x: 0.52, y: 0.85, w: 0.06, h: 0.06 },
-  // Plants
-  { type: 'plant', x: 0.55, y: 0.38 },
-  { type: 'plant', x: 0.02, y: 0.77 },
-  { type: 'plant', x: 0.58, y: 0.72 },
-];
-
-// NPC positions on the map
-const NPC_POSITIONS: Record<string, { x: number; y: number; room: string }> = {
-  'NPC_MARC_SENIOR': { x: 0.15, y: 0.5, room: 'open_space' },
-  'NPC_SARAH_MANAGER': { x: 0.15, y: 0.14, room: 'manager_office' },
-  'NPC_JULIEN_JUNIOR': { x: 0.3, y: 0.62, room: 'open_space' },
-  'NPC_AMINA_RH': { x: 0.45, y: 0.14, room: 'hr_office' },
-  'NPC_THOMAS_CEO': { x: 0.75, y: 0.5, room: 'meeting_large' },
-  'NPC_CLARA_COMM': { x: 0.8, y: 0.15, room: 'meeting_small' },
-  'NPC_HUGO_IT': { x: 0.45, y: 0.5, room: 'open_space' },
-  'NPC_LEA_COMMERCIAL': { x: 0.3, y: 0.5, room: 'open_space' },
-  'NPC_ANTOINE_FINANCE': { x: 0.45, y: 0.68, room: 'open_space' },
-  'NPC_SOFIA_CONSULTANT': { x: 0.75, y: 0.12, room: 'meeting_small' },
-  'NPC_LUCAS_DISCRET': { x: 0.45, y: 0.88, room: 'cafeteria' },
-  'NPC_EMMA_BIENETRE': { x: 0.15, y: 0.88, room: 'lounge' },
+// NPC sprite mapping
+const NPC_SPRITES: Record<string, any> = {
+  'NPC_THOMAS_CEO': require('../assets/images/npcs/thomas_ceo.png'),
+  'NPC_SARAH_MANAGER': require('../assets/images/npcs/sarah_manager.png'),
+  'NPC_MARC_SENIOR': require('../assets/images/npcs/marc_senior.png'),
+  'NPC_AMINA_RH': require('../assets/images/npcs/amina_rh.png'),
+  'NPC_JULIEN_JUNIOR': require('../assets/images/npcs/julien_junior.png'),
+  'NPC_CLARA_COMM': require('../assets/images/npcs/clara_comm.png'),
+  'NPC_HUGO_IT': require('../assets/images/npcs/hugo_it.png'),
+  'NPC_LEA_COMMERCIAL': require('../assets/images/npcs/lea_commercial.png'),
+  'NPC_ANTOINE_FINANCE': require('../assets/images/npcs/antoine_finance.png'),
+  'NPC_SOFIA_CONSULTANT': require('../assets/images/npcs/sofia_consultant.png'),
+  'NPC_LUCAS_DISCRET': require('../assets/images/npcs/lucas_discret.png'),
+  'NPC_EMMA_BIENETRE': require('../assets/images/npcs/emma_bienetre.png'),
 };
+
+// NPC positions on the map (relative 0-1)
+const NPC_POSITIONS: Record<string, { x: number; y: number; room: string }> = {
+  'NPC_THOMAS_CEO': { x: 0.82, y: 0.08, room: 'Bureau CEO' },
+  'NPC_SARAH_MANAGER': { x: 0.82, y: 0.28, room: 'Bureau Manager' },
+  'NPC_MARC_SENIOR': { x: 0.25, y: 0.55, room: 'Open Space' },
+  'NPC_AMINA_RH': { x: 0.82, y: 0.48, room: 'Bureau RH' },
+  'NPC_JULIEN_JUNIOR': { x: 0.45, y: 0.60, room: 'Open Space' },
+  'NPC_CLARA_COMM': { x: 0.15, y: 0.12, room: 'Salle de réunion' },
+  'NPC_HUGO_IT': { x: 0.55, y: 0.50, room: 'Open Space' },
+  'NPC_LEA_COMMERCIAL': { x: 0.35, y: 0.50, room: 'Open Space' },
+  'NPC_ANTOINE_FINANCE': { x: 0.65, y: 0.55, room: 'Open Space' },
+  'NPC_SOFIA_CONSULTANT': { x: 0.30, y: 0.12, room: 'Salle de réunion' },
+  'NPC_LUCAS_DISCRET': { x: 0.20, y: 0.85, room: 'Cafétéria' },
+  'NPC_EMMA_BIENETRE': { x: 0.55, y: 0.85, room: 'Salle détente' },
+};
+
+// Quest markers on the map
+const QUEST_MARKERS = [
+  { id: 'Q001', x: 0.22, y: 0.10, label: 'Quête 1' },
+  { id: 'Q002', x: 0.82, y: 0.28, label: 'Quête 2' },
+  { id: 'Q003', x: 0.40, y: 0.55, label: 'Quête 3' },
+];
 
 export default function GameScreen() {
   const router = useRouter();
   const { player, npcs, loadNPCs, loadPlayer } = useGameStore();
   
-  // Player position state
-  const [playerPos, setPlayerPos] = useState({ x: 0.3, y: 0.3 });
-  const [playerDirection, setPlayerDirection] = useState(180);
+  // Player position state (0-1 range)
+  const [playerPos, setPlayerPos] = useState({ x: 0.50, y: 0.70 });
+  const playerPosRef = useRef({ x: 0.50, y: 0.70 });
   const [isMoving, setIsMoving] = useState(false);
   
   // NPC interaction state
   const [selectedNPC, setSelectedNPC] = useState<NPC | null>(null);
   const [showNPCModal, setShowNPCModal] = useState(false);
+  const [nearbyNPC, setNearbyNPC] = useState<NPC | null>(null);
   
-  // Animation
-  const playerAnim = useRef(new Animated.ValueXY({ x: playerPos.x * MAP_WIDTH, y: playerPos.y * MAP_HEIGHT })).current;
+  // Joystick state
+  const joystickPos = useRef(new Animated.ValueXY()).current;
+  const moveInterval = useRef<NodeJS.Timeout | null>(null);
+  const moveDirection = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
     loadNPCs();
     loadPlayer();
   }, []);
 
-  // Calculate direction from joystick input
-  const calculateDirection = (x: number, y: number): number => {
-    const angle = Math.atan2(y, x) * (180 / Math.PI);
-    return (angle + 90 + 360) % 360;
-  };
-
-  // Handle joystick movement
-  const handleMove = useCallback((x: number, y: number) => {
-    const speed = 0.015;
-    setIsMoving(true);
-    
-    // Calculate new position
-    const newX = Math.max(0.05, Math.min(0.92, playerPos.x + x * speed));
-    const newY = Math.max(0.05, Math.min(0.92, playerPos.y + y * speed));
-    
-    // Update direction
-    if (Math.abs(x) > 0.1 || Math.abs(y) > 0.1) {
-      setPlayerDirection(calculateDirection(x, y));
-    }
-    
-    setPlayerPos({ x: newX, y: newY });
-    
-    // Animate movement
-    Animated.timing(playerAnim, {
-      toValue: { x: newX * MAP_WIDTH, y: newY * MAP_HEIGHT },
-      duration: 50,
-      useNativeDriver: false,
-    }).start();
-    
-    // Check for NPC proximity
-    checkNPCProximity(newX, newY);
-  }, [playerPos, playerAnim]);
-
-  const handleRelease = () => {
-    setIsMoving(false);
-  };
-
-  // Check if player is near an NPC
-  const checkNPCProximity = (px: number, py: number) => {
+  // Check for nearby NPCs
+  const checkNearbyNPCs = useCallback((px: number, py: number) => {
     const proximityThreshold = 0.08;
     
     for (const [npcId, pos] of Object.entries(NPC_POSITIONS)) {
       const distance = Math.sqrt(Math.pow(px - pos.x, 2) + Math.pow(py - pos.y, 2));
       if (distance < proximityThreshold) {
         const npc = npcs.find(n => n.npc_id === npcId);
-        if (npc && !showNPCModal) {
-          setSelectedNPC(npc);
+        if (npc) {
+          setNearbyNPC(npc);
+          return;
         }
-        return;
       }
     }
-    setSelectedNPC(null);
-  };
+    setNearbyNPC(null);
+  }, [npcs]);
 
-  // Handle NPC interaction
-  const handleInteractNPC = () => {
-    if (selectedNPC) {
-      setShowNPCModal(true);
-    }
-  };
+  // Movement function
+  const movePlayer = useCallback(() => {
+    const speed = 0.012;
+    const { x: dx, y: dy } = moveDirection.current;
+    
+    if (Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) return;
+    
+    const newX = Math.max(0.05, Math.min(0.95, playerPosRef.current.x + dx * speed));
+    const newY = Math.max(0.05, Math.min(0.95, playerPosRef.current.y + dy * speed));
+    
+    playerPosRef.current = { x: newX, y: newY };
+    setPlayerPos({ x: newX, y: newY });
+    checkNearbyNPCs(newX, newY);
+  }, [checkNearbyNPCs]);
 
-  // Get NPC color
-  const getNPCColor = (npcId: string): string => {
-    const npc = npcs.find(n => n.npc_id === npcId);
-    return npc?.avatar_color || '#666';
-  };
+  // Joystick pan responder
+  const panResponder = useRef(
+    PanResponder.create({
+      onStartShouldSetPanResponder: () => true,
+      onMoveShouldSetPanResponder: () => true,
+      onPanResponderGrant: () => {
+        setIsMoving(true);
+        // Start movement loop
+        if (!moveInterval.current) {
+          moveInterval.current = setInterval(movePlayer, 16);
+        }
+      },
+      onPanResponderMove: (_, gesture) => {
+        const maxDistance = 50;
+        const distance = Math.sqrt(gesture.dx ** 2 + gesture.dy ** 2);
+        
+        let newX = gesture.dx;
+        let newY = gesture.dy;
+        
+        if (distance > maxDistance) {
+          const angle = Math.atan2(gesture.dy, gesture.dx);
+          newX = Math.cos(angle) * maxDistance;
+          newY = Math.sin(angle) * maxDistance;
+        }
+        
+        joystickPos.setValue({ x: newX, y: newY });
+        moveDirection.current = { x: newX / maxDistance, y: newY / maxDistance };
+      },
+      onPanResponderRelease: () => {
+        setIsMoving(false);
+        moveDirection.current = { x: 0, y: 0 };
+        
+        // Stop movement loop
+        if (moveInterval.current) {
+          clearInterval(moveInterval.current);
+          moveInterval.current = null;
+        }
+        
+        Animated.spring(joystickPos, {
+          toValue: { x: 0, y: 0 },
+          useNativeDriver: false,
+          friction: 5,
+        }).start();
+      },
+    })
+  ).current;
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      if (moveInterval.current) {
+        clearInterval(moveInterval.current);
+      }
+    };
+  }, []);
 
   // Get relationship with NPC
   const getRelationship = (npcId: string) => {
@@ -183,6 +188,13 @@ export default function GameScreen() {
     return 'Hostile';
   };
 
+  const handleInteractNPC = () => {
+    if (nearbyNPC) {
+      setSelectedNPC(nearbyNPC);
+      setShowNPCModal(true);
+    }
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       {/* Header */}
@@ -192,161 +204,108 @@ export default function GameScreen() {
         </TouchableOpacity>
         <View style={styles.headerCenter}>
           <Text style={styles.headerTitle}>NOVA Corp</Text>
-          <Text style={styles.headerSubtitle}>Étage 1 - Jour {player?.current_day || 1}</Text>
+          <Text style={styles.headerSubtitle}>Jour {player?.current_day || 1}</Text>
         </View>
         <TouchableOpacity onPress={() => router.push('/profile')}>
           <Ionicons name="person-circle" size={28} color={COLORS.primary} />
         </TouchableOpacity>
       </View>
 
-      {/* Map Container */}
+      {/* Map Container with office background */}
       <View style={styles.mapContainer}>
-        <View style={[styles.map, { width: MAP_WIDTH, height: MAP_HEIGHT }]}>
-          {/* Rooms */}
-          {ROOMS.map((room) => (
-            <View
-              key={room.id}
+        <ImageBackground
+          source={require('../assets/images/office_map.png')}
+          style={[styles.map, { width: MAP_WIDTH, height: MAP_HEIGHT }]}
+          imageStyle={styles.mapImage}
+          resizeMode="contain"
+        >
+          {/* Quest markers */}
+          {QUEST_MARKERS.map((quest) => (
+            <TouchableOpacity
+              key={quest.id}
               style={[
-                styles.room,
+                styles.questMarker,
                 {
-                  left: room.x * MAP_WIDTH,
-                  top: room.y * MAP_HEIGHT,
-                  width: room.width * MAP_WIDTH,
-                  height: room.height * MAP_HEIGHT,
-                  backgroundColor: room.color,
+                  left: quest.x * MAP_WIDTH - 15,
+                  top: quest.y * MAP_HEIGHT - 15,
                 },
               ]}
+              onPress={() => router.push('/quest')}
             >
-              <Text style={styles.roomLabel}>{room.name}</Text>
-            </View>
+              <Ionicons name="flag" size={20} color={COLORS.warning} />
+            </TouchableOpacity>
           ))}
-
-          {/* Furniture */}
-          {FURNITURE.map((item, index) => {
-            if (item.type === 'desk') {
-              return (
-                <View
-                  key={`f-${index}`}
-                  style={[
-                    styles.desk,
-                    {
-                      left: item.x * MAP_WIDTH,
-                      top: item.y * MAP_HEIGHT,
-                      width: (item.w || 0.1) * MAP_WIDTH,
-                      height: (item.h || 0.06) * MAP_HEIGHT,
-                    },
-                  ]}
-                />
-              );
-            }
-            if (item.type === 'table') {
-              return (
-                <View
-                  key={`f-${index}`}
-                  style={[
-                    styles.table,
-                    {
-                      left: item.x * MAP_WIDTH,
-                      top: item.y * MAP_HEIGHT,
-                      width: (item.w || 0.15) * MAP_WIDTH,
-                      height: (item.h || 0.1) * MAP_HEIGHT,
-                    },
-                  ]}
-                />
-              );
-            }
-            if (item.type === 'sofa') {
-              return (
-                <View
-                  key={`f-${index}`}
-                  style={[
-                    styles.sofa,
-                    {
-                      left: item.x * MAP_WIDTH,
-                      top: item.y * MAP_HEIGHT,
-                      width: (item.w || 0.1) * MAP_WIDTH,
-                      height: (item.h || 0.06) * MAP_HEIGHT,
-                    },
-                  ]}
-                />
-              );
-            }
-            if (item.type === 'plant') {
-              return (
-                <View
-                  key={`f-${index}`}
-                  style={[
-                    styles.plant,
-                    {
-                      left: item.x * MAP_WIDTH,
-                      top: item.y * MAP_HEIGHT,
-                    },
-                  ]}
-                />
-              );
-            }
-            return null;
-          })}
 
           {/* NPCs */}
-          {Object.entries(NPC_POSITIONS).map(([npcId, pos]) => (
-            <View
-              key={npcId}
-              style={[
-                styles.npcContainer,
-                {
-                  left: pos.x * MAP_WIDTH - 15,
-                  top: pos.y * MAP_HEIGHT - 15,
-                },
-              ]}
-            >
-              <TopDownAvatar
-                color={getNPCColor(npcId)}
-                size={30}
-                direction={0}
-              />
-            </View>
-          ))}
+          {Object.entries(NPC_POSITIONS).map(([npcId, pos]) => {
+            const sprite = NPC_SPRITES[npcId];
+            const isNear = nearbyNPC?.npc_id === npcId;
+            
+            return (
+              <TouchableOpacity
+                key={npcId}
+                style={[
+                  styles.npcContainer,
+                  {
+                    left: pos.x * MAP_WIDTH - 20,
+                    top: pos.y * MAP_HEIGHT - 20,
+                  },
+                  isNear && styles.npcHighlight,
+                ]}
+                onPress={() => {
+                  const npc = npcs.find(n => n.npc_id === npcId);
+                  if (npc) {
+                    setSelectedNPC(npc);
+                    setShowNPCModal(true);
+                  }
+                }}
+              >
+                {sprite && (
+                  <Image
+                    source={sprite}
+                    style={styles.npcSprite}
+                    resizeMode="contain"
+                  />
+                )}
+              </TouchableOpacity>
+            );
+          })}
 
-          {/* Player */}
-          <Animated.View
+          {/* Player marker */}
+          <View
             style={[
-              styles.playerContainer,
+              styles.playerMarker,
               {
-                left: Animated.subtract(playerAnim.x, 20),
-                top: Animated.subtract(playerAnim.y, 20),
+                left: playerPos.x * MAP_WIDTH - 12,
+                top: playerPos.y * MAP_HEIGHT - 12,
               },
             ]}
           >
-            <TopDownAvatar
-              color={COLORS.primary}
-              size={40}
-              isPlayer
-              direction={playerDirection}
-              isMoving={isMoving}
-            />
-          </Animated.View>
-
-          {/* Quest marker for meeting room */}
-          <View style={styles.questMarker}>
-            <Ionicons name="flag" size={20} color={COLORS.warning} />
+            <View style={styles.playerInner}>
+              <Ionicons name="person" size={16} color={COLORS.background} />
+            </View>
+            {isMoving && <View style={styles.playerPulse} />}
           </View>
-        </View>
+        </ImageBackground>
       </View>
 
-      {/* Controls */}
-      <View style={styles.controlsContainer}>
+      {/* Controls area */}
+      <View style={styles.controlsArea}>
         {/* Info panel */}
         <View style={styles.infoPanel}>
-          {selectedNPC ? (
+          {nearbyNPC ? (
             <View style={styles.npcInfo}>
-              <TopDownAvatar color={selectedNPC.avatar_color} size={40} />
+              <Image
+                source={NPC_SPRITES[nearbyNPC.npc_id]}
+                style={styles.infoNpcSprite}
+                resizeMode="contain"
+              />
               <View style={styles.npcInfoText}>
-                <Text style={styles.npcName}>{selectedNPC.name}</Text>
-                <Text style={styles.npcRole}>{selectedNPC.role}</Text>
+                <Text style={styles.npcName}>{nearbyNPC.name}</Text>
+                <Text style={styles.npcRole}>{nearbyNPC.role}</Text>
               </View>
               <TouchableOpacity style={styles.talkButton} onPress={handleInteractNPC}>
-                <Ionicons name="chatbubble" size={20} color={COLORS.background} />
+                <Ionicons name="chatbubble" size={18} color={COLORS.background} />
                 <Text style={styles.talkButtonText}>Parler</Text>
               </TouchableOpacity>
             </View>
@@ -355,23 +314,36 @@ export default function GameScreen() {
           )}
         </View>
 
-        {/* Joystick */}
-        <View style={styles.joystickContainer}>
-          <Joystick
-            size={120}
-            onMove={handleMove}
-            onRelease={handleRelease}
-          />
-        </View>
+        {/* Joystick and action buttons row */}
+        <View style={styles.controlsRow}>
+          {/* Joystick */}
+          <View style={styles.joystickOuter}>
+            <Animated.View
+              {...panResponder.panHandlers}
+              style={[
+                styles.joystickKnob,
+                {
+                  transform: joystickPos.getTranslateTransform(),
+                },
+              ]}
+            />
+          </View>
 
-        {/* Action buttons */}
-        <View style={styles.actionButtons}>
-          <TouchableOpacity
-            style={styles.actionButton}
-            onPress={() => router.push('/quest')}
-          >
-            <Ionicons name="flag" size={24} color={COLORS.background} />
-          </TouchableOpacity>
+          {/* Action buttons */}
+          <View style={styles.actionButtons}>
+            <TouchableOpacity
+              style={styles.actionButton}
+              onPress={() => router.push('/quest')}
+            >
+              <Ionicons name="flag" size={24} color={COLORS.background} />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.actionButton, styles.profileButton]}
+              onPress={() => router.push('/profile')}
+            >
+              <Ionicons name="stats-chart" size={24} color={COLORS.background} />
+            </TouchableOpacity>
+          </View>
         </View>
       </View>
 
@@ -387,7 +359,11 @@ export default function GameScreen() {
             {selectedNPC && (
               <>
                 <View style={styles.modalHeader}>
-                  <TopDownAvatar color={selectedNPC.avatar_color} size={60} />
+                  <Image
+                    source={NPC_SPRITES[selectedNPC.npc_id]}
+                    style={styles.modalNpcSprite}
+                    resizeMode="contain"
+                  />
                   <View style={styles.modalHeaderInfo}>
                     <Text style={styles.modalNPCName}>{selectedNPC.name}</Text>
                     <Text style={styles.modalNPCRole}>{selectedNPC.role}</Text>
@@ -467,7 +443,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: SPACING.md,
+    paddingHorizontal: SPACING.md,
+    paddingVertical: SPACING.sm,
     borderBottomWidth: 2,
     borderBottomColor: COLORS.primary,
   },
@@ -485,76 +462,77 @@ const styles = StyleSheet.create({
   },
   mapContainer: {
     alignItems: 'center',
-    paddingVertical: SPACING.sm,
+    paddingVertical: SPACING.xs,
   },
   map: {
-    backgroundColor: '#0D0D0D',
     borderRadius: 8,
+    overflow: 'hidden',
     borderWidth: 2,
     borderColor: COLORS.primary,
-    position: 'relative',
-    overflow: 'hidden',
   },
-  room: {
-    position: 'absolute',
-    borderRadius: 4,
-    borderWidth: 1,
-    borderColor: '#333',
-    padding: 4,
-  },
-  roomLabel: {
-    fontSize: 8,
-    color: COLORS.textSecondary,
-    opacity: 0.7,
-  },
-  desk: {
-    position: 'absolute',
-    backgroundColor: '#5D4E37',
-    borderRadius: 2,
-    borderWidth: 1,
-    borderColor: '#4A3F2D',
-  },
-  table: {
-    position: 'absolute',
-    backgroundColor: '#6B5B45',
-    borderRadius: 4,
-    borderWidth: 2,
-    borderColor: '#5A4A35',
-  },
-  sofa: {
-    position: 'absolute',
-    backgroundColor: '#4A5568',
-    borderRadius: 4,
-    borderWidth: 1,
-    borderColor: '#3A4558',
-  },
-  plant: {
-    position: 'absolute',
-    width: 12,
-    height: 12,
+  mapImage: {
     borderRadius: 6,
-    backgroundColor: '#228B22',
-    borderWidth: 2,
-    borderColor: '#1A6B1A',
-  },
-  npcContainer: {
-    position: 'absolute',
-  },
-  playerContainer: {
-    position: 'absolute',
-    zIndex: 100,
   },
   questMarker: {
     position: 'absolute',
-    left: '70%',
-    top: '12%',
     backgroundColor: 'rgba(255, 152, 0, 0.3)',
     borderRadius: 15,
     padding: 5,
     borderWidth: 2,
     borderColor: COLORS.warning,
+    zIndex: 50,
   },
-  controlsContainer: {
+  npcContainer: {
+    position: 'absolute',
+    width: 40,
+    height: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 60,
+  },
+  npcHighlight: {
+    borderRadius: 20,
+    borderWidth: 2,
+    borderColor: COLORS.primary,
+    backgroundColor: 'rgba(255, 215, 0, 0.3)',
+  },
+  npcSprite: {
+    width: 36,
+    height: 36,
+  },
+  playerMarker: {
+    position: 'absolute',
+    width: 24,
+    height: 24,
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 100,
+  },
+  playerInner: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: COLORS.primary,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 2,
+    borderColor: '#FFF',
+    shadowColor: COLORS.primary,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.8,
+    shadowRadius: 6,
+    elevation: 8,
+  },
+  playerPulse: {
+    position: 'absolute',
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: 'rgba(255, 215, 0, 0.3)',
+    top: -4,
+    left: -4,
+  },
+  controlsArea: {
     flex: 1,
     padding: SPACING.md,
   },
@@ -571,6 +549,10 @@ const styles = StyleSheet.create({
   npcInfo: {
     flexDirection: 'row',
     alignItems: 'center',
+  },
+  infoNpcSprite: {
+    width: 50,
+    height: 50,
   },
   npcInfoText: {
     flex: 1,
@@ -603,21 +585,41 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: FONTS.sizes.sm,
   },
-  joystickContainer: {
+  controlsRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'center',
-    justifyContent: 'center',
     flex: 1,
   },
-  actionButtons: {
-    position: 'absolute',
-    right: SPACING.lg,
-    bottom: SPACING.xl,
+  joystickOuter: {
+    width: 120,
+    height: 120,
+    borderRadius: 60,
+    backgroundColor: 'rgba(255, 215, 0, 0.1)',
+    borderWidth: 3,
+    borderColor: COLORS.primary,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
-  actionButton: {
-    backgroundColor: COLORS.warning,
+  joystickKnob: {
     width: 50,
     height: 50,
     borderRadius: 25,
+    backgroundColor: COLORS.primary,
+    shadowColor: COLORS.primary,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.5,
+    shadowRadius: 10,
+    elevation: 8,
+  },
+  actionButtons: {
+    gap: SPACING.md,
+  },
+  actionButton: {
+    backgroundColor: COLORS.warning,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: COLORS.warning,
@@ -625,6 +627,10 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.5,
     shadowRadius: 10,
     elevation: 8,
+  },
+  profileButton: {
+    backgroundColor: COLORS.info,
+    shadowColor: COLORS.info,
   },
   // Modal styles
   modalOverlay: {
@@ -644,6 +650,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: SPACING.lg,
+  },
+  modalNpcSprite: {
+    width: 80,
+    height: 80,
   },
   modalHeaderInfo: {
     marginLeft: SPACING.md,

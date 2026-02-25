@@ -7,7 +7,7 @@ import {
   ScrollView,
   ActivityIndicator,
 } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useGameStore } from '../src/store/gameStore';
@@ -19,6 +19,9 @@ import { COLORS, SPACING, FONTS } from '../src/theme/colors';
 
 export default function QuestScreen() {
   const router = useRouter();
+  const { questId } = useLocalSearchParams<{ questId: string }>();
+  const activeQuestId = questId || 'Q001_REUNION_TENDUE';
+  
   const {
     player,
     npcs,

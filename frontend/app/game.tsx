@@ -841,7 +841,7 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.sm,
   },
   chatBubbleUser: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: COLORS.dark,
     alignSelf: 'flex-end',
     borderBottomRightRadius: 4,
   },
@@ -849,13 +849,15 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.backgroundLight,
     alignSelf: 'flex-start',
     borderBottomLeftRadius: 4,
+    borderWidth: 1,
+    borderColor: '#e0e0e0',
   },
   chatBubbleText: {
     fontSize: FONTS.sizes.md,
     lineHeight: 22,
   },
   chatBubbleTextUser: {
-    color: COLORS.background,
+    color: COLORS.white,
   },
   chatBubbleTextNPC: {
     color: COLORS.textPrimary,

@@ -98,18 +98,18 @@ const NPC_POSITIONS_BY_QUEST: Record<string, Record<string, { x: number; y: numb
   },
   // Quest 3 - Conflit équipe
   'Q003_CONFLIT_EQUIPE': {
-    'NPC_THOMAS_CEO': { x: 0.88, y: 0.70, room: 'Entrée' },                // Marker 1
-    'NPC_EMMA_BIENETRE': { x: 0.35, y: 0.70, room: 'Salle de Repos' },     // Marker 2
-    'NPC_LUCAS_DISCRET': { x: 0.42, y: 0.62, room: 'Salle de Repos' },     // Marker 3
-    'NPC_HUGO_IT': { x: 0.26, y: 0.13, room: 'Open Space' },               // Marker 4
-    'NPC_AMINA_RH': { x: 0.76, y: 0.18, room: 'Bureau RH' },               // Marker 5
-    'NPC_SOFIA_CONSULTANT': { x: 0.46, y: 0.55, room: 'Salle de Repos' },  // Marker 6
-    'NPC_SARAH_MANAGER': { x: 0.74, y: 0.07, room: 'Bureau Manager' },     // Marker 7
-    'NPC_MARC_SENIOR': { x: 0.33, y: 0.67, room: 'Salle de Repos' },       // Marker 8
-    'NPC_LEA_COMMERCIAL': { x: 0.26, y: 0.22, room: 'Open Space' },        // Marker 9
-    'NPC_CLARA_COMM': { x: 0.16, y: 0.55, room: 'Salle de Repos' },        // Marker 10
-    'NPC_ANTOINE_FINANCE': { x: 0.80, y: 0.79, room: 'Bureau' },           // Marker 11
-    'NPC_JULIEN_JUNIOR': { x: 0.35, y: 0.67, room: 'Salle de Repos' },     // Marker 12
+    'NPC_THOMAS_CEO': { x: 0.75, y: 0.78, room: 'Bureau' },                // Marker 1 - petit bureau en bas à droite
+    'NPC_EMMA_BIENETRE': { x: 0.28, y: 0.70, room: 'Salle de Repos' },     // Marker 2 - près fontaine eau
+    'NPC_LUCAS_DISCRET': { x: 0.18, y: 0.62, room: 'Salle de Repos' },     // Marker 3 - table
+    'NPC_HUGO_IT': { x: 0.08, y: 0.10, room: 'Open Space' },               // Marker 4 - coin haut gauche
+    'NPC_AMINA_RH': { x: 0.78, y: 0.26, room: 'Bureau RH' },               // Marker 5
+    'NPC_SOFIA_CONSULTANT': { x: 0.28, y: 0.50, room: 'Salle de Repos' },  // Marker 6 - canapé
+    'NPC_SARAH_MANAGER': { x: 0.82, y: 0.06, room: 'Bureau Manager' },     // Marker 7
+    'NPC_MARC_SENIOR': { x: 0.08, y: 0.70, room: 'Salle de Repos' },       // Marker 8 - bas gauche
+    'NPC_LEA_COMMERCIAL': { x: 0.18, y: 0.20, room: 'Open Space' },        // Marker 9
+    'NPC_CLARA_COMM': { x: 0.06, y: 0.52, room: 'Salle de Repos' },        // Marker 10 - tablette
+    'NPC_ANTOINE_FINANCE': { x: 0.68, y: 0.78, room: 'Bureau' },           // Marker 11 - à côté de Thomas
+    'NPC_JULIEN_JUNIOR': { x: 0.12, y: 0.70, room: 'Salle de Repos' },     // Marker 12 - près de Marc
   },
 };
 

@@ -726,35 +726,6 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: COLORS.dark,
   },
-  badgesSection: {
-    marginTop: SPACING.lg,
-  },
-  badgesSectionTitle: {
-    fontSize: FONTS.sizes.md,
-    fontWeight: 'bold',
-    color: COLORS.primary,
-    marginBottom: SPACING.md,
-  },
-  badgeItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: SPACING.md,
-    borderBottomWidth: 1,
-    borderBottomColor: '#404040',
-  },
-  badgeInfo: {
-    flex: 1,
-    marginLeft: SPACING.md,
-  },
-  badgeName: {
-    fontSize: FONTS.sizes.md,
-    fontWeight: 'bold',
-    color: COLORS.primary,
-  },
-  badgeDesc: {
-    fontSize: FONTS.sizes.sm,
-    color: '#b0b0b0',
-  },
   // Avatar styles
   avatarContainer: {
     position: 'relative',

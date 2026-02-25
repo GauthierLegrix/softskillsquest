@@ -762,21 +762,21 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: COLORS.primary,
+    backgroundColor: COLORS.dark,
     marginHorizontal: SPACING.lg,
     paddingVertical: SPACING.md,
     borderRadius: 12,
   },
   talkMainButtonText: {
     fontFamily: 'Montserrat_600SemiBold',
-    color: COLORS.background,
+    color: COLORS.white,
     fontSize: FONTS.sizes.md,
     marginLeft: SPACING.sm,
   },
   // Chat Modal styles
   chatContainer: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: COLORS.white,
   },
   chatHeader: {
     flexDirection: 'row',
@@ -785,9 +785,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: SPACING.md,
     paddingTop: 60, // Safe area for iPhone notch/status bar
     paddingBottom: SPACING.md,
-    borderBottomWidth: 2,
-    borderBottomColor: COLORS.primary,
-    backgroundColor: COLORS.backgroundCard,
+    borderBottomWidth: 1,
+    borderBottomColor: '#e0e0e0',
+    backgroundColor: COLORS.white,
   },
   chatCloseButton: {
     padding: SPACING.sm,

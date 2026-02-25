@@ -46,7 +46,12 @@ export default function RootLayout() {
         <Stack.Screen name="(auth)" />
         <Stack.Screen name="home" />
         <Stack.Screen name="create-character" />
-        <Stack.Screen name="game" />
+        <Stack.Screen 
+          name="game" 
+          options={{
+            contentStyle: { backgroundColor: 'transparent' },
+          }}
+        />
         <Stack.Screen name="profile" />
         <Stack.Screen name="quest" />
         <Stack.Screen name="quests" />

@@ -19,12 +19,6 @@ export default function WelcomeScreen() {
 
   return (
     <View style={styles.container}>
-      {/* Background gradient */}
-      <LinearGradient
-        colors={[COLORS.dark, '#1a1a1a', COLORS.dark]}
-        style={styles.background}
-      />
-      
       {/* Logo */}
       <View style={styles.logoContainer}>
         <Image
@@ -32,12 +26,6 @@ export default function WelcomeScreen() {
           style={styles.logo}
           resizeMode="contain"
         />
-      </View>
-      
-      {/* Title */}
-      <View style={styles.titleContainer}>
-        <Text style={styles.title}>Soft Skills</Text>
-        <Text style={styles.titleAccent}>Quest</Text>
       </View>
       
       {/* Description */}
@@ -49,21 +37,21 @@ export default function WelcomeScreen() {
         {/* Features */}
         <View style={styles.features}>
           <View style={styles.featureItem}>
-            <View style={[styles.featureIcon, { backgroundColor: COLORS.blue + '30' }]}>
+            <View style={[styles.featureIcon, { backgroundColor: COLORS.blue + '20' }]}>
               <Ionicons name="business" size={24} color={COLORS.blue} />
             </View>
             <Text style={styles.featureText}>Explore un bureau virtuel</Text>
           </View>
           
           <View style={styles.featureItem}>
-            <View style={[styles.featureIcon, { backgroundColor: COLORS.green + '30' }]}>
+            <View style={[styles.featureIcon, { backgroundColor: COLORS.green + '20' }]}>
               <Ionicons name="people" size={24} color={COLORS.green} />
             </View>
             <Text style={styles.featureText}>Interagis avec tes collègues</Text>
           </View>
           
           <View style={styles.featureItem}>
-            <View style={[styles.featureIcon, { backgroundColor: COLORS.orange + '30' }]}>
+            <View style={[styles.featureIcon, { backgroundColor: COLORS.orange + '20' }]}>
               <Ionicons name="trending-up" size={24} color={COLORS.orange} />
             </View>
             <Text style={styles.featureText}>Fais évoluer ta carrière</Text>
@@ -78,7 +66,7 @@ export default function WelcomeScreen() {
         activeOpacity={0.8}
       >
         <Text style={styles.startButtonText}>Commencer</Text>
-        <Ionicons name="arrow-forward" size={24} color={COLORS.dark} />
+        <Ionicons name="arrow-forward" size={24} color={COLORS.white} />
       </TouchableOpacity>
       
       {/* Footer */}
@@ -94,41 +82,17 @@ export default function WelcomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.dark,
+    backgroundColor: COLORS.background,
     alignItems: 'center',
     paddingHorizontal: SPACING.lg,
   },
-  background: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-  },
   logoContainer: {
-    marginTop: SCREEN_HEIGHT * 0.08,
+    marginTop: SCREEN_HEIGHT * 0.10,
     alignItems: 'center',
   },
   logo: {
-    width: 120,
-    height: 120,
-  },
-  titleContainer: {
-    alignItems: 'center',
-    marginTop: SPACING.lg,
-  },
-  title: {
-    fontFamily: 'Montserrat_700Bold',
-    fontSize: 36,
-    color: COLORS.white,
-    letterSpacing: 2,
-  },
-  titleAccent: {
-    fontFamily: 'Montserrat_700Bold',
-    fontSize: 42,
-    color: COLORS.primary,
-    letterSpacing: 3,
-    marginTop: -8,
+    width: 200,
+    height: 200,
   },
   descriptionContainer: {
     flex: 1,
@@ -163,14 +127,14 @@ const styles = StyleSheet.create({
   featureText: {
     fontFamily: 'Montserrat_500Medium',
     fontSize: 15,
-    color: COLORS.white,
+    color: COLORS.textPrimary,
     flex: 1,
   },
   startButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: COLORS.primary,
+    backgroundColor: COLORS.dark,
     paddingVertical: SPACING.md,
     paddingHorizontal: SPACING.xl,
     borderRadius: 30,

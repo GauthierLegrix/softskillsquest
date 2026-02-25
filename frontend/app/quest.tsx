@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   ScrollView,
   ActivityIndicator,
+  Image,
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -16,6 +17,22 @@ import { DialogueBox } from '../src/components/DialogueBox';
 import { DebriefModal } from '../src/components/DebriefModal';
 import { StressMeter } from '../src/components/StressMeter';
 import { COLORS, SPACING, FONTS } from '../src/theme/colors';
+
+// NPC Sprites mapping
+const NPC_SPRITES: { [key: string]: any } = {
+  NPC_MARC_SENIOR: require('../assets/images/npcs/marc_senior.png'),
+  NPC_SARAH_MANAGER: require('../assets/images/npcs/sarah_manager.png'),
+  NPC_JULIEN_JUNIOR: require('../assets/images/npcs/julien_junior.png'),
+  NPC_AMINA_RH: require('../assets/images/npcs/amina_rh.png'),
+  NPC_THOMAS_CEO: require('../assets/images/npcs/thomas_ceo.png'),
+  NPC_CLARA_COMM: require('../assets/images/npcs/clara_comm.png'),
+  NPC_HUGO_IT: require('../assets/images/npcs/hugo_it.png'),
+  NPC_LEA_COMMERCIAL: require('../assets/images/npcs/lea_commercial.png'),
+  NPC_ANTOINE_FINANCE: require('../assets/images/npcs/antoine_finance.png'),
+  NPC_SOFIA_CONSULTANT: require('../assets/images/npcs/sofia_consultant.png'),
+  NPC_LUCAS_DISCRET: require('../assets/images/npcs/lucas_discret.png'),
+  NPC_EMMA_BIENETRE: require('../assets/images/npcs/emma_bienetre.png'),
+};
 
 export default function QuestScreen() {
   const router = useRouter();

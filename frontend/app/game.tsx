@@ -749,15 +749,25 @@ const styles = StyleSheet.create({
   chatHeader: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
     padding: SPACING.md,
     borderBottomWidth: 2,
     borderBottomColor: COLORS.primary,
     backgroundColor: COLORS.backgroundCard,
   },
+  chatCloseButton: {
+    padding: SPACING.sm,
+  },
+  chatCloseButtonX: {
+    padding: SPACING.sm,
+    backgroundColor: 'rgba(255, 82, 82, 0.15)',
+    borderRadius: 20,
+  },
   chatHeaderInfo: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginLeft: SPACING.md,
+    flex: 1,
+    marginLeft: SPACING.sm,
   },
   chatHeaderAvatar: {
     width: 40,

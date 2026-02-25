@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
   startButtonText: {
     fontFamily: 'Montserrat_700Bold',
     fontSize: 18,
-    color: COLORS.dark,
+    color: COLORS.white,
     marginRight: SPACING.sm,
   },
   footer: {

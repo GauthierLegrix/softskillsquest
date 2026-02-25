@@ -147,6 +147,11 @@ export const useGameStore = create<GameState>((set, get) => ({
   },
   
   // Quest actions
+  loadAvailableQuests: async () => {
+    const quests = await questAPI.getAvailable();
+    set({ availableQuests: quests });
+  },
+  
   loadQuest: async (questId) => {
     const quest = await questAPI.get(questId);
     const startState = quest.state_machine.states.find(

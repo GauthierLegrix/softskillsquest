@@ -465,13 +465,14 @@ export default function GameScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
-    position: 'relative',
+    backgroundColor: '#1a1a2e',
   },
   mapImage: {
-    ...StyleSheet.absoluteFillObject,
     width: SCREEN_WIDTH,
-    height: SCREEN_HEIGHT,
+    height: SCREEN_WIDTH, // Square map (1:1 aspect ratio based on the image)
+    position: 'absolute',
+    top: 0,
+    left: 0,
   },
   topOverlay: {
     position: 'absolute',

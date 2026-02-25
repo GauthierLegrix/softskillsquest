@@ -475,14 +475,6 @@ export default function GameScreen() {
           </TouchableOpacity>
         );
       })}
-                source={sprite}
-                style={styles.npcSprite}
-                resizeMode="contain"
-              />
-            )}
-          </TouchableOpacity>
-        );
-      })}
 
         {/* Draggable Player marker */}
         <View

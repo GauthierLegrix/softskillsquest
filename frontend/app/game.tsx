@@ -268,8 +268,8 @@ export default function GameScreen() {
           style={[
             styles.playerMarker,
             {
-              left: playerPos.x * MAP_WIDTH - 22,
-              top: MAP_TOP + playerPos.y * MAP_HEIGHT - 22,
+              left: playerPos.x * MAP_WIDTH - 18,
+              top: MAP_TOP + playerPos.y * MAP_HEIGHT - 18,
             },
           ]}
         >

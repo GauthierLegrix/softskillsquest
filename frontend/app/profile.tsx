@@ -10,6 +10,7 @@ import {
   Alert,
   Modal,
   Platform,
+  Dimensions,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -17,12 +18,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
 import * as Sharing from 'expo-sharing';
 import * as FileSystem from 'expo-file-system';
+import { WebView } from 'react-native-webview';
 import { useGameStore } from '../src/store/gameStore';
 import { TopDownAvatar } from '../src/components/TopDownAvatar';
 import { StatsBar } from '../src/components/StatsBar';
 import { StressMeter } from '../src/components/StressMeter';
 import { COLORS, SPACING, FONTS } from '../src/theme/colors';
 import api from '../src/services/api';
+
+const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
 // PDF Resource URL (placeholder - to be replaced with actual files later)
 const RESOURCE_PDF_URL = 'https://customer-assets.emergentagent.com/job_51728df2-e6e1-4077-bddf-921b52de7171/artifacts/fhs9mbtr_Tableau_%20Note%2026000043_17022026.pdf';

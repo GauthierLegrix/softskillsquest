@@ -50,6 +50,7 @@ const NPC_SPRITES: { [key: string]: any } = {
 
 export default function ProfileScreen() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const { player, npcs, loadPlayer, saveGame } = useGameStore();
   const [activeTab, setActiveTab] = useState<'stats' | 'relations' | 'inventory'>('stats');
   const [isSaving, setIsSaving] = useState(false);

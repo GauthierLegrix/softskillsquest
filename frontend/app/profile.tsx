@@ -597,6 +597,11 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#404040',
   },
+  relationAvatar: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+  },
   relationInfo: {
     flex: 1,
     marginLeft: SPACING.md,

@@ -466,9 +466,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#1a1a2e',
   },
   mapImage: {
-    width: '100%',
-    height: undefined,
-    aspectRatio: 1, // Square map
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: SCREEN_WIDTH,
+    height: SCREEN_WIDTH, // Square
   },
   topOverlay: {
     position: 'absolute',
@@ -479,11 +481,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: SPACING.md,
-    paddingTop: 40,
+    paddingTop: 45,
     paddingBottom: SPACING.sm,
-    backgroundColor: 'rgba(0, 0, 0, 0.85)',
-    zIndex: 999,
-    elevation: 10,
+    backgroundColor: 'rgba(0, 0, 0, 0.75)',
+    zIndex: 1000,
   },
   topButton: {
     width: 40,

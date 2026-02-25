@@ -232,7 +232,6 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Quest system endpoints"
     - "Frontend login flow"
   stuck_tasks: []
   test_all: false
@@ -241,3 +240,5 @@ test_plan:
 agent_communication:
   - agent: "main"
     message: "MVP implemented with auth, player creation, NPC system, first quest 'La réunion tendue', and dialogue system. Testing backend endpoints required."
+  - agent: "testing"
+    message: "Backend API testing completed successfully. All endpoints working: Auth (register/login/me), Player (create/get/update), NPCs (list/specific), Quests (get/start/choice/complete), Save/Load. Complete game flow functional from user registration through quest completion with rewards and game persistence. Ready for frontend testing."

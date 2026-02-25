@@ -159,14 +159,21 @@ export default function ProfileScreen() {
     );
   };
 
-  // Handle resource click - download and share PDF
-  const handleResourceClick = async (item: any) => {
+  // Handle resource click - open PDF viewer modal
+  const handleResourceClick = (item: any) => {
+    setSelectedResource(item);
+    setIsPdfLoading(true);
+    setShowPdfModal(true);
+  };
+
+  // Handle share from PDF viewer
+  const handleSharePdf = async () => {
+    if (!selectedResource) return;
+    
+    setIsSharing(true);
     try {
-      // Show loading
-      Alert.alert('Chargement', 'Préparation du document...');
-      
       // Download PDF to local cache
-      const filename = `${item.name.replace(/\s+/g, '_')}.pdf`;
+      const filename = `${selectedResource.name.replace(/\s+/g, '_')}.pdf`;
       const fileUri = FileSystem.cacheDirectory + filename;
       
       const downloadResult = await FileSystem.downloadAsync(
@@ -176,6 +183,7 @@ export default function ProfileScreen() {
       
       if (downloadResult.status !== 200) {
         Alert.alert('Erreur', 'Impossible de télécharger le document');
+        setIsSharing(false);
         return;
       }
       
@@ -185,7 +193,7 @@ export default function ProfileScreen() {
       if (isAvailable) {
         await Sharing.shareAsync(downloadResult.uri, {
           mimeType: 'application/pdf',
-          dialogTitle: item.name,
+          dialogTitle: selectedResource.name,
           UTI: 'com.adobe.pdf',
         });
       } else {
@@ -194,6 +202,8 @@ export default function ProfileScreen() {
     } catch (error) {
       console.error('Error sharing resource:', error);
       Alert.alert('Erreur', 'Une erreur est survenue lors du partage');
+    } finally {
+      setIsSharing(false);
     }
   };
 

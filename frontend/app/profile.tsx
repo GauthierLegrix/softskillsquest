@@ -457,12 +457,10 @@ const styles = StyleSheet.create({
   },
   playerCard: {
     flexDirection: 'row',
-    backgroundColor: COLORS.white,
+    backgroundColor: '#202020',
     borderRadius: 16,
     padding: SPACING.md,
     marginBottom: SPACING.md,
-    borderWidth: 1,
-    borderColor: '#e0e0e0',
   },
   playerInfo: {
     flex: 1,
@@ -471,12 +469,12 @@ const styles = StyleSheet.create({
   playerName: {
     fontFamily: 'Montserrat_700Bold',
     fontSize: FONTS.sizes.xl,
-    color: COLORS.dark,
+    color: COLORS.white,
   },
   playerLevel: {
     fontFamily: 'Montserrat_600SemiBold',
     fontSize: FONTS.sizes.md,
-    color: COLORS.blue,
+    color: COLORS.primary,
     marginBottom: SPACING.sm,
   },
   xpContainer: {

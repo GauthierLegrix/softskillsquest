@@ -1469,6 +1469,28 @@ async def complete_quest(quest_id: str, current_user: dict = Depends(get_current
         "debrief": resolution_state.get("debrief", {})
     }
 
+# ============== PLAYER AVATAR SELECTION ==============
+
+class AvatarSelection(BaseModel):
+    selected_avatar: str
+
+@api_router.put("/player/avatar-selection")
+async def update_player_avatar(data: AvatarSelection, current_user: dict = Depends(get_current_user)):
+    valid_avatars = ['homme_1', 'homme_2', 'homme_3', 'homme_4', 'femme_1', 'femme_2', 'femme_3', 'femme_4']
+    
+    if data.selected_avatar not in valid_avatars:
+        raise HTTPException(status_code=400, detail="Avatar invalide")
+    
+    result = await db.players.update_one(
+        {"user_id": current_user["_id"]},
+        {"$set": {"selected_avatar": data.selected_avatar}}
+    )
+    
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Joueur non trouvé")
+    
+    return {"message": "Avatar mis à jour", "selected_avatar": data.selected_avatar}
+
 # ============== SAVE/LOAD ENDPOINTS ==============
 
 @api_router.post("/save")

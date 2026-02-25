@@ -245,6 +245,27 @@ export default function GameScreen() {
     'NPC_JULIEN_JUNIOR': '12. Julien',
   };
 
+  // Create PanResponder for each NPC in editor mode
+  const createNpcPanResponder = (npcId: string) => {
+    return PanResponder.create({
+      onStartShouldSetPanResponder: () => editorMode,
+      onMoveShouldSetPanResponder: () => editorMode,
+      onPanResponderMove: (_, gestureState) => {
+        if (!editorMode) return;
+        const newX = Math.max(0, Math.min(1, gestureState.moveX / MAP_WIDTH));
+        const newY = Math.max(0, Math.min(1, (gestureState.moveY - MAP_TOP) / MAP_HEIGHT));
+        
+        setEditablePositions(prev => ({
+          ...prev,
+          [npcId]: { x: newX, y: newY }
+        }));
+      },
+      onPanResponderRelease: () => {
+        // Position saved automatically via state
+      },
+    });
+  };
+
   // Ref to store the latest npcs for the PanResponder
   const npcsRef = useRef(npcs);
   useEffect(() => {

@@ -218,31 +218,29 @@ export default function GameScreen() {
             style={[
               styles.npcContainer,
               {
-                left: `${pos.x * 100}%`,
-                top: `${pos.y * 100}%`,
-                transform: [{ translateX: -22 }, { translateY: -22 }],
-                  top: pos.y * SCREEN_HEIGHT - 22,
-                },
-                isNear && styles.npcHighlight,
-              ]}
-              onPress={() => {
-                const npc = npcs.find(n => n.npc_id === npcId);
-                if (npc) {
-                  setSelectedNPC(npc);
-                  setShowNPCModal(true);
-                }
-              }}
-            >
-              {sprite && (
-                <Image
-                  source={sprite}
-                  style={styles.npcSprite}
-                  resizeMode="contain"
-                />
-              )}
-            </TouchableOpacity>
-          );
-        })}
+                left: pos.x * SCREEN_WIDTH - 22,
+                top: pos.y * SCREEN_WIDTH - 22,
+              },
+              isNear && styles.npcHighlight,
+            ]}
+            onPress={() => {
+              const npc = npcs.find(n => n.npc_id === npcId);
+              if (npc) {
+                setSelectedNPC(npc);
+                setShowNPCModal(true);
+              }
+            }}
+          >
+            {sprite && (
+              <Image
+                source={sprite}
+                style={styles.npcSprite}
+                resizeMode="contain"
+              />
+            )}
+          </TouchableOpacity>
+        );
+      })}
 
         {/* Draggable Player marker */}
         <View

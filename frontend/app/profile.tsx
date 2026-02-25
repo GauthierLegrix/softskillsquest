@@ -670,21 +670,31 @@ export default function ProfileScreen() {
               </View>
             )}
             <WebView
-              source={{ uri: RESOURCE_PDF_URL }}
+              source={{ 
+                uri: Platform.OS === 'ios' 
+                  ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(RESOURCE_PDF_URL)}`
+                  : RESOURCE_PDF_URL 
+              }}
               style={styles.pdfWebView}
               onLoadStart={() => setIsPdfLoading(true)}
               onLoadEnd={() => setIsPdfLoading(false)}
-              onError={() => {
+              onError={(syntheticEvent) => {
+                const { nativeEvent } = syntheticEvent;
+                console.warn('WebView error: ', nativeEvent);
                 setIsPdfLoading(false);
-                Alert.alert('Erreur', 'Impossible de charger le document');
+              }}
+              onHttpError={(syntheticEvent) => {
+                const { nativeEvent } = syntheticEvent;
+                console.warn('WebView HTTP error: ', nativeEvent.statusCode);
               }}
               startInLoadingState={true}
               javaScriptEnabled={true}
               domStorageEnabled={true}
               allowFileAccess={true}
-              allowUniversalAccessFromFileURLs={true}
               originWhitelist={['*']}
-              mixedContentMode="always"
+              userAgent="Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.0 Mobile/15E148 Safari/604.1"
+              scalesPageToFit={true}
+              bounces={false}
             />
           </View>
 

@@ -268,14 +268,21 @@ export default function GameScreen() {
           style={[
             styles.playerMarker,
             {
-              left: playerPos.x * MAP_WIDTH - 18,
-              top: MAP_TOP + playerPos.y * MAP_HEIGHT - 18,
+              left: playerPos.x * MAP_WIDTH - 24,
+              top: MAP_TOP + playerPos.y * MAP_HEIGHT - 24,
             },
           ]}
         >
-          <View style={styles.playerInner}>
-            <Ionicons name="person" size={20} color={COLORS.background} />
-          </View>
+          {player?.selected_avatar && PLAYER_AVATARS[player.selected_avatar] ? (
+            <Image
+              source={PLAYER_AVATARS[player.selected_avatar]}
+              style={styles.playerAvatarImage}
+            />
+          ) : (
+            <View style={styles.playerInner}>
+              <Ionicons name="person" size={20} color={COLORS.background} />
+            </View>
+          )}
           <View style={styles.playerRing} />
         </View>
 

@@ -194,11 +194,13 @@ export default function GameScreen() {
       
       {/* Top overlay with buttons - positioned at top */}
       <View style={styles.topOverlay}>
-        <TouchableOpacity style={styles.topButton} onPress={() => router.back()}>
-          <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
-        </TouchableOpacity>
-        
-        <Text style={styles.topTitle}>NOVA Corp</Text>
+        <View style={styles.logoContainer}>
+          <Image
+            source={require('../assets/images/logo.png')}
+            style={styles.headerLogo}
+            resizeMode="contain"
+          />
+        </View>
         
         <View style={styles.topRight}>
           <TouchableOpacity style={styles.topButton} onPress={() => router.push('/quests')}>

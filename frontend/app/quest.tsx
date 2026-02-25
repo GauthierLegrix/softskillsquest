@@ -409,8 +409,8 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   questTitle: {
+    fontFamily: 'Montserrat_700Bold',
     fontSize: 24,
-    fontWeight: 'bold',
     color: '#FFFFFF',
     textAlign: 'center',
   },
@@ -435,8 +435,8 @@ const styles = StyleSheet.create({
     color: '#888',
   },
   questGiverName: {
+    fontFamily: 'Montserrat_600SemiBold',
     fontSize: 18,
-    fontWeight: 'bold',
     color: '#FFFFFF',
   },
   questGiverRole: {
@@ -450,8 +450,8 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   summaryTitle: {
+    fontFamily: 'Montserrat_600SemiBold',
     fontSize: 14,
-    fontWeight: 'bold',
     color: '#888',
     marginBottom: 8,
   },
@@ -467,8 +467,8 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   objectivesTitle: {
+    fontFamily: 'Montserrat_600SemiBold',
     fontSize: 14,
-    fontWeight: 'bold',
     color: '#888',
     marginBottom: 12,
   },
@@ -539,9 +539,9 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
   },
   startButtonText: {
+    fontFamily: 'Montserrat_700Bold',
     color: '#FFFFFF',
     fontSize: 18,
-    fontWeight: 'bold',
     marginLeft: 10,
   },
   // Gameplay styles
@@ -558,8 +558,8 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   hudQuestTitle: {
+    fontFamily: 'Montserrat_600SemiBold',
     color: '#FFD700',
-    fontWeight: 'bold',
     fontSize: 14,
   },
   hudRight: {
@@ -639,8 +639,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
   },
   finishButtonText: {
+    fontFamily: 'Montserrat_600SemiBold',
     color: '#FFFFFF',
-    fontWeight: 'bold',
     fontSize: 16,
   },
   loadingOverlay: {

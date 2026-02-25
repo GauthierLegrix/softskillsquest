@@ -145,21 +145,21 @@ export default function HomeScreen() {
             </View>
             <View style={styles.actionInfo}>
               <Text style={styles.actionTitle}>Explorer les bureaux</Text>
-              <Text style={styles.actionSubtitle}>D\u00e9place-toi et interagis avec les NPCs</Text>
+              <Text style={styles.actionSubtitle}>Déplace-toi et interagis avec les NPCs</Text>
             </View>
             <Ionicons name="chevron-forward" size={24} color={COLORS.primary} />
           </TouchableOpacity>
 
           <TouchableOpacity
             style={styles.actionCard}
-            onPress={() => router.push('/quest')}
+            onPress={() => router.push('/quests')}
           >
             <View style={[styles.actionIcon, { backgroundColor: 'rgba(255, 152, 0, 0.2)' }]}>
               <Ionicons name="flag" size={28} color={COLORS.warning} />
             </View>
             <View style={styles.actionInfo}>
-              <Text style={styles.actionTitle}>Qu\u00eates</Text>
-              <Text style={styles.actionSubtitle}>Commence ta premi\u00e8re mission</Text>
+              <Text style={styles.actionTitle}>Quêtes</Text>
+              <Text style={styles.actionSubtitle}>Voir toutes les missions disponibles</Text>
             </View>
             <Ionicons name="chevron-forward" size={24} color={COLORS.textSecondary} />
           </TouchableOpacity>

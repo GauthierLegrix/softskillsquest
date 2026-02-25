@@ -1005,6 +1005,7 @@ async def register(user_data: UserCreate):
         "_id": player_id,
         "user_id": user_id,
         "avatar_name": user_data.username,
+        "selected_avatar": user_data.selected_avatar,
         "level": 1,
         "xp": 0,
         "xp_to_next_level": 100,

@@ -199,21 +199,53 @@ export default function QuestScreen() {
             </View>
           </View>
 
-          {/* Start button */}
-          <TouchableOpacity
-            style={styles.startButton}
-            onPress={handleStartQuest}
-            disabled={isLoading}
-          >
-            {isLoading ? (
-              <ActivityIndicator color="#FFFFFF" />
-            ) : (
-              <>
-                <Ionicons name="play" size={24} color="#FFFFFF" />
-                <Text style={styles.startButtonText}>Commencer la quête</Text>
-              </>
-            )}
-          </TouchableOpacity>
+          {/* Error message */}
+          {errorMessage && (
+            <View style={styles.errorCard}>
+              <Ionicons name="alert-circle" size={20} color={COLORS.error} />
+              <Text style={styles.errorText}>{errorMessage}</Text>
+            </View>
+          )}
+
+          {/* Completed badge */}
+          {isQuestCompleted && (
+            <View style={styles.completedCard}>
+              <Ionicons name="checkmark-circle" size={24} color={COLORS.success} />
+              <View style={styles.completedInfo}>
+                <Text style={styles.completedTitle}>Quête terminée</Text>
+                <Text style={styles.completedText}>Tu as déjà terminé cette quête. Choisis-en une autre depuis le menu Quêtes.</Text>
+              </View>
+            </View>
+          )}
+
+          {/* Start button - only show if not completed */}
+          {!isQuestCompleted && (
+            <TouchableOpacity
+              style={styles.startButton}
+              onPress={handleStartQuest}
+              disabled={isLoading}
+            >
+              {isLoading ? (
+                <ActivityIndicator color="#FFFFFF" />
+              ) : (
+                <>
+                  <Ionicons name="play" size={24} color="#FFFFFF" />
+                  <Text style={styles.startButtonText}>Commencer la quête</Text>
+                </>
+              )}
+            </TouchableOpacity>
+          )}
+
+          {/* Back to quests button for completed quests */}
+          {isQuestCompleted && (
+            <TouchableOpacity
+              style={styles.backToQuestsButton}
+              onPress={() => router.replace('/quests')}
+            >
+              <Ionicons name="list" size={24} color={COLORS.primary} />
+              <Text style={styles.backToQuestsText}>Voir les autres quêtes</Text>
+            </TouchableOpacity>
+          )}
         </ScrollView>
       </SafeAreaView>
     );

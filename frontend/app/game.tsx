@@ -211,10 +211,10 @@ export default function GameScreen() {
         
         <View style={styles.topRight}>
           <TouchableOpacity style={styles.topButton} onPress={() => router.push('/quests')}>
-            <Ionicons name="flag" size={24} color="#FF9800" />
+            <Ionicons name="list" size={22} color={COLORS.dark} />
           </TouchableOpacity>
           <TouchableOpacity style={styles.topButton} onPress={() => router.push('/profile')}>
-            <Ionicons name="person" size={24} color="#2196F3" />
+            <Ionicons name="person-circle" size={24} color={COLORS.dark} />
           </TouchableOpacity>
         </View>
       </View>

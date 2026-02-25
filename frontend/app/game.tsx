@@ -41,20 +41,20 @@ const NPC_SPRITES: Record<string, any> = {
   'NPC_EMMA_BIENETRE': require('../assets/images/npcs/emma_bienetre.png'),
 };
 
-// NPC positions on the map (relative 0-1)
+// NPC positions on the map (relative 0-1, based on the new square map)
 const NPC_POSITIONS: Record<string, { x: number; y: number; room: string }> = {
-  'NPC_THOMAS_CEO': { x: 0.85, y: 0.08, room: 'Bureau CEO' },
-  'NPC_SARAH_MANAGER': { x: 0.85, y: 0.25, room: 'Bureau Manager' },
-  'NPC_MARC_SENIOR': { x: 0.25, y: 0.50, room: 'Open Space' },
-  'NPC_AMINA_RH': { x: 0.85, y: 0.42, room: 'Bureau RH' },
-  'NPC_JULIEN_JUNIOR': { x: 0.45, y: 0.55, room: 'Open Space' },
-  'NPC_CLARA_COMM': { x: 0.15, y: 0.12, room: 'Salle de réunion' },
-  'NPC_HUGO_IT': { x: 0.55, y: 0.45, room: 'Open Space' },
-  'NPC_LEA_COMMERCIAL': { x: 0.35, y: 0.45, room: 'Open Space' },
-  'NPC_ANTOINE_FINANCE': { x: 0.65, y: 0.50, room: 'Open Space' },
-  'NPC_SOFIA_CONSULTANT': { x: 0.30, y: 0.12, room: 'Salle de réunion' },
-  'NPC_LUCAS_DISCRET': { x: 0.20, y: 0.85, room: 'Cafétéria' },
-  'NPC_EMMA_BIENETRE': { x: 0.55, y: 0.85, room: 'Salle détente' },
+  'NPC_THOMAS_CEO': { x: 0.85, y: 0.05, room: 'Bureau Manager' },
+  'NPC_SARAH_MANAGER': { x: 0.75, y: 0.10, room: 'Bureau Manager' },
+  'NPC_MARC_SENIOR': { x: 0.15, y: 0.15, room: 'Open Space' },
+  'NPC_AMINA_RH': { x: 0.75, y: 0.28, room: 'Bureau RH' },
+  'NPC_JULIEN_JUNIOR': { x: 0.25, y: 0.30, room: 'Open Space' },
+  'NPC_CLARA_COMM': { x: 0.15, y: 0.45, room: 'Open Space' },
+  'NPC_HUGO_IT': { x: 0.30, y: 0.55, room: 'Open Space' },
+  'NPC_LEA_COMMERCIAL': { x: 0.10, y: 0.65, room: 'Salle de Repos' },
+  'NPC_ANTOINE_FINANCE': { x: 0.85, y: 0.90, room: 'Bureau' },
+  'NPC_SOFIA_CONSULTANT': { x: 0.70, y: 0.60, room: 'Salle de Réunion' },
+  'NPC_LUCAS_DISCRET': { x: 0.25, y: 0.80, room: 'Salle de Repos' },
+  'NPC_EMMA_BIENETRE': { x: 0.55, y: 0.95, room: 'Accueil' },
 };
 
 export default function GameScreen() {

@@ -16,9 +16,9 @@ export const StressMeter: React.FC<StressMeterProps> = ({ value, compact = false
   };
   
   const getStressLabel = () => {
-    if (value <= 30) return 'D\u00e9tendu';
+    if (value <= 30) return 'Détendu';
     if (value <= 60) return 'Tendu';
-    return 'Stress\u00e9';
+    return 'Stressé';
   };
   
   const color = getStressColor();

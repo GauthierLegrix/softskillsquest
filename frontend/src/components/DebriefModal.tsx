@@ -29,7 +29,7 @@ export const DebriefModal: React.FC<DebriefModalProps> = ({
             {/* Header */}
             <View style={styles.header}>
               <Ionicons name="trophy" size={50} color={COLORS.primary} />
-              <Text style={styles.title}>Qu\u00eate Termin\u00e9e !</Text>
+              <Text style={styles.title}>Quête Terminée !</Text>
             </View>
             
             {/* XP Gain */}

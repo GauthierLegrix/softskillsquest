@@ -641,11 +641,11 @@ const styles = StyleSheet.create({
   },
   itemDesc: {
     fontSize: FONTS.sizes.sm,
-    color: COLORS.textSecondary,
+    color: '#b0b0b0',
   },
   itemQty: {
     fontSize: FONTS.sizes.md,
-    color: '#9C27B0',
+    color: COLORS.primary,
     fontWeight: 'bold',
   },
   badgesSection: {
@@ -654,7 +654,7 @@ const styles = StyleSheet.create({
   badgesSectionTitle: {
     fontSize: FONTS.sizes.md,
     fontWeight: 'bold',
-    color: COLORS.warning,
+    color: COLORS.primary,
     marginBottom: SPACING.md,
   },
   badgeItem: {
@@ -662,7 +662,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: SPACING.md,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.backgroundLight,
+    borderBottomColor: '#404040',
   },
   badgeInfo: {
     flex: 1,
@@ -671,11 +671,11 @@ const styles = StyleSheet.create({
   badgeName: {
     fontSize: FONTS.sizes.md,
     fontWeight: 'bold',
-    color: '#FFB74D',
+    color: COLORS.primary,
   },
   badgeDesc: {
     fontSize: FONTS.sizes.sm,
-    color: COLORS.textSecondary,
+    color: '#b0b0b0',
   },
   // Avatar styles
   avatarContainer: {

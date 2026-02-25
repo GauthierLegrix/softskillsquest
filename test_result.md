@@ -158,15 +158,18 @@ backend:
 
   - task: "Save/Load game"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Save/load endpoints implemented"
+      - working: true
+        agent: "testing"
+        comment: "Save/Load endpoints fully functional. Tested game save and load operations successfully with proper data persistence and retrieval."
 
 frontend:
   - task: "Login/Register screens"

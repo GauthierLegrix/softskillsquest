@@ -241,8 +241,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: SPACING.md,
     paddingVertical: SPACING.md,
-    borderBottomWidth: 2,
-    borderBottomColor: COLORS.primary,
+    borderBottomWidth: 1,
+    borderBottomColor: '#e0e0e0',
   },
   backButton: {
     padding: SPACING.xs,
@@ -254,20 +254,20 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontFamily: 'Montserrat_700Bold',
     fontSize: FONTS.sizes.xl,
-    color: COLORS.primary,
+    color: COLORS.dark,
   },
   headerSubtitle: {
     fontSize: FONTS.sizes.sm,
     color: COLORS.textSecondary,
   },
   headerRight: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: COLORS.dark,
     paddingHorizontal: SPACING.md,
     paddingVertical: SPACING.xs,
     borderRadius: 20,
   },
   questCount: {
-    color: COLORS.background,
+    color: COLORS.white,
     fontWeight: 'bold',
   },
   scrollContent: {
@@ -276,12 +276,12 @@ const styles = StyleSheet.create({
   },
   progressCard: {
     flexDirection: 'row',
-    backgroundColor: COLORS.backgroundCard,
+    backgroundColor: COLORS.white,
     borderRadius: 12,
     padding: SPACING.lg,
     marginBottom: SPACING.lg,
     borderWidth: 1,
-    borderColor: COLORS.primary,
+    borderColor: '#e0e0e0',
   },
   progressStat: {
     flex: 1,
@@ -290,7 +290,7 @@ const styles = StyleSheet.create({
   progressValue: {
     fontFamily: 'Montserrat_700Bold',
     fontSize: FONTS.sizes.xxl,
-    color: COLORS.primary,
+    color: COLORS.dark,
   },
   progressLabel: {
     fontSize: FONTS.sizes.sm,
@@ -299,24 +299,24 @@ const styles = StyleSheet.create({
   },
   progressDivider: {
     width: 1,
-    backgroundColor: COLORS.backgroundLight,
+    backgroundColor: '#e0e0e0',
     marginHorizontal: SPACING.md,
   },
   sectionTitle: {
     fontFamily: 'Montserrat_700Bold',
     fontSize: FONTS.sizes.lg,
-    color: COLORS.textPrimary,
+    color: COLORS.dark,
     marginBottom: SPACING.md,
   },
   questCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: COLORS.backgroundCard,
+    backgroundColor: COLORS.white,
     borderRadius: 12,
     padding: SPACING.md,
     marginBottom: SPACING.md,
     borderWidth: 1,
-    borderColor: COLORS.backgroundLight,
+    borderColor: '#e0e0e0',
   },
   questCardLocked: {
     opacity: 0.6,

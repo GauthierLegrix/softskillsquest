@@ -39,7 +39,7 @@ export default function RegisterScreen() {
     }
 
     if (password.length < 6) {
-      setError('Le mot de passe doit contenir au moins 6 caract\u00e8res');
+      setError('Le mot de passe doit contenir au moins 6 caractères');
       return;
     }
 
@@ -73,7 +73,7 @@ export default function RegisterScreen() {
             style={styles.logo}
             resizeMode="contain"
           />
-          <Text style={styles.subtitle}>Cr\u00e9e ton compte</Text>
+          <Text style={styles.subtitle}>Crée ton compte</Text>
         </View>
 
         {/* Register Form */}
@@ -158,7 +158,7 @@ export default function RegisterScreen() {
           </TouchableOpacity>
 
           <View style={styles.loginContainer}>
-            <Text style={styles.loginText}>D\u00e9j\u00e0 un compte ?</Text>
+            <Text style={styles.loginText}>Déjà un compte ?</Text>
             <Link href="/(auth)/login" asChild>
               <TouchableOpacity>
                 <Text style={styles.loginLink}>Se connecter</Text>

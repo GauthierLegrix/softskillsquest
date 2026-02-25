@@ -1558,6 +1558,205 @@ async def update_player_avatar(data: AvatarSelection, current_user: dict = Depen
     
     return {"message": "Avatar mis à jour", "selected_avatar": data.selected_avatar}
 
+# ============== CHALLENGE ENDPOINTS ==============
+
+@api_router.get("/challenges")
+async def get_challenges(current_user: dict = Depends(get_current_user)):
+    """Get all challenges with player progress"""
+    player = await db.players.find_one({"user_id": current_user["_id"]}, {"_id": 0})
+    if not player:
+        raise HTTPException(status_code=404, detail="Joueur non trouvé")
+    
+    # Get completed quests
+    completed_quests = [qp["quest_id"] for qp in player.get("quest_progress", []) if qp["status"] == "completed"]
+    
+    # Get challenge progress
+    challenge_progress = {cp["challenge_id"]: cp for cp in player.get("challenge_progress", [])}
+    
+    challenges_with_status = []
+    for challenge in CHALLENGES_DATA:
+        ch_id = challenge["challenge_id"]
+        progress = challenge_progress.get(ch_id, {})
+        
+        # Determine status
+        if progress.get("status") in ["completed", "failed"]:
+            status = progress["status"]
+        elif challenge["unlock_condition"]["quest_completed"] in completed_quests:
+            status = progress.get("status", "available")
+        else:
+            status = "locked"
+        
+        challenges_with_status.append({
+            **challenge,
+            "status": status,
+            "progress": progress
+        })
+    
+    return challenges_with_status
+
+@api_router.post("/challenges/{challenge_id}/start")
+async def start_challenge(challenge_id: str, current_user: dict = Depends(get_current_user)):
+    """Start a challenge"""
+    challenge = get_challenge_by_id(challenge_id)
+    if not challenge:
+        raise HTTPException(status_code=404, detail="Défi non trouvé")
+    
+    player = await db.players.find_one({"user_id": current_user["_id"]})
+    if not player:
+        raise HTTPException(status_code=404, detail="Joueur non trouvé")
+    
+    # Check if quest is completed
+    completed_quests = [qp["quest_id"] for qp in player.get("quest_progress", []) if qp["status"] == "completed"]
+    if challenge["unlock_condition"]["quest_completed"] not in completed_quests:
+        raise HTTPException(status_code=400, detail="Défi non débloqué")
+    
+    # Check if already completed or failed
+    for cp in player.get("challenge_progress", []):
+        if cp["challenge_id"] == challenge_id and cp["status"] in ["completed", "failed"]:
+            raise HTTPException(status_code=400, detail="Défi déjà terminé")
+    
+    # Update challenge progress
+    await db.players.update_one(
+        {"user_id": current_user["_id"]},
+        {
+            "$pull": {"challenge_progress": {"challenge_id": challenge_id}},
+        }
+    )
+    await db.players.update_one(
+        {"user_id": current_user["_id"]},
+        {
+            "$push": {
+                "challenge_progress": {
+                    "challenge_id": challenge_id,
+                    "status": "in_progress",
+                    "started_at": datetime.utcnow().isoformat(),
+                    "messages_sent": 0
+                }
+            }
+        }
+    )
+    
+    return {"message": "Défi commencé", "challenge": challenge}
+
+@api_router.post("/challenges/{challenge_id}/complete")
+async def complete_challenge(challenge_id: str, current_user: dict = Depends(get_current_user)):
+    """Complete a challenge successfully"""
+    challenge = get_challenge_by_id(challenge_id)
+    if not challenge:
+        raise HTTPException(status_code=404, detail="Défi non trouvé")
+    
+    player = await db.players.find_one({"user_id": current_user["_id"]})
+    if not player:
+        raise HTTPException(status_code=404, detail="Joueur non trouvé")
+    
+    # Apply rewards
+    rewards = challenge["rewards"]
+    xp_gain = rewards.get("xp", 0)
+    stats_gain = rewards.get("stats", {})
+    
+    # Build update
+    update = {
+        "$inc": {"xp": xp_gain},
+        "$set": {}
+    }
+    
+    for stat, value in stats_gain.items():
+        update["$inc"][f"stats.{stat}"] = value
+    
+    # Update challenge progress
+    for i, cp in enumerate(player.get("challenge_progress", [])):
+        if cp["challenge_id"] == challenge_id:
+            update["$set"][f"challenge_progress.{i}.status"] = "completed"
+            update["$set"][f"challenge_progress.{i}.completed_at"] = datetime.utcnow().isoformat()
+            break
+    else:
+        # Challenge wasn't started, add it as completed
+        if "$push" not in update:
+            update["$push"] = {}
+        update["$push"]["challenge_progress"] = {
+            "challenge_id": challenge_id,
+            "status": "completed",
+            "started_at": datetime.utcnow().isoformat(),
+            "completed_at": datetime.utcnow().isoformat(),
+            "messages_sent": 0
+        }
+    
+    await db.players.update_one({"user_id": current_user["_id"]}, update)
+    
+    return {
+        "message": "Défi réussi !",
+        "xp_gained": xp_gain,
+        "stats_gained": stats_gain
+    }
+
+@api_router.post("/challenges/{challenge_id}/fail")
+async def fail_challenge(challenge_id: str, current_user: dict = Depends(get_current_user)):
+    """Fail a challenge"""
+    challenge = get_challenge_by_id(challenge_id)
+    if not challenge:
+        raise HTTPException(status_code=404, detail="Défi non trouvé")
+    
+    player = await db.players.find_one({"user_id": current_user["_id"]})
+    if not player:
+        raise HTTPException(status_code=404, detail="Joueur non trouvé")
+    
+    # Apply penalties
+    penalties = challenge.get("penalties", {})
+    stats_penalty = penalties.get("stats", {})
+    
+    # Build update
+    update = {"$inc": {}, "$set": {}}
+    
+    for stat, value in stats_penalty.items():
+        update["$inc"][f"stats.{stat}"] = value
+    
+    # Update challenge progress
+    for i, cp in enumerate(player.get("challenge_progress", [])):
+        if cp["challenge_id"] == challenge_id:
+            update["$set"][f"challenge_progress.{i}.status"] = "failed"
+            update["$set"][f"challenge_progress.{i}.completed_at"] = datetime.utcnow().isoformat()
+            break
+    else:
+        if "$push" not in update:
+            update["$push"] = {}
+        update["$push"]["challenge_progress"] = {
+            "challenge_id": challenge_id,
+            "status": "failed",
+            "started_at": datetime.utcnow().isoformat(),
+            "completed_at": datetime.utcnow().isoformat(),
+            "messages_sent": 0
+        }
+    
+    if not update["$inc"]:
+        del update["$inc"]
+    if not update["$set"]:
+        del update["$set"]
+    
+    await db.players.update_one({"user_id": current_user["_id"]}, update)
+    
+    return {
+        "message": "Défi échoué",
+        "stats_lost": stats_penalty
+    }
+
+@api_router.post("/challenges/{challenge_id}/message")
+async def track_challenge_message(challenge_id: str, current_user: dict = Depends(get_current_user)):
+    """Track a message sent for a conversation challenge"""
+    player = await db.players.find_one({"user_id": current_user["_id"]})
+    if not player:
+        raise HTTPException(status_code=404, detail="Joueur non trouvé")
+    
+    # Find and update message count
+    for i, cp in enumerate(player.get("challenge_progress", [])):
+        if cp["challenge_id"] == challenge_id and cp["status"] == "in_progress":
+            await db.players.update_one(
+                {"user_id": current_user["_id"]},
+                {"$inc": {f"challenge_progress.{i}.messages_sent": 1}}
+            )
+            return {"messages_sent": cp.get("messages_sent", 0) + 1}
+    
+    return {"messages_sent": 0}
+
 # ============== SAVE/LOAD ENDPOINTS ==============
 
 @api_router.post("/save")

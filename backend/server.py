@@ -985,6 +985,56 @@ async def register(user_data: UserCreate):
     }
     await db.users.insert_one(user)
     
+    # Create player profile automatically
+    relationships = []
+    for npc in NPCS:
+        relationships.append({
+            "npc_id": npc["npc_id"],
+            "relationship_score": 0,
+            "trust": 50,
+            "respect": 50,
+            "affinity": 50,
+            "hidden_grudge": 0,
+            "interaction_count": 0,
+            "last_interaction": None
+        })
+    
+    player_id = str(uuid.uuid4())
+    player = {
+        "_id": player_id,
+        "user_id": user_id,
+        "avatar_name": user_data.username,
+        "level": 1,
+        "xp": 0,
+        "xp_to_next_level": 100,
+        "stats": {
+            "communication": 5,
+            "leadership": 5,
+            "resilience": 5,
+            "influence": 5,
+            "organisation": 5,
+            "relationnel": 5,
+            "analyse": 5,
+            "adaptabilite": 5
+        },
+        "reputation": {
+            "reputation_internal": 50,
+            "credibility_managerial": 50,
+            "trust_social": 50
+        },
+        "stress": 20,
+        "talents": [],
+        "inventory": [],
+        "badges": [],
+        "current_day": 1,
+        "current_chapter": 1,
+        "relationships": relationships,
+        "quest_progress": [],
+        "created_at": datetime.utcnow(),
+        "updated_at": datetime.utcnow()
+    }
+    await db.players.insert_one(player)
+    
     # Create token
     token = create_access_token({"sub": user_id})
     

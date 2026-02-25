@@ -1072,6 +1072,23 @@ const styles = StyleSheet.create({
     color: COLORS.error,
     marginLeft: SPACING.sm,
   },
+  settingsButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: SPACING.md,
+    backgroundColor: '#f5f5f5',
+    borderRadius: 12,
+    marginTop: SPACING.xl,
+    borderWidth: 1,
+    borderColor: '#e0e0e0',
+  },
+  settingsText: {
+    fontFamily: 'Montserrat_600SemiBold',
+    fontSize: FONTS.sizes.md,
+    color: COLORS.dark,
+    marginLeft: SPACING.sm,
+  },
   // Badge Modal styles
   badgeModalContent: {
     backgroundColor: '#202020',

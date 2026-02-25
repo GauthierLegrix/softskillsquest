@@ -78,9 +78,9 @@ export default function CreateCharacterScreen() {
               style={styles.logo}
               resizeMode="contain"
             />
-            <Text style={styles.title}>Cr\u00e9e ton personnage</Text>
+            <Text style={styles.title}>Crée ton personnage</Text>
             <Text style={styles.subtitle}>
-              Tu rejoins NOVA Corp en tant que nouvel employ\u00e9
+              Tu rejoins NOVA Corp en tant que nouvel employé
             </Text>
           </View>
 

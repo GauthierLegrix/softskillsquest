@@ -421,8 +421,8 @@ const styles = StyleSheet.create({
     borderBottomColor: COLORS.primary,
   },
   headerTitle: {
+    fontFamily: 'Montserrat_700Bold',
     fontSize: FONTS.sizes.lg,
-    fontWeight: 'bold',
     color: COLORS.primary,
   },
   content: {
@@ -442,11 +442,12 @@ const styles = StyleSheet.create({
     marginLeft: SPACING.md,
   },
   playerName: {
+    fontFamily: 'Montserrat_700Bold',
     fontSize: FONTS.sizes.xl,
-    fontWeight: 'bold',
     color: COLORS.textPrimary,
   },
   playerLevel: {
+    fontFamily: 'Montserrat_600SemiBold',
     fontSize: FONTS.sizes.md,
     color: COLORS.primary,
     marginBottom: SPACING.sm,
@@ -466,8 +467,8 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.md,
   },
   sectionTitle: {
+    fontFamily: 'Montserrat_700Bold',
     fontSize: FONTS.sizes.lg,
-    fontWeight: 'bold',
     color: COLORS.primary,
     marginBottom: SPACING.md,
   },
@@ -518,8 +519,8 @@ const styles = StyleSheet.create({
     fontSize: FONTS.sizes.sm,
   },
   tabTextActive: {
+    fontFamily: 'Montserrat_600SemiBold',
     color: COLORS.primary,
-    fontWeight: 'bold',
   },
   tabContent: {
     backgroundColor: COLORS.backgroundCard,
@@ -554,8 +555,8 @@ const styles = StyleSheet.create({
     marginLeft: SPACING.md,
   },
   relationName: {
+    fontFamily: 'Montserrat_600SemiBold',
     fontSize: FONTS.sizes.lg,
-    fontWeight: 'bold',
     color: COLORS.textPrimary,
   },
   relationRole: {
@@ -689,8 +690,8 @@ const styles = StyleSheet.create({
     paddingBottom: SPACING.xl,
   },
   modalTitle: {
+    fontFamily: 'Montserrat_700Bold',
     fontSize: FONTS.sizes.xl,
-    fontWeight: 'bold',
     color: COLORS.textPrimary,
     textAlign: 'center',
     marginBottom: SPACING.lg,

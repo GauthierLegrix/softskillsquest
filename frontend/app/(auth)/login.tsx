@@ -9,11 +9,12 @@ import {
   Platform,
   ScrollView,
   ActivityIndicator,
-  Alert,
+  Image,
 } from 'react-native';
 import { useRouter, Link } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useGameStore } from '../../src/store/gameStore';
+import { COLORS, SPACING, FONTS } from '../../src/theme/colors';
 
 export default function LoginScreen() {
   const router = useRouter();
@@ -53,30 +54,30 @@ export default function LoginScreen() {
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
       >
-        {/* Logo/Title */}
+        {/* Logo */}
         <View style={styles.header}>
-          <View style={styles.logoContainer}>
-            <Ionicons name="game-controller" size={60} color="#4CAF50" />
-          </View>
-          <Text style={styles.title}>Soft Skills Quest</Text>
-          <Text style={styles.subtitle}>Développe tes compétences professionnelles</Text>
+          <Image
+            source={require('../../assets/images/logo.png')}
+            style={styles.logo}
+            resizeMode="contain"
+          />
         </View>
 
         {/* Login Form */}
         <View style={styles.form}>
           {error ? (
             <View style={styles.errorBox}>
-              <Ionicons name="alert-circle" size={20} color="#F44336" />
+              <Ionicons name="alert-circle" size={20} color={COLORS.error} />
               <Text style={styles.errorText}>{error}</Text>
             </View>
           ) : null}
 
           <View style={styles.inputContainer}>
-            <Ionicons name="mail" size={20} color="#888" style={styles.inputIcon} />
+            <Ionicons name="mail" size={20} color={COLORS.primary} style={styles.inputIcon} />
             <TextInput
               style={styles.input}
               placeholder="Email"
-              placeholderTextColor="#666"
+              placeholderTextColor={COLORS.textSecondary}
               value={email}
               onChangeText={setEmail}
               keyboardType="email-address"
@@ -86,11 +87,11 @@ export default function LoginScreen() {
           </View>
 
           <View style={styles.inputContainer}>
-            <Ionicons name="lock-closed" size={20} color="#888" style={styles.inputIcon} />
+            <Ionicons name="lock-closed" size={20} color={COLORS.primary} style={styles.inputIcon} />
             <TextInput
               style={styles.input}
               placeholder="Mot de passe"
-              placeholderTextColor="#666"
+              placeholderTextColor={COLORS.textSecondary}
               value={password}
               onChangeText={setPassword}
               secureTextEntry={!showPassword}
@@ -102,7 +103,7 @@ export default function LoginScreen() {
               <Ionicons
                 name={showPassword ? 'eye-off' : 'eye'}
                 size={20}
-                color="#888"
+                color={COLORS.textSecondary}
               />
             </TouchableOpacity>
           </View>
@@ -113,7 +114,7 @@ export default function LoginScreen() {
             disabled={isLoading}
           >
             {isLoading ? (
-              <ActivityIndicator color="#FFFFFF" />
+              <ActivityIndicator color={COLORS.background} />
             ) : (
               <Text style={styles.loginButtonText}>Se connecter</Text>
             )}
@@ -136,38 +137,20 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0a0a1a',
+    backgroundColor: COLORS.background,
   },
   scrollContent: {
     flexGrow: 1,
     justifyContent: 'center',
-    padding: 24,
+    padding: SPACING.lg,
   },
   header: {
     alignItems: 'center',
-    marginBottom: 40,
+    marginBottom: SPACING.xl,
   },
-  logoContainer: {
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    backgroundColor: 'rgba(76, 175, 80, 0.1)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 16,
-    borderWidth: 2,
-    borderColor: '#4CAF50',
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
-    marginBottom: 8,
-  },
-  subtitle: {
-    fontSize: 14,
-    color: '#888',
-    textAlign: 'center',
+  logo: {
+    width: 250,
+    height: 150,
   },
   form: {
     width: '100%',
@@ -176,64 +159,64 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: 'rgba(244, 67, 54, 0.1)',
-    borderRadius: 8,
-    padding: 12,
-    marginBottom: 16,
+    borderRadius: 12,
+    padding: SPACING.md,
+    marginBottom: SPACING.md,
     borderWidth: 1,
-    borderColor: '#F44336',
+    borderColor: COLORS.error,
   },
   errorText: {
-    color: '#F44336',
-    marginLeft: 8,
+    color: COLORS.error,
+    marginLeft: SPACING.sm,
     flex: 1,
   },
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#1a1a2e',
+    backgroundColor: COLORS.backgroundLight,
     borderRadius: 12,
-    marginBottom: 16,
-    borderWidth: 1,
-    borderColor: '#333',
+    marginBottom: SPACING.md,
+    borderWidth: 2,
+    borderColor: COLORS.backgroundCard,
   },
   inputIcon: {
-    paddingLeft: 16,
+    paddingLeft: SPACING.md,
   },
   input: {
     flex: 1,
-    padding: 16,
-    color: '#FFFFFF',
-    fontSize: 16,
+    padding: SPACING.md,
+    color: COLORS.textPrimary,
+    fontSize: FONTS.sizes.lg,
   },
   eyeIcon: {
-    padding: 16,
+    padding: SPACING.md,
   },
   loginButton: {
-    backgroundColor: '#4CAF50',
+    backgroundColor: COLORS.primary,
     borderRadius: 12,
-    padding: 16,
+    padding: SPACING.md,
     alignItems: 'center',
-    marginTop: 8,
+    marginTop: SPACING.sm,
   },
   loginButtonDisabled: {
     opacity: 0.7,
   },
   loginButtonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
+    color: COLORS.background,
+    fontSize: FONTS.sizes.lg,
     fontWeight: 'bold',
   },
   registerContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    marginTop: 24,
+    marginTop: SPACING.lg,
   },
   registerText: {
-    color: '#888',
+    color: COLORS.textSecondary,
   },
   registerLink: {
-    color: '#4CAF50',
+    color: COLORS.primary,
     fontWeight: 'bold',
-    marginLeft: 8,
+    marginLeft: SPACING.sm,
   },
 });

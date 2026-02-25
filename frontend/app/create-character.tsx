@@ -9,16 +9,18 @@ import {
   Platform,
   ScrollView,
   ActivityIndicator,
+  Image,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useGameStore } from '../src/store/gameStore';
-import { PixelAvatar } from '../src/components/PixelAvatar';
+import { TopDownAvatar } from '../src/components/TopDownAvatar';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { COLORS, SPACING, FONTS } from '../src/theme/colors';
 
 const AVATAR_COLORS = [
-  '#4CAF50', '#2196F3', '#FF9800', '#9C27B0', 
-  '#F44336', '#00BCD4', '#FFEB3B', '#E91E63'
+  '#FFD700', '#2196F3', '#FF9800', '#9C27B0', 
+  '#F44336', '#00BCD4', '#4CAF50', '#E91E63'
 ];
 
 export default function CreateCharacterScreen() {
@@ -36,7 +38,7 @@ export default function CreateCharacterScreen() {
     }
 
     if (avatarName.length < 2) {
-      setError('Le nom doit contenir au moins 2 caractères');
+      setError('Le nom doit contenir au moins 2 caract\u00e8res');
       return;
     }
 
@@ -47,7 +49,7 @@ export default function CreateCharacterScreen() {
       await createPlayer(avatarName.trim());
       router.replace('/home');
     } catch (err: any) {
-      const message = err.response?.data?.detail || 'Erreur lors de la création';
+      const message = err.response?.data?.detail || 'Erreur lors de la cr\u00e9ation';
       setError(message);
     } finally {
       setIsLoading(false);
@@ -66,24 +68,31 @@ export default function CreateCharacterScreen() {
             style={styles.backButton}
             onPress={() => router.back()}
           >
-            <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
+            <Ionicons name="arrow-back" size={24} color={COLORS.primary} />
           </TouchableOpacity>
 
           {/* Header */}
           <View style={styles.header}>
-            <Text style={styles.title}>Crée ton personnage</Text>
+            <Image
+              source={require('../assets/images/logo.png')}
+              style={styles.logo}
+              resizeMode="contain"
+            />
+            <Text style={styles.title}>Cr\u00e9e ton personnage</Text>
             <Text style={styles.subtitle}>
-              Tu rejoins NOVA Corp en tant que nouvel employé
+              Tu rejoins NOVA Corp en tant que nouvel employ\u00e9
             </Text>
           </View>
 
           {/* Avatar Preview */}
           <View style={styles.avatarPreview}>
-            <PixelAvatar 
+            <TopDownAvatar 
               color={selectedColor} 
-              size={120} 
-              name={avatarName || 'Ton nom'}
+              size={100} 
+              isPlayer
+              direction={180}
             />
+            <Text style={styles.avatarName}>{avatarName || 'Ton nom'}</Text>
           </View>
 
           {/* Color Selection */}
@@ -101,7 +110,7 @@ export default function CreateCharacterScreen() {
                   onPress={() => setSelectedColor(color)}
                 >
                   {selectedColor === color && (
-                    <Ionicons name="checkmark" size={20} color="#FFFFFF" />
+                    <Ionicons name="checkmark" size={20} color={COLORS.background} />
                   )}
                 </TouchableOpacity>
               ))}
@@ -117,7 +126,7 @@ export default function CreateCharacterScreen() {
             <TextInput
               style={styles.nameInput}
               placeholder="Entre ton nom..."
-              placeholderTextColor="#666"
+              placeholderTextColor={COLORS.textSecondary}
               value={avatarName}
               onChangeText={setAvatarName}
               maxLength={20}
@@ -126,25 +135,25 @@ export default function CreateCharacterScreen() {
 
           {/* Stats Preview */}
           <View style={styles.statsPreview}>
-            <Text style={styles.sectionLabel}>Stats de départ</Text>
+            <Text style={styles.sectionLabel}>Stats de d\u00e9part</Text>
             <View style={styles.statsGrid}>
               <View style={styles.statItem}>
-                <Ionicons name="chatbubble" size={20} color="#4CAF50" />
+                <Ionicons name="chatbubble" size={20} color={COLORS.primary} />
                 <Text style={styles.statName}>Communication</Text>
                 <Text style={styles.statValue}>5</Text>
               </View>
               <View style={styles.statItem}>
-                <Ionicons name="trophy" size={20} color="#FFD700" />
+                <Ionicons name="trophy" size={20} color={COLORS.primary} />
                 <Text style={styles.statName}>Leadership</Text>
                 <Text style={styles.statValue}>5</Text>
               </View>
               <View style={styles.statItem}>
-                <Ionicons name="shield" size={20} color="#2196F3" />
-                <Text style={styles.statName}>Résilience</Text>
+                <Ionicons name="shield" size={20} color={COLORS.primary} />
+                <Text style={styles.statName}>R\u00e9silience</Text>
                 <Text style={styles.statValue}>5</Text>
               </View>
               <View style={styles.statItem}>
-                <Ionicons name="flash" size={20} color="#FF9800" />
+                <Ionicons name="flash" size={20} color={COLORS.primary} />
                 <Text style={styles.statName}>Influence</Text>
                 <Text style={styles.statValue}>5</Text>
               </View>
@@ -158,10 +167,10 @@ export default function CreateCharacterScreen() {
             disabled={isLoading}
           >
             {isLoading ? (
-              <ActivityIndicator color="#FFFFFF" />
+              <ActivityIndicator color={COLORS.background} />
             ) : (
               <>
-                <Ionicons name="rocket" size={24} color="#FFFFFF" />
+                <Ionicons name="rocket" size={24} color={COLORS.background} />
                 <Text style={styles.createButtonText}>Commencer l'aventure</Text>
               </>
             )}
@@ -175,47 +184,60 @@ export default function CreateCharacterScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0a0a1a',
+    backgroundColor: COLORS.background,
   },
   flex: {
     flex: 1,
   },
   scrollContent: {
-    padding: 20,
+    padding: SPACING.lg,
   },
   backButton: {
-    marginBottom: 20,
+    marginBottom: SPACING.lg,
   },
   header: {
-    marginBottom: 30,
+    alignItems: 'center',
+    marginBottom: SPACING.xl,
+  },
+  logo: {
+    width: 160,
+    height: 100,
+    marginBottom: SPACING.md,
   },
   title: {
-    fontSize: 28,
+    fontSize: FONTS.sizes.xxl,
     fontWeight: 'bold',
-    color: '#FFFFFF',
-    marginBottom: 8,
+    color: COLORS.primary,
+    marginBottom: SPACING.sm,
   },
   subtitle: {
-    fontSize: 16,
-    color: '#888',
+    fontSize: FONTS.sizes.md,
+    color: COLORS.textSecondary,
+    textAlign: 'center',
   },
   avatarPreview: {
     alignItems: 'center',
-    marginBottom: 30,
+    marginBottom: SPACING.xl,
+  },
+  avatarName: {
+    fontSize: FONTS.sizes.lg,
+    fontWeight: 'bold',
+    color: COLORS.textPrimary,
+    marginTop: SPACING.md,
   },
   colorSection: {
-    marginBottom: 24,
+    marginBottom: SPACING.lg,
   },
   sectionLabel: {
-    fontSize: 14,
-    color: '#888',
-    marginBottom: 12,
+    fontSize: FONTS.sizes.md,
+    color: COLORS.primary,
+    marginBottom: SPACING.md,
     fontWeight: '600',
   },
   colorGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 12,
+    gap: SPACING.md,
   },
   colorOption: {
     width: 44,
@@ -226,68 +248,68 @@ const styles = StyleSheet.create({
   },
   colorOptionSelected: {
     borderWidth: 3,
-    borderColor: '#FFFFFF',
+    borderColor: COLORS.textPrimary,
   },
   nameSection: {
-    marginBottom: 24,
+    marginBottom: SPACING.lg,
   },
   errorText: {
-    color: '#F44336',
-    fontSize: 13,
-    marginBottom: 8,
+    color: COLORS.error,
+    fontSize: FONTS.sizes.sm,
+    marginBottom: SPACING.sm,
   },
   nameInput: {
-    backgroundColor: '#1a1a2e',
+    backgroundColor: COLORS.backgroundCard,
     borderRadius: 12,
-    padding: 16,
-    color: '#FFFFFF',
-    fontSize: 16,
-    borderWidth: 1,
-    borderColor: '#333',
+    padding: SPACING.md,
+    color: COLORS.textPrimary,
+    fontSize: FONTS.sizes.lg,
+    borderWidth: 2,
+    borderColor: COLORS.primary,
   },
   statsPreview: {
-    marginBottom: 30,
+    marginBottom: SPACING.xl,
   },
   statsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 12,
+    gap: SPACING.md,
   },
   statItem: {
-    backgroundColor: '#1a1a2e',
+    backgroundColor: COLORS.backgroundCard,
     borderRadius: 12,
-    padding: 12,
+    padding: SPACING.md,
     width: '47%',
     flexDirection: 'row',
     alignItems: 'center',
   },
   statName: {
-    color: '#CCCCCC',
-    fontSize: 12,
+    color: COLORS.textSecondary,
+    fontSize: FONTS.sizes.sm,
     flex: 1,
-    marginLeft: 8,
+    marginLeft: SPACING.sm,
   },
   statValue: {
-    color: '#FFFFFF',
-    fontSize: 16,
+    color: COLORS.primary,
+    fontSize: FONTS.sizes.lg,
     fontWeight: 'bold',
   },
   createButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#4CAF50',
+    backgroundColor: COLORS.primary,
     borderRadius: 12,
-    paddingVertical: 16,
-    marginTop: 10,
+    paddingVertical: SPACING.md,
+    marginTop: SPACING.md,
   },
   createButtonDisabled: {
     opacity: 0.7,
   },
   createButtonText: {
-    color: '#FFFFFF',
-    fontSize: 18,
+    color: COLORS.background,
+    fontSize: FONTS.sizes.lg,
     fontWeight: 'bold',
-    marginLeft: 10,
+    marginLeft: SPACING.sm,
   },
 });

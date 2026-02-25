@@ -7,14 +7,16 @@ import {
   ScrollView,
   ActivityIndicator,
   RefreshControl,
+  Image,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useGameStore } from '../src/store/gameStore';
-import { PixelAvatar } from '../src/components/PixelAvatar';
+import { TopDownAvatar } from '../src/components/TopDownAvatar';
 import { StatsBar } from '../src/components/StatsBar';
 import { StressMeter } from '../src/components/StressMeter';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { COLORS, SPACING, FONTS } from '../src/theme/colors';
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -50,7 +52,7 @@ export default function HomeScreen() {
   if (isLoading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#4CAF50" />
+        <ActivityIndicator size="large" color={COLORS.primary} />
         <Text style={styles.loadingText}>Chargement...</Text>
       </View>
     );
@@ -61,17 +63,21 @@ export default function HomeScreen() {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.noPlayerContainer}>
-          <Ionicons name="person-add" size={80} color="#4CAF50" />
+          <Image
+            source={require('../assets/images/logo.png')}
+            style={styles.logoSmall}
+            resizeMode="contain"
+          />
           <Text style={styles.welcomeTitle}>Bienvenue, {user?.username} !</Text>
           <Text style={styles.welcomeText}>
-            Crée ton personnage pour commencer l'aventure
+            Cr\u00e9e ton personnage pour commencer l'aventure
           </Text>
           <TouchableOpacity
             style={styles.createButton}
             onPress={() => router.push('/create-character')}
           >
-            <Ionicons name="add-circle" size={24} color="#FFFFFF" />
-            <Text style={styles.createButtonText}>Créer mon personnage</Text>
+            <Ionicons name="add-circle" size={24} color={COLORS.background} />
+            <Text style={styles.createButtonText}>Cr\u00e9er mon personnage</Text>
           </TouchableOpacity>
         </View>
       </SafeAreaView>
@@ -83,30 +89,30 @@ export default function HomeScreen() {
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
+          <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} tintColor={COLORS.primary} />
         }
       >
         {/* Header */}
         <View style={styles.header}>
           <View style={styles.headerLeft}>
-            <PixelAvatar color="#4CAF50" size={56} />
+            <TopDownAvatar color={COLORS.primary} size={56} isPlayer />
             <View style={styles.headerInfo}>
               <Text style={styles.playerName}>{player.avatar_name}</Text>
               <Text style={styles.playerLevel}>Niveau {player.level}</Text>
             </View>
           </View>
           <TouchableOpacity onPress={() => router.push('/profile')}>
-            <Ionicons name="settings" size={24} color="#888" />
+            <Ionicons name="settings" size={24} color={COLORS.textSecondary} />
           </TouchableOpacity>
         </View>
 
         {/* XP Bar */}
         <View style={styles.xpContainer}>
           <StatsBar
-            label="Expérience"
+            label="Exp\u00e9rience"
             value={player.xp}
             maxValue={player.xp_to_next_level}
-            color="#FFD700"
+            color={COLORS.primary}
           />
         </View>
 
@@ -132,16 +138,30 @@ export default function HomeScreen() {
           
           <TouchableOpacity
             style={styles.actionCard}
-            onPress={() => router.push('/quest')}
+            onPress={() => router.push('/game')}
           >
-            <View style={[styles.actionIcon, { backgroundColor: 'rgba(76, 175, 80, 0.2)' }]}>
-              <Ionicons name="flag" size={28} color="#4CAF50" />
+            <View style={[styles.actionIcon, { backgroundColor: 'rgba(255, 215, 0, 0.2)' }]}>
+              <Ionicons name="business" size={28} color={COLORS.primary} />
             </View>
             <View style={styles.actionInfo}>
-              <Text style={styles.actionTitle}>Quêtes</Text>
-              <Text style={styles.actionSubtitle}>Commence ta première mission</Text>
+              <Text style={styles.actionTitle}>Explorer les bureaux</Text>
+              <Text style={styles.actionSubtitle}>D\u00e9place-toi et interagis avec les NPCs</Text>
             </View>
-            <Ionicons name="chevron-forward" size={24} color="#666" />
+            <Ionicons name="chevron-forward" size={24} color={COLORS.primary} />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.actionCard}
+            onPress={() => router.push('/quest')}
+          >
+            <View style={[styles.actionIcon, { backgroundColor: 'rgba(255, 152, 0, 0.2)' }]}>
+              <Ionicons name="flag" size={28} color={COLORS.warning} />
+            </View>
+            <View style={styles.actionInfo}>
+              <Text style={styles.actionTitle}>Qu\u00eates</Text>
+              <Text style={styles.actionSubtitle}>Commence ta premi\u00e8re mission</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={24} color={COLORS.textSecondary} />
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -149,34 +169,20 @@ export default function HomeScreen() {
             onPress={() => router.push('/profile')}
           >
             <View style={[styles.actionIcon, { backgroundColor: 'rgba(33, 150, 243, 0.2)' }]}>
-              <Ionicons name="stats-chart" size={28} color="#2196F3" />
+              <Ionicons name="stats-chart" size={28} color={COLORS.info} />
             </View>
             <View style={styles.actionInfo}>
               <Text style={styles.actionTitle}>Mon Profil</Text>
               <Text style={styles.actionSubtitle}>Stats, talents et relations</Text>
             </View>
-            <Ionicons name="chevron-forward" size={24} color="#666" />
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.actionCard}
-            onPress={() => router.push('/game')}
-          >
-            <View style={[styles.actionIcon, { backgroundColor: 'rgba(255, 152, 0, 0.2)' }]}>
-              <Ionicons name="business" size={28} color="#FF9800" />
-            </View>
-            <View style={styles.actionInfo}>
-              <Text style={styles.actionTitle}>Explorer NOVA Corp</Text>
-              <Text style={styles.actionSubtitle}>Découvre les bureaux</Text>
-            </View>
-            <Ionicons name="chevron-forward" size={24} color="#666" />
+            <Ionicons name="chevron-forward" size={24} color={COLORS.textSecondary} />
           </TouchableOpacity>
         </View>
 
         {/* Logout */}
         <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
-          <Ionicons name="log-out" size={20} color="#F44336" />
-          <Text style={styles.logoutText}>Déconnexion</Text>
+          <Ionicons name="log-out" size={20} color={COLORS.error} />
+          <Text style={styles.logoutText}>D\u00e9connexion</Text>
         </TouchableOpacity>
       </ScrollView>
     </SafeAreaView>
@@ -186,121 +192,129 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0a0a1a',
+    backgroundColor: COLORS.background,
   },
   scrollContent: {
-    padding: 20,
+    padding: SPACING.lg,
   },
   loadingContainer: {
     flex: 1,
-    backgroundColor: '#0a0a1a',
+    backgroundColor: COLORS.background,
     justifyContent: 'center',
     alignItems: 'center',
   },
   loadingText: {
-    color: '#888',
-    marginTop: 12,
+    color: COLORS.textSecondary,
+    marginTop: SPACING.md,
   },
   noPlayerContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 40,
+    padding: SPACING.xl,
+  },
+  logoSmall: {
+    width: 200,
+    height: 120,
+    marginBottom: SPACING.lg,
   },
   welcomeTitle: {
-    fontSize: 24,
+    fontSize: FONTS.sizes.xxl,
     fontWeight: 'bold',
-    color: '#FFFFFF',
-    marginTop: 24,
-    marginBottom: 12,
+    color: COLORS.textPrimary,
+    marginBottom: SPACING.md,
   },
   welcomeText: {
-    fontSize: 16,
-    color: '#888',
+    fontSize: FONTS.sizes.lg,
+    color: COLORS.textSecondary,
     textAlign: 'center',
-    marginBottom: 32,
+    marginBottom: SPACING.xl,
   },
   createButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#4CAF50',
+    backgroundColor: COLORS.primary,
     borderRadius: 12,
     paddingVertical: 14,
-    paddingHorizontal: 24,
+    paddingHorizontal: SPACING.lg,
   },
   createButtonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
+    color: COLORS.background,
+    fontSize: FONTS.sizes.lg,
     fontWeight: 'bold',
-    marginLeft: 8,
+    marginLeft: SPACING.sm,
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: SPACING.lg,
   },
   headerLeft: {
     flexDirection: 'row',
     alignItems: 'center',
   },
   headerInfo: {
-    marginLeft: 12,
+    marginLeft: SPACING.md,
   },
   playerName: {
-    fontSize: 20,
+    fontSize: FONTS.sizes.xl,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: COLORS.textPrimary,
   },
   playerLevel: {
-    fontSize: 14,
-    color: '#4CAF50',
+    fontSize: FONTS.sizes.md,
+    color: COLORS.primary,
   },
   xpContainer: {
-    backgroundColor: 'rgba(255, 215, 0, 0.1)',
+    backgroundColor: COLORS.backgroundCard,
     borderRadius: 12,
-    padding: 12,
-    marginBottom: 20,
+    padding: SPACING.md,
+    marginBottom: SPACING.lg,
+    borderWidth: 1,
+    borderColor: COLORS.primary,
   },
   quickStats: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 24,
+    marginBottom: SPACING.lg,
   },
   statCard: {
     flex: 1,
-    backgroundColor: '#1a1a2e',
+    backgroundColor: COLORS.backgroundCard,
     borderRadius: 12,
-    padding: 12,
+    padding: SPACING.md,
     marginHorizontal: 4,
     alignItems: 'center',
   },
   statValue: {
-    fontSize: 18,
+    fontSize: FONTS.sizes.lg,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: COLORS.primary,
   },
   statLabel: {
-    fontSize: 11,
-    color: '#888',
+    fontSize: FONTS.sizes.xs,
+    color: COLORS.textSecondary,
     marginTop: 4,
   },
   actionsContainer: {
-    marginBottom: 24,
+    marginBottom: SPACING.lg,
   },
   sectionTitle: {
-    fontSize: 18,
+    fontSize: FONTS.sizes.lg,
     fontWeight: 'bold',
-    color: '#FFFFFF',
-    marginBottom: 16,
+    color: COLORS.primary,
+    marginBottom: SPACING.md,
   },
   actionCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#1a1a2e',
+    backgroundColor: COLORS.backgroundCard,
     borderRadius: 12,
-    padding: 16,
-    marginBottom: 12,
+    padding: SPACING.md,
+    marginBottom: SPACING.md,
+    borderWidth: 1,
+    borderColor: COLORS.backgroundLight,
   },
   actionIcon: {
     width: 50,
@@ -311,26 +325,26 @@ const styles = StyleSheet.create({
   },
   actionInfo: {
     flex: 1,
-    marginLeft: 16,
+    marginLeft: SPACING.md,
   },
   actionTitle: {
-    fontSize: 16,
+    fontSize: FONTS.sizes.lg,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: COLORS.textPrimary,
   },
   actionSubtitle: {
-    fontSize: 13,
-    color: '#888',
+    fontSize: FONTS.sizes.sm,
+    color: COLORS.textSecondary,
     marginTop: 2,
   },
   logoutButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 16,
+    paddingVertical: SPACING.md,
   },
   logoutText: {
-    color: '#F44336',
-    marginLeft: 8,
+    color: COLORS.error,
+    marginLeft: SPACING.sm,
   },
 });

@@ -170,7 +170,6 @@ export default function GameScreen() {
   const checkNearbyNPCs = useCallback((px: number, py: number) => {
     const proximityThreshold = 0.12; // Slightly larger threshold for easier interaction
     const currentNpcs = npcsRef.current;
-    const npcPositions = getNPCPositions();
     
     for (const [npcId, pos] of Object.entries(npcPositions)) {
       const distance = Math.sqrt(Math.pow(px - pos.x, 2) + Math.pow(py - pos.y, 2));
@@ -183,7 +182,7 @@ export default function GameScreen() {
       }
     }
     setNearbyNPC(null);
-  }, [getNPCPositions]);
+  }, [npcPositions]);
 
   // Player drag responder
   const playerPanResponder = useRef(

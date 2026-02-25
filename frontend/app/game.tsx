@@ -902,6 +902,41 @@ export default function GameScreen() {
           <Ionicons name="list" size={20} color={COLORS.white} />
         </TouchableOpacity>
       )}
+
+      {/* Challenge Footer Notification */}
+      {challengeStatus === 'active' && activeChallenge && (
+        <View style={styles.challengeFooter}>
+          <View style={styles.challengeFooterContent}>
+            <View style={styles.challengeIcon}>
+              <Ionicons 
+                name={activeChallenge.type === 'timer' ? 'timer' : 'chatbubbles'} 
+                size={24} 
+                color={COLORS.white} 
+              />
+            </View>
+            <View style={styles.challengeInfo}>
+              <Text style={styles.challengeTitle}>{activeChallenge.title}</Text>
+              {activeChallenge.type === 'timer' ? (
+                <Text style={styles.challengeDescription}>
+                  Va voir {activeChallenge.target_name} !
+                </Text>
+              ) : (
+                <Text style={styles.challengeDescription}>
+                  Convaincs {activeChallenge.target_name}
+                </Text>
+              )}
+            </View>
+            {activeChallenge.type === 'timer' && challengeTimer !== null && (
+              <View style={[
+                styles.timerBadge,
+                challengeTimer <= 3 && styles.timerBadgeUrgent
+              ]}>
+                <Text style={styles.timerText}>{challengeTimer}s</Text>
+              </View>
+            )}
+          </View>
+        </View>
+      )}
     </View>
   );
 }

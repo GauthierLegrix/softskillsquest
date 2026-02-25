@@ -1390,6 +1390,111 @@ async def load_game(current_user: dict = Depends(get_current_user)):
     save["id"] = str(save.pop("_id"))
     return save
 
+# ============== NPC CHAT ENDPOINT ==============
+
+@api_router.post("/npc/chat")
+async def chat_with_npc(request: NPCChatRequest, current_user: dict = Depends(get_current_user)):
+    """Chat with an NPC using AI-powered conversation"""
+    from emergentintegrations.llm.chat import LlmChat, UserMessage
+    
+    # Find the NPC
+    npc = None
+    for n in NPCS:
+        if n["npc_id"] == request.npc_id:
+            npc = n
+            break
+    
+    if not npc:
+        raise HTTPException(status_code=404, detail="NPC non trouvé")
+    
+    # Get player data for context
+    player = await db.players.find_one({"user_id": current_user["_id"]})
+    player_name = player.get("avatar_name", "le joueur") if player else "le joueur"
+    
+    # Get relationship data
+    relationship = None
+    if player and "relationships" in player:
+        for rel in player["relationships"]:
+            if rel["npc_id"] == request.npc_id:
+                relationship = rel
+                break
+    
+    rel_score = relationship.get("relationship_score", 0) if relationship else 0
+    rel_label = "neutre"
+    if rel_score >= 50: rel_label = "allié"
+    elif rel_score >= 20: rel_label = "coopératif"
+    elif rel_score <= -50: rel_label = "hostile"
+    elif rel_score <= -20: rel_label = "méfiant"
+    
+    # Build personality system prompt
+    dominantes = ", ".join(npc.get("dominant_skills", [])) or "Non défini"
+    fragilites = ", ".join(npc.get("fragilities", [])) or "Non défini"
+    personality_tags = ", ".join(npc.get("personality_tags", [])) or "Non défini"
+    
+    system_prompt = f"""Tu es {npc['name']}, {npc['role']} chez NOVA Corp, une entreprise tech.
+
+PERSONNALITÉ:
+- Traits dominants: {personality_tags}
+- Compétences clés (dominantes): {dominantes}
+- Fragilités: {fragilites}
+- Localisation habituelle: {npc.get('location', 'Bureau')}
+
+RELATION AVEC LE JOUEUR:
+- Le joueur s'appelle {player_name}
+- Votre relation actuelle: {rel_label} (score: {rel_score}/100)
+- Adapte ton ton et ta disponibilité en fonction de cette relation
+
+CONSIGNES DE JEU DE RÔLE:
+- Tu es dans un RPG de formation aux soft skills
+- Reste dans ton rôle de personnage, ne brise jamais l'immersion
+- Réponds de façon naturelle et cohérente avec ta personnalité
+- Tes réponses doivent être courtes (2-4 phrases max)
+- Utilise le tutoiement avec les collègues
+- Si on te parle d'un sujet hors contexte bureau, ramène la conversation au travail
+- Tu peux faire référence à des projets, réunions, deadlines de façon vague
+- Montre tes traits de personnalité subtilement (ex: si cynique, fais des remarques sarcastiques)
+
+CONTEXTE ACTUEL:
+- C'est un jour de travail normal chez NOVA Corp
+- Tu es occupé mais disponible pour une conversation brève"""
+
+    try:
+        # Get OpenAI API key
+        openai_key = os.environ.get("OPENAI_API_KEY")
+        if not openai_key:
+            raise HTTPException(status_code=500, detail="Configuration OpenAI manquante")
+        
+        # Create chat instance
+        chat = LlmChat(
+            api_key=openai_key,
+            session_id=f"npc_chat_{current_user['_id']}_{request.npc_id}",
+            system_message=system_prompt
+        ).with_model("openai", "gpt-4o")
+        
+        # Build conversation context from history
+        for msg in request.chat_history[-6:]:  # Last 6 messages for context
+            if msg.get("role") == "user":
+                await chat.send_message(UserMessage(text=msg["content"]))
+            # Note: assistant messages are already in the chat's internal history
+        
+        # Send the new message
+        user_message = UserMessage(text=request.message)
+        response = await chat.send_message(user_message)
+        
+        return {"response": response, "npc_id": request.npc_id}
+        
+    except Exception as e:
+        logger.error(f"Chat error: {str(e)}")
+        # Fallback response based on personality
+        fallback_responses = {
+            "NPC_MARC_SENIOR": "Désolé, je suis en plein truc là. On peut en reparler plus tard ?",
+            "NPC_SARAH_MANAGER": "J'ai une urgence à gérer. Envoie-moi un mail.",
+            "NPC_THOMAS_CEO": "Mon assistant te rappellera.",
+            "NPC_JULIEN_JUNIOR": "Euh... je sais pas trop quoi dire là.",
+        }
+        default = "Pardon, j'étais distrait. Tu peux répéter ?"
+        return {"response": fallback_responses.get(request.npc_id, default), "npc_id": request.npc_id}
+
 # ============== STATUS ENDPOINT ==============
 
 @api_router.get("/")

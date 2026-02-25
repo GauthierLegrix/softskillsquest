@@ -337,9 +337,15 @@ export default function ProfileScreen() {
               const npc = getNPCById(rel.npc_id);
               if (!npc) return null;
               
+              const npcSprite = NPC_SPRITES[rel.npc_id];
+              
               return (
                 <View key={rel.npc_id} style={styles.relationCard}>
-                  <TopDownAvatar color={npc.avatar_color} size={48} />
+                  {npcSprite ? (
+                    <Image source={npcSprite} style={styles.relationAvatar} />
+                  ) : (
+                    <TopDownAvatar color={npc.avatar_color} size={48} />
+                  )}
                   <View style={styles.relationInfo}>
                     <Text style={styles.relationName}>{npc.name}</Text>
                     <Text style={styles.relationRole}>{npc.role}</Text>

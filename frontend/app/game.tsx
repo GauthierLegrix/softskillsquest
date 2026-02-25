@@ -51,6 +51,18 @@ const NPC_SPRITES: Record<string, any> = {
   'NPC_EMMA_BIENETRE': require('../assets/images/npcs/emma_bienetre.png'),
 };
 
+// Player avatar sprite mapping
+const PLAYER_AVATARS: Record<string, any> = {
+  'homme_1': require('../assets/images/player_avatars/homme_1.png'),
+  'homme_2': require('../assets/images/player_avatars/homme_2.png'),
+  'homme_3': require('../assets/images/player_avatars/homme_3.png'),
+  'homme_4': require('../assets/images/player_avatars/homme_4.png'),
+  'femme_1': require('../assets/images/player_avatars/femme_1.png'),
+  'femme_2': require('../assets/images/player_avatars/femme_2.png'),
+  'femme_3': require('../assets/images/player_avatars/femme_3.png'),
+  'femme_4': require('../assets/images/player_avatars/femme_4.png'),
+};
+
 // NPC positions on the map (relative 0-1, based on the new square map)
 const NPC_POSITIONS: Record<string, { x: number; y: number; room: string }> = {
   'NPC_THOMAS_CEO': { x: 0.85, y: 0.05, room: 'Bureau Manager' },

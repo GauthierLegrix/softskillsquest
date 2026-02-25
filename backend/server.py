@@ -1418,12 +1418,26 @@ async def complete_quest(quest_id: str, current_user: dict = Depends(get_current
         }
         player_badges.append(enriched_badge)
     
-    # Update quest progress
+    # Update quest progress with completion result
     quest_progress = player.get("quest_progress", [])
+    level_up = new_level > player["level"]
+    
     for qp in quest_progress:
         if qp["quest_id"] == quest_id:
             qp["status"] = "completed"
-            qp["completed_at"] = datetime.utcnow()
+            qp["completed_at"] = datetime.utcnow().isoformat()
+            # Store completion result for later display
+            qp["completion_result"] = {
+                "xp_gained": xp_gain,
+                "level_up": level_up,
+                "new_level": new_level if level_up else None,
+                "skills_touched": quest.get("skills_touched", []),
+                "badge_name": quest.get("badge_name", ""),
+                "debrief_message": resolution_state.get("debrief_message", ""),
+                "debrief_tips": resolution_state.get("debrief_tips", []),
+                "items_received": items,
+                "badges_received": badges,
+            }
             break
     
     await db.players.update_one(

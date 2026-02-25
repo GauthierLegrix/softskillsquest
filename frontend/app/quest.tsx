@@ -47,7 +47,7 @@ export default function QuestScreen() {
     const init = async () => {
       try {
         await loadPlayer();
-        await loadQuest('Q001_REUNION_TENDUE');
+        await loadQuest(activeQuestId);
       } catch (error) {
         console.error('Error loading quest:', error);
       } finally {
@@ -55,12 +55,12 @@ export default function QuestScreen() {
       }
     };
     init();
-  }, []);
+  }, [activeQuestId]);
 
   const handleStartQuest = async () => {
     setIsLoading(true);
     try {
-      await startQuest('Q001_REUNION_TENDUE');
+      await startQuest(activeQuestId);
       setQuestStarted(true);
       // Auto-advance to first dialogue state
       setQuestState('S1_INTRO');

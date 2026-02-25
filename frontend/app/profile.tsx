@@ -523,12 +523,12 @@ const styles = StyleSheet.create({
   repValue: {
     fontSize: FONTS.sizes.lg,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.dark,
     marginTop: 2,
   },
   tabs: {
     flexDirection: 'row',
-    backgroundColor: COLORS.backgroundCard,
+    backgroundColor: '#f0f0f0',
     borderRadius: 12,
     padding: 4,
     marginBottom: SPACING.md,
@@ -542,7 +542,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   tabActive: {
-    backgroundColor: 'rgba(255, 215, 0, 0.2)',
+    backgroundColor: COLORS.white,
   },
   tabText: {
     color: COLORS.textSecondary,
@@ -551,12 +551,14 @@ const styles = StyleSheet.create({
   },
   tabTextActive: {
     fontFamily: 'Montserrat_600SemiBold',
-    color: COLORS.primary,
+    color: COLORS.dark,
   },
   tabContent: {
-    backgroundColor: COLORS.backgroundCard,
+    backgroundColor: COLORS.white,
     borderRadius: 12,
     padding: SPACING.md,
+    borderWidth: 1,
+    borderColor: '#e0e0e0',
   },
   statRow: {
     flexDirection: 'row',

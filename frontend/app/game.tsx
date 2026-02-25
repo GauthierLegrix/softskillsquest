@@ -484,8 +484,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: SPACING.md,
     paddingTop: 40,
     paddingBottom: SPACING.sm,
-    backgroundColor: 'rgba(0, 0, 0, 0.8)',
-    zIndex: 100,
+    backgroundColor: 'rgba(0, 0, 0, 0.85)',
+    zIndex: 999,
+    elevation: 10,
   },
   topButton: {
     width: 40,

@@ -512,9 +512,9 @@ const styles = StyleSheet.create({
     marginHorizontal: SPACING.md,
   },
   topTitle: {
+    fontFamily: 'Montserrat_700Bold',
     color: '#FFD700',
     fontSize: 18,
-    fontWeight: 'bold',
   },
   topSubtitle: {
     color: '#AAAAAA',
@@ -595,9 +595,9 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   panelName: {
+    fontFamily: 'Montserrat_600SemiBold',
     color: COLORS.textPrimary,
     fontSize: FONTS.sizes.md,
-    fontWeight: 'bold',
   },
   panelRole: {
     color: COLORS.textSecondary,
@@ -612,8 +612,8 @@ const styles = StyleSheet.create({
     borderRadius: 20,
   },
   chatButtonText: {
+    fontFamily: 'Montserrat_600SemiBold',
     color: COLORS.background,
-    fontWeight: 'bold',
     marginLeft: SPACING.xs,
   },
   hintPanel: {
@@ -662,9 +662,9 @@ const styles = StyleSheet.create({
     marginLeft: SPACING.md,
   },
   modalName: {
+    fontFamily: 'Montserrat_700Bold',
     color: COLORS.textPrimary,
     fontSize: FONTS.sizes.xl,
-    fontWeight: 'bold',
   },
   modalRole: {
     color: COLORS.textSecondary,
@@ -679,9 +679,9 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   relationLabel: {
+    fontFamily: 'Montserrat_600SemiBold',
     color: COLORS.primary,
     fontSize: FONTS.sizes.sm,
-    fontWeight: 'bold',
   },
   modalClose: {
     padding: SPACING.sm,
@@ -742,9 +742,9 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   talkMainButtonText: {
+    fontFamily: 'Montserrat_600SemiBold',
     color: COLORS.background,
     fontSize: FONTS.sizes.md,
-    fontWeight: 'bold',
     marginLeft: SPACING.sm,
   },
   // Chat Modal styles
@@ -783,9 +783,9 @@ const styles = StyleSheet.create({
     marginRight: SPACING.sm,
   },
   chatHeaderName: {
+    fontFamily: 'Montserrat_600SemiBold',
     color: COLORS.textPrimary,
     fontSize: FONTS.sizes.md,
-    fontWeight: 'bold',
   },
   chatHeaderRole: {
     color: COLORS.textSecondary,

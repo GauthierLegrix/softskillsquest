@@ -109,7 +109,7 @@ export default function HomeScreen() {
         {/* XP Bar */}
         <View style={styles.xpContainer}>
           <StatsBar
-            label="Exp\u00e9rience"
+            label="Expérience"
             value={player.xp}
             maxValue={player.xp_to_next_level}
             color={COLORS.primary}

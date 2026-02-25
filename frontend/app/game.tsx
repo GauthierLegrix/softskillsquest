@@ -137,6 +137,11 @@ export default function GameScreen() {
   const [isSending, setIsSending] = useState(false);
   const chatScrollRef = useRef<ScrollView>(null);
 
+  // Editor mode state
+  const [editorMode, setEditorMode] = useState(false);
+  const [editablePositions, setEditablePositions] = useState<Record<string, { x: number; y: number }>>({});
+  const [showCoordinatesPanel, setShowCoordinatesPanel] = useState(false);
+
   // Get NPC positions based on completed quests
   // When Quest N is completed, use positions for Quest N+1
   const currentQuestId = useMemo((): string => {

@@ -219,6 +219,7 @@ export default function GameScreen() {
                 {
                   left: `${pos.x * 100}%`,
                   top: `${pos.y * 100}%`,
+                  transform: [{ translateX: -22 }, { translateY: -22 }],
                   top: pos.y * SCREEN_HEIGHT - 22,
                 },
                 isNear && styles.npcHighlight,

@@ -316,10 +316,11 @@ export default function QuestScreen() {
                     positions[index] || {},
                   ]}
                 >
-                  <TopDownAvatar 
-                    color={npc.avatar_color} 
-                    size={48} 
-                  />
+                  {NPC_SPRITES[participant.npc_id] ? (
+                    <Image source={NPC_SPRITES[participant.npc_id]} style={styles.npcAvatarMedium} />
+                  ) : (
+                    <TopDownAvatar color={npc.avatar_color} size={48} />
+                  )}
                   <Text style={styles.npcLabel}>{npc.name.split(' ')[0]}</Text>
                 </View>
               );

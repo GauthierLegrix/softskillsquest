@@ -23,18 +23,18 @@ import api from '../src/services/api';
 
 // NPC Sprites mapping
 const NPC_SPRITES: { [key: string]: any } = {
-  marc_senior: require('../assets/images/npcs/marc_senior.png'),
-  sarah_manager: require('../assets/images/npcs/sarah_manager.png'),
-  julien_junior: require('../assets/images/npcs/julien_junior.png'),
-  amina_rh: require('../assets/images/npcs/amina_rh.png'),
-  thomas_ceo: require('../assets/images/npcs/thomas_ceo.png'),
-  clara_comm: require('../assets/images/npcs/clara_comm.png'),
-  hugo_it: require('../assets/images/npcs/hugo_it.png'),
-  lea_commercial: require('../assets/images/npcs/lea_commercial.png'),
-  antoine_finance: require('../assets/images/npcs/antoine_finance.png'),
-  sofia_consultant: require('../assets/images/npcs/sofia_consultant.png'),
-  lucas_discret: require('../assets/images/npcs/lucas_discret.png'),
-  emma_bienetre: require('../assets/images/npcs/emma_bienetre.png'),
+  NPC_MARC_SENIOR: require('../assets/images/npcs/marc_senior.png'),
+  NPC_SARAH_MANAGER: require('../assets/images/npcs/sarah_manager.png'),
+  NPC_JULIEN_JUNIOR: require('../assets/images/npcs/julien_junior.png'),
+  NPC_AMINA_RH: require('../assets/images/npcs/amina_rh.png'),
+  NPC_THOMAS_CEO: require('../assets/images/npcs/thomas_ceo.png'),
+  NPC_CLARA_COMM: require('../assets/images/npcs/clara_comm.png'),
+  NPC_HUGO_IT: require('../assets/images/npcs/hugo_it.png'),
+  NPC_LEA_COMMERCIAL: require('../assets/images/npcs/lea_commercial.png'),
+  NPC_ANTOINE_FINANCE: require('../assets/images/npcs/antoine_finance.png'),
+  NPC_SOFIA_CONSULTANT: require('../assets/images/npcs/sofia_consultant.png'),
+  NPC_LUCAS_DISCRET: require('../assets/images/npcs/lucas_discret.png'),
+  NPC_EMMA_BIENETRE: require('../assets/images/npcs/emma_bienetre.png'),
 };
 
 export default function ProfileScreen() {

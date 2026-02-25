@@ -183,10 +183,10 @@ export default function GameScreen() {
       <Image
         source={require('../assets/images/office_map.png')}
         style={styles.mapImage}
-        resizeMode="cover"
+        resizeMode="contain"
       />
       
-      {/* Top overlay with buttons */}
+      {/* Top overlay with buttons - positioned at top */}
       <View style={styles.topOverlay}>
         <TouchableOpacity style={styles.topButton} onPress={() => router.back()}>
           <Ionicons name="arrow-back" size={22} color="#FFFFFF" />

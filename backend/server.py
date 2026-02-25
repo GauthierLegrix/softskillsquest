@@ -1274,7 +1274,7 @@ async def complete_quest(quest_id: str, current_user: dict = Depends(get_current
     if not player:
         raise HTTPException(status_code=404, detail="Aucun personnage trouvé")
     
-    quest = FIRST_QUEST if quest_id == FIRST_QUEST["quest_id"] else None
+    quest = get_quest_by_id(quest_id)
     if not quest:
         raise HTTPException(status_code=404, detail="Quête non trouvée")
     

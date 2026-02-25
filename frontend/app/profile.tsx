@@ -746,4 +746,23 @@ const styles = StyleSheet.create({
     fontSize: FONTS.sizes.md,
     color: COLORS.textSecondary,
   },
+  logoutButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(216, 40, 135, 0.1)',
+    paddingVertical: SPACING.md,
+    paddingHorizontal: SPACING.lg,
+    borderRadius: 12,
+    marginTop: SPACING.xl,
+    marginBottom: SPACING.lg,
+    borderWidth: 1,
+    borderColor: COLORS.error,
+  },
+  logoutText: {
+    fontFamily: 'Montserrat_600SemiBold',
+    fontSize: FONTS.sizes.md,
+    color: COLORS.error,
+    marginLeft: SPACING.sm,
+  },
 });

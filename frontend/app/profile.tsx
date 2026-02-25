@@ -869,6 +869,9 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: COLORS.dark,
   },
+  resourceActions: {
+    padding: SPACING.sm,
+  },
   // Avatar styles
   avatarContainer: {
     position: 'relative',

@@ -538,12 +538,20 @@ const styles = StyleSheet.create({
   },
   npcPosition: {
     position: 'absolute',
+    alignItems: 'center',
+  },
+  npcLabel: {
+    fontSize: 10,
+    color: COLORS.textPrimary,
+    marginTop: 4,
+    textAlign: 'center',
   },
   playerPosition: {
     position: 'absolute',
     bottom: 20,
     left: '50%',
     marginLeft: -24,
+    alignItems: 'center',
   },
   dialogueArea: {
     padding: 16,

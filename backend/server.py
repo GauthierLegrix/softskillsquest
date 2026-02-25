@@ -1456,8 +1456,6 @@ async def complete_quest(quest_id: str, current_user: dict = Depends(get_current
         }}
     )
     
-    level_up = new_level > player["level"]
-    
     return {
         "message": "Quête terminée !",
         "xp_gained": xp_gain,

@@ -755,7 +755,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    padding: SPACING.md,
+    paddingHorizontal: SPACING.md,
+    paddingTop: 60, // Safe area for iPhone notch/status bar
+    paddingBottom: SPACING.md,
     borderBottomWidth: 2,
     borderBottomColor: COLORS.primary,
     backgroundColor: COLORS.backgroundCard,

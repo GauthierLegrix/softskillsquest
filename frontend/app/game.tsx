@@ -186,7 +186,7 @@ export default function GameScreen() {
         resizeMode="cover"
       >
         {/* Top overlay with buttons */}
-        <SafeAreaView style={styles.topOverlay}>
+        <View style={styles.topOverlay}>
           <TouchableOpacity style={styles.topButton} onPress={() => router.back()}>
             <Ionicons name="arrow-back" size={22} color={COLORS.textPrimary} />
           </TouchableOpacity>
@@ -204,7 +204,7 @@ export default function GameScreen() {
               <Ionicons name="stats-chart" size={22} color={COLORS.info} />
             </TouchableOpacity>
           </View>
-        </SafeAreaView>
+        </View>
 
         {/* NPCs */}
         {Object.entries(NPC_POSITIONS).map(([npcId, pos]) => {

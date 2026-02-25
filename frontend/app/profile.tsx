@@ -627,6 +627,80 @@ export default function ProfileScreen() {
           </View>
         </View>
       </Modal>
+
+      {/* PDF Viewer Modal */}
+      <Modal
+        visible={showPdfModal}
+        animationType="slide"
+        onRequestClose={() => setShowPdfModal(false)}
+      >
+        <SafeAreaView style={styles.pdfModalContainer}>
+          {/* PDF Modal Header */}
+          <View style={styles.pdfModalHeader}>
+            <TouchableOpacity 
+              onPress={() => setShowPdfModal(false)}
+              style={styles.pdfHeaderButton}
+            >
+              <Ionicons name="close" size={24} color={COLORS.white} />
+            </TouchableOpacity>
+            <Text style={styles.pdfModalTitle} numberOfLines={1}>
+              {selectedResource?.name || 'Document'}
+            </Text>
+            <TouchableOpacity 
+              onPress={handleSharePdf}
+              style={styles.pdfHeaderButton}
+              disabled={isSharing}
+            >
+              {isSharing ? (
+                <ActivityIndicator size="small" color={COLORS.primary} />
+              ) : (
+                <Ionicons name="share-outline" size={24} color={COLORS.primary} />
+              )}
+            </TouchableOpacity>
+          </View>
+
+          {/* PDF WebView */}
+          <View style={styles.pdfWebViewContainer}>
+            {isPdfLoading && (
+              <View style={styles.pdfLoadingOverlay}>
+                <ActivityIndicator size="large" color={COLORS.primary} />
+                <Text style={styles.pdfLoadingText}>Chargement du document...</Text>
+              </View>
+            )}
+            <WebView
+              source={{ uri: `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(RESOURCE_PDF_URL)}` }}
+              style={styles.pdfWebView}
+              onLoadStart={() => setIsPdfLoading(true)}
+              onLoadEnd={() => setIsPdfLoading(false)}
+              onError={() => {
+                setIsPdfLoading(false);
+                Alert.alert('Erreur', 'Impossible de charger le document');
+              }}
+              scalesPageToFit={true}
+              javaScriptEnabled={true}
+              domStorageEnabled={true}
+            />
+          </View>
+
+          {/* Share Button at bottom */}
+          <View style={styles.pdfModalFooter}>
+            <TouchableOpacity 
+              style={styles.pdfShareButton}
+              onPress={handleSharePdf}
+              disabled={isSharing}
+            >
+              {isSharing ? (
+                <ActivityIndicator size="small" color={COLORS.dark} />
+              ) : (
+                <>
+                  <Ionicons name="share-outline" size={20} color={COLORS.dark} />
+                  <Text style={styles.pdfShareButtonText}>Partager le document</Text>
+                </>
+              )}
+            </TouchableOpacity>
+          </View>
+        </SafeAreaView>
+      </Modal>
     </SafeAreaView>
   );
 }

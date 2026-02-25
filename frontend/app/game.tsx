@@ -714,6 +714,44 @@ export default function GameScreen() {
           </KeyboardAvoidingView>
         </View>
       </Modal>
+
+      {/* Coordinates Panel - Editor Mode */}
+      {editorMode && showCoordinatesPanel && (
+        <View style={styles.coordinatesPanel}>
+          <View style={styles.coordinatesPanelHeader}>
+            <Text style={styles.coordinatesPanelTitle}>Coordonnées NPCs</Text>
+            <TouchableOpacity onPress={() => setShowCoordinatesPanel(false)}>
+              <Ionicons name="close" size={24} color={COLORS.dark} />
+            </TouchableOpacity>
+          </View>
+          <ScrollView style={styles.coordinatesList}>
+            {Object.entries(editablePositions).map(([npcId, pos]) => (
+              <View key={npcId} style={styles.coordinateItem}>
+                <Text style={styles.coordinateNpcName}>
+                  {NPC_NAMES[npcId] || npcId}
+                </Text>
+                <Text style={styles.coordinateValues}>
+                  x: {pos.x.toFixed(2)} | y: {pos.y.toFixed(2)}
+                </Text>
+              </View>
+            ))}
+          </ScrollView>
+          <TouchableOpacity style={styles.copyButton} onPress={copyCoordinates}>
+            <Ionicons name="copy" size={18} color={COLORS.white} />
+            <Text style={styles.copyButtonText}>Copier les coordonnées</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+
+      {/* Show coordinates panel button when hidden */}
+      {editorMode && !showCoordinatesPanel && (
+        <TouchableOpacity 
+          style={styles.showCoordinatesButton}
+          onPress={() => setShowCoordinatesPanel(true)}
+        >
+          <Ionicons name="list" size={20} color={COLORS.white} />
+        </TouchableOpacity>
+      )}
     </View>
   );
 }

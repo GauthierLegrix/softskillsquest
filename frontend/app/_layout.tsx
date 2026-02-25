@@ -49,6 +49,7 @@ export default function RootLayout() {
         <Stack.Screen name="game" />
         <Stack.Screen name="profile" />
         <Stack.Screen name="quest" />
+        <Stack.Screen name="quests" />
       </Stack>
     </>
   );

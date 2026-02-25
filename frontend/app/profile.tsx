@@ -151,6 +151,44 @@ export default function ProfileScreen() {
     );
   };
 
+  // Handle resource click - download and share PDF
+  const handleResourceClick = async (item: any) => {
+    try {
+      // Show loading
+      Alert.alert('Chargement', 'Préparation du document...');
+      
+      // Download PDF to local cache
+      const filename = `${item.name.replace(/\s+/g, '_')}.pdf`;
+      const fileUri = FileSystem.cacheDirectory + filename;
+      
+      const downloadResult = await FileSystem.downloadAsync(
+        RESOURCE_PDF_URL,
+        fileUri
+      );
+      
+      if (downloadResult.status !== 200) {
+        Alert.alert('Erreur', 'Impossible de télécharger le document');
+        return;
+      }
+      
+      // Check if sharing is available
+      const isAvailable = await Sharing.isAvailableAsync();
+      
+      if (isAvailable) {
+        await Sharing.shareAsync(downloadResult.uri, {
+          mimeType: 'application/pdf',
+          dialogTitle: item.name,
+          UTI: 'com.adobe.pdf',
+        });
+      } else {
+        Alert.alert('Partage non disponible', 'Le partage n\'est pas disponible sur cet appareil');
+      }
+    } catch (error) {
+      console.error('Error sharing resource:', error);
+      Alert.alert('Erreur', 'Une erreur est survenue lors du partage');
+    }
+  };
+
   if (!player) {
     return (
       <SafeAreaView style={styles.container}>

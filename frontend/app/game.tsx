@@ -268,8 +268,8 @@ export default function GameScreen() {
           style={[
             styles.playerMarker,
             {
-              left: playerPos.x * MAP_WIDTH - 18,
-              top: MAP_TOP + playerPos.y * MAP_HEIGHT - 18,
+              left: playerPos.x * MAP_WIDTH - 22,
+              top: MAP_TOP + playerPos.y * MAP_HEIGHT - 22,
             },
           ]}
         >
@@ -569,24 +569,24 @@ const styles = StyleSheet.create({
   },
   playerMarker: {
     position: 'absolute',
-    width: 36,
-    height: 36,
+    width: 44,
+    height: 44,
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: 100,
   },
   playerAvatarImage: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     borderWidth: 2,
     borderColor: COLORS.primary,
     resizeMode: 'contain',
   },
   playerInner: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     backgroundColor: COLORS.primary,
     justifyContent: 'center',
     alignItems: 'center',
@@ -600,9 +600,9 @@ const styles = StyleSheet.create({
   },
   playerRing: {
     position: 'absolute',
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    width: 46,
+    height: 46,
+    borderRadius: 23,
     borderWidth: 2,
     borderColor: COLORS.primary,
     opacity: 0.5,

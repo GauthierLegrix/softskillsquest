@@ -276,12 +276,10 @@ const styles = StyleSheet.create({
   },
   progressCard: {
     flexDirection: 'row',
-    backgroundColor: COLORS.white,
+    backgroundColor: '#202020',
     borderRadius: 12,
     padding: SPACING.lg,
     marginBottom: SPACING.lg,
-    borderWidth: 1,
-    borderColor: '#e0e0e0',
   },
   progressStat: {
     flex: 1,
@@ -290,16 +288,16 @@ const styles = StyleSheet.create({
   progressValue: {
     fontFamily: 'Montserrat_700Bold',
     fontSize: FONTS.sizes.xxl,
-    color: COLORS.dark,
+    color: COLORS.primary,
   },
   progressLabel: {
     fontSize: FONTS.sizes.sm,
-    color: COLORS.textSecondary,
+    color: '#b0b0b0',
     marginTop: 4,
   },
   progressDivider: {
     width: 1,
-    backgroundColor: '#e0e0e0',
+    backgroundColor: '#404040',
     marginHorizontal: SPACING.md,
   },
   sectionTitle: {
@@ -311,12 +309,10 @@ const styles = StyleSheet.create({
   questCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: COLORS.white,
+    backgroundColor: '#202020',
     borderRadius: 12,
     padding: SPACING.md,
     marginBottom: SPACING.md,
-    borderWidth: 1,
-    borderColor: '#e0e0e0',
   },
   questCardLocked: {
     opacity: 0.6,

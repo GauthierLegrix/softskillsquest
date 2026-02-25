@@ -29,6 +29,7 @@ const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 const MAP_ASPECT_RATIO = 947 / 1393; // ~0.68
 const MAP_WIDTH = SCREEN_WIDTH;
 const MAP_HEIGHT = MAP_WIDTH / MAP_ASPECT_RATIO;
+const HEADER_HEIGHT = 95; // Height of the top overlay including safe area
 
 // NPC sprite mapping
 const NPC_SPRITES: Record<string, any> = {

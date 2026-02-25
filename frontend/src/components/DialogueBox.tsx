@@ -170,6 +170,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: SPACING.md,
   },
+  speakerAvatar: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+  },
   speakerName: {
     fontSize: FONTS.sizes.lg,
     fontWeight: 'bold',

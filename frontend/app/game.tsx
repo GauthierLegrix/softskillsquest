@@ -630,14 +630,14 @@ const styles = StyleSheet.create({
   chatButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: COLORS.primary,
+    backgroundColor: COLORS.dark,
     paddingHorizontal: SPACING.md,
     paddingVertical: SPACING.sm,
     borderRadius: 20,
   },
   chatButtonText: {
     fontFamily: 'Montserrat_600SemiBold',
-    color: COLORS.background,
+    color: COLORS.white,
     marginLeft: SPACING.xs,
   },
   hintPanel: {
@@ -648,9 +648,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
+    backgroundColor: COLORS.white,
     borderRadius: 12,
     padding: SPACING.md,
+    borderWidth: 1,
+    borderColor: '#e0e0e0',
   },
   hintText: {
     color: COLORS.textSecondary,

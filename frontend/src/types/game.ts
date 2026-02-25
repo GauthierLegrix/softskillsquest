@@ -54,6 +54,8 @@ export interface Player {
   id: string;
   user_id: string;
   avatar_name: string;
+  selected_avatar?: string;
+  avatar_url?: string;
   level: number;
   xp: number;
   xp_to_next_level: number;

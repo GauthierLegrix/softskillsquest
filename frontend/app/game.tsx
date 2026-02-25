@@ -140,7 +140,7 @@ export default function GameScreen() {
   // Get current active quest ID from player progress
   const currentQuestId = useMemo((): string | null => {
     if (!player?.quest_progress) return null;
-    const activeQuest = player.quest_progress.find(qp => qp.status === 'IN_PROGRESS');
+    const activeQuest = player.quest_progress.find(qp => qp.status === 'in_progress');
     console.log('Active quest:', activeQuest?.quest_id || 'none');
     return activeQuest?.quest_id || null;
   }, [player?.quest_progress]);

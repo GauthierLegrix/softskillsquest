@@ -21,6 +21,22 @@ import { StressMeter } from '../src/components/StressMeter';
 import { COLORS, SPACING, FONTS } from '../src/theme/colors';
 import api from '../src/services/api';
 
+// NPC Sprites mapping
+const NPC_SPRITES: { [key: string]: any } = {
+  marc_senior: require('../assets/images/npcs/marc_senior.png'),
+  sarah_manager: require('../assets/images/npcs/sarah_manager.png'),
+  julien_junior: require('../assets/images/npcs/julien_junior.png'),
+  amina_rh: require('../assets/images/npcs/amina_rh.png'),
+  thomas_ceo: require('../assets/images/npcs/thomas_ceo.png'),
+  clara_comm: require('../assets/images/npcs/clara_comm.png'),
+  hugo_it: require('../assets/images/npcs/hugo_it.png'),
+  lea_commercial: require('../assets/images/npcs/lea_commercial.png'),
+  antoine_finance: require('../assets/images/npcs/antoine_finance.png'),
+  sofia_consultant: require('../assets/images/npcs/sofia_consultant.png'),
+  lucas_discret: require('../assets/images/npcs/lucas_discret.png'),
+  emma_bienetre: require('../assets/images/npcs/emma_bienetre.png'),
+};
+
 export default function ProfileScreen() {
   const router = useRouter();
   const { player, npcs, loadPlayer, saveGame } = useGameStore();

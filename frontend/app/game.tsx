@@ -137,6 +137,22 @@ export default function GameScreen() {
   const [isSending, setIsSending] = useState(false);
   const chatScrollRef = useRef<ScrollView>(null);
 
+  // Get current active quest from player progress
+  const getCurrentQuestId = useCallback((): string | null => {
+    if (!player?.quest_progress) return null;
+    const activeQuest = player.quest_progress.find(qp => qp.status === 'IN_PROGRESS');
+    return activeQuest?.quest_id || null;
+  }, [player]);
+
+  // Get NPC positions based on current quest
+  const getNPCPositions = useCallback((): Record<string, { x: number; y: number; room: string }> => {
+    const questId = getCurrentQuestId();
+    if (questId && NPC_POSITIONS_BY_QUEST[questId]) {
+      return NPC_POSITIONS_BY_QUEST[questId];
+    }
+    return DEFAULT_NPC_POSITIONS;
+  }, [getCurrentQuestId]);
+
   useEffect(() => {
     loadNPCs();
     loadPlayer();

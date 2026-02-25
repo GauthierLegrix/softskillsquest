@@ -465,7 +465,7 @@ export default function ProfileScreen() {
                       <Text style={styles.itemDesc}>{item.description}</Text>
                     </View>
                     <View style={styles.resourceActions}>
-                      <Ionicons name="share-outline" size={20} color={COLORS.primary} />
+                      <Ionicons name="eye-outline" size={20} color={COLORS.primary} />
                     </View>
                   </TouchableOpacity>
                 ))

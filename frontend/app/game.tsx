@@ -192,14 +192,12 @@ export default function GameScreen() {
 
   return (
     <View style={styles.container}>
-      {/* Fullscreen Map Background - Centered */}
-      <View style={styles.mapContainer}>
-        <Image
-          source={require('../assets/images/office_map.png')}
-          style={styles.mapImage}
-          resizeMode="contain"
-        />
-      </View>
+      {/* Map Background - Vertically Centered */}
+      <Image
+        source={require('../assets/images/office_map.png')}
+        style={styles.mapImage}
+        resizeMode="contain"
+      />
       
       {/* Top overlay with buttons - positioned at top */}
       <View style={styles.topOverlay}>

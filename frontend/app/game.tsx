@@ -351,8 +351,12 @@ export default function GameScreen() {
     // First check for in_progress quest
     const activeQuestProgress = questProgress.find(qp => qp.status === 'in_progress');
     if (activeQuestProgress && questsInfo[activeQuestProgress.quest_id]) {
+      const questInfo = questsInfo[activeQuestProgress.quest_id];
       return {
-        ...questsInfo[activeQuestProgress.quest_id],
+        questId: activeQuestProgress.quest_id,
+        title: questInfo.title,
+        instruction: questInfo.instruction,
+        targetNpcs: questInfo.targetNpcs,
         status: 'in_progress'
       };
     }
@@ -365,10 +369,13 @@ export default function GameScreen() {
     
     for (const questId of questOrder) {
       if (!completedQuests.includes(questId)) {
+        const questInfo = questsInfo[questId];
         // Quest not completed - show it as available
         return {
-          title: questsInfo[questId].title,
+          questId: questId,
+          title: questInfo.title,
           instruction: 'Appuie sur Quêtes pour commencer !',
+          targetNpcs: questInfo.targetNpcs,
           status: 'available'
         };
       }
@@ -377,6 +384,18 @@ export default function GameScreen() {
     // All quests completed
     return null;
   }, [player?.quest_progress]);
+
+  // Check if nearby NPC is related to current quest
+  const isNpcQuestRelated = useMemo(() => {
+    if (!nearbyNPC || !currentQuestInfo) return false;
+    return currentQuestInfo.targetNpcs?.includes(nearbyNPC.npc_id) || false;
+  }, [nearbyNPC, currentQuestInfo]);
+
+  // Check if nearby NPC is related to active challenge
+  const isNpcChallengeRelated = useMemo(() => {
+    if (!nearbyNPC || !activeChallenge || challengeStatus !== 'active') return false;
+    return activeChallenge.target_npc_id === nearbyNPC.npc_id;
+  }, [nearbyNPC, activeChallenge, challengeStatus]);
 
   // Handle challenge success
   const handleChallengeSuccess = async () => {

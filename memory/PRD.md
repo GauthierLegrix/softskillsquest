@@ -50,6 +50,18 @@ promotion_score =
 - Career section in profile with progression bar
 - **NEW: Redesigned profile page with prominent key skills display**
 
+## Game HUD (Redesigned - Feb 26, 2025)
+### Video Game Style Header
+- **Dark theme** (#1a1a1a background) with yellow border accent
+- **Top Row:**
+  - Player avatar with level badge (clickable → profile)
+  - XP progress bar with current XP value
+  - Action buttons: Trophies, Quests, Settings
+- **Bottom Row - Key Stats:**
+  - Stress indicator (color-coded: green/orange/red)
+  - 3 Key Skills: Communication, Organisation, Résilience
+  - Each with mini progress bars and values
+
 ## Profile Page (Redesigned - Feb 26, 2025)
 ### Layout Structure
 1. **Hero Section** (dark card, compact)

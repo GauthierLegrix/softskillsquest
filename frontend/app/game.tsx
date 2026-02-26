@@ -340,24 +340,28 @@ export default function GameScreen() {
     // Define quest info with associated NPCs and target rooms
     const questsInfo: Record<string, { 
       title: string; 
-      instruction: string; 
+      instruction: string;
+      firstObjective: string; // Shown in the bottom bubble
       targetNpcs: string[];
       targetRoom?: string; // If quest objective is to go to a room
     }> = {
       'Q001_REUNION_TENDUE': {
         title: 'Réunion tendue',
         instruction: 'Rejoins la salle de réunion et écoute Sarah',
+        firstObjective: 'Rejoins la salle de réunion.',
         targetNpcs: ['NPC_SARAH_MANAGER'],
-        targetRoom: 'salle_reunion' // First objective is to go to the meeting room
+        targetRoom: 'salle_reunion'
       },
       'Q002_DEADLINE_IMPOSSIBLE': {
         title: 'Deadline impossible',
         instruction: 'Parle à ton manager pour comprendre la situation',
+        firstObjective: 'Parle à Sarah.',
         targetNpcs: ['NPC_SARAH_MANAGER', 'NPC_THOMAS_CEO']
       },
       'Q003_CONFLIT_EQUIPE': {
         title: 'Conflit d\'équipe',
         instruction: 'Enquête auprès de tes collègues sur le conflit',
+        firstObjective: 'Enquête auprès de Lucas, Emma ou Julien.',
         targetNpcs: ['NPC_LUCAS_DISCRET', 'NPC_EMMA_BIENETRE', 'NPC_JULIEN_JUNIOR']
       }
     };
@@ -371,7 +375,7 @@ export default function GameScreen() {
       return {
         questId: activeQuestProgress.quest_id,
         title: questInfo.title,
-        instruction: questInfo.instruction,
+        instruction: questInfo.firstObjective, // Use first objective for bubble
         targetNpcs: questInfo.targetNpcs,
         targetRoom: questInfo.targetRoom,
         status: 'in_progress'
@@ -391,7 +395,7 @@ export default function GameScreen() {
         return {
           questId: questId,
           title: questInfo.title,
-          instruction: 'Appuie sur Quêtes pour commencer !',
+          instruction: questInfo.firstObjective, // Use first objective
           targetNpcs: questInfo.targetNpcs,
           targetRoom: questInfo.targetRoom,
           status: 'available'

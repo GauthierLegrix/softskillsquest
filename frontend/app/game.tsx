@@ -130,11 +130,11 @@ const NPC_POSITIONS_BY_QUEST: Record<string, Record<string, { x: number; y: numb
     'NPC_AMINA_RH': { x: 0.69, y: 0.21, room: 'Bureau RH' },
     'NPC_SOFIA_CONSULTANT': { x: 0.55, y: 0.23, room: 'Couloir' },
     'NPC_SARAH_MANAGER': { x: 0.79, y: 0.56, room: 'Salle de Réunion' },
-    'NPC_MARC_SENIOR': { x: 0.89, y: 0.41, room: 'Salle de Réunion' },
-    'NPC_LEA_COMMERCIAL': { x: 0.89, y: 0.45, room: 'Salle de Réunion' },
-    'NPC_CLARA_COMM': { x: 0.68, y: 0.41, room: 'Salle de Réunion' },
+    'NPC_MARC_SENIOR': { x: 0.89, y: 0.48, room: 'Salle de Réunion' },
+    'NPC_LEA_COMMERCIAL': { x: 0.89, y: 0.52, room: 'Salle de Réunion' },
+    'NPC_CLARA_COMM': { x: 0.68, y: 0.48, room: 'Salle de Réunion' },
     'NPC_ANTOINE_FINANCE': { x: 0.82, y: 0.67, room: 'Bureau' },
-    'NPC_JULIEN_JUNIOR': { x: 0.68, y: 0.46, room: 'Salle de Réunion' },
+    'NPC_JULIEN_JUNIOR': { x: 0.68, y: 0.52, room: 'Salle de Réunion' },
   },
   // Après Quest 1 - Réunion tendue faite
   'Q001_REUNION_TENDUE': {

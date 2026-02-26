@@ -364,6 +364,7 @@ export default function GameScreen() {
       // Advance to objective 4 (leave the room)
       setCurrentObjectiveIndex(3);
       setShowQuestBubble(true);
+      setShowObjectiveTracker(true); // Show the objective tracker
       
       // Restore the active quest data from the player's current quest
       const loadQuestData = async () => {
@@ -371,6 +372,7 @@ export default function GameScreen() {
           const response = await api.get('/quests');
           const quest = response.data.find((q: any) => q.quest_id === 'Q001_REUNION_TENDUE');
           if (quest) {
+            console.log('Quest data restored for final objective:', quest.quest_id);
             setActiveQuestData(quest);
           }
         } catch (error) {

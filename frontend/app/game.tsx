@@ -182,6 +182,9 @@ export default function GameScreen() {
   // NPC bubble close state
   const [hideNpcBubble, setHideNpcBubble] = useState(false);
 
+  // Career info for HUD
+  const [careerInfo, setCareerInfo] = useState<any>(null);
+
   // Get NPC positions based on completed quests
   // Positions change AFTER a quest is completed
   const currentPositionKey = useMemo((): string => {

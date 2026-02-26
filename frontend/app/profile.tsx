@@ -12,11 +12,11 @@ import {
   Platform,
   Dimensions,
   Animated,
+  FlatList,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import * as ImagePicker from 'expo-image-picker';
 import * as Sharing from 'expo-sharing';
 import * as FileSystem from 'expo-file-system/legacy';
 import { WebView } from 'react-native-webview';
@@ -30,6 +30,8 @@ import api from '../src/services/api';
 import { AnimatedSkillBar } from '../src/components/AnimatedSkillBar';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
+const AVATAR_SIZE = 70;
+const AVATAR_SPACING = 10;
 
 // PDF Resource URL (placeholder - to be replaced with actual files later)
 const RESOURCE_PDF_URL = 'https://customer-assets.emergentagent.com/job_51728df2-e6e1-4077-bddf-921b52de7171/artifacts/fhs9mbtr_Tableau_%20Note%2026000043_17022026.pdf';

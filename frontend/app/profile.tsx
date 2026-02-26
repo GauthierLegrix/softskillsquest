@@ -342,7 +342,7 @@ export default function ProfileScreen() {
             </View>
             <View style={styles.keySkillsGrid}>
               {careerInfo.current_level.key_skills.map((skill: string) => {
-                const skillValue = player.stats[skill] || 0;
+                const skillValue = (player.stats as Record<string, number>)[skill] || 0;
                 const skillColor = statColors[skill] || COLORS.primary;
                 const skillIcon = statIcons[skill] || 'star';
                 return (

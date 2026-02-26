@@ -65,6 +65,7 @@ export default function ProfileScreen() {
   const [careerInfo, setCareerInfo] = useState<any>(null);
   const [showPromotionModal, setShowPromotionModal] = useState(false);
   const [promotionResult, setPromotionResult] = useState<any>(null);
+  const [showAllStats, setShowAllStats] = useState(false);
 
   useEffect(() => {
     loadPlayer();

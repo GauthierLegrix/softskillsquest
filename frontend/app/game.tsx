@@ -263,7 +263,6 @@ export default function GameScreen() {
   // Quest Result Modal state
   const [showQuestResultModal, setShowQuestResultModal] = useState(false);
   const [questResult, setQuestResult] = useState<any>(null);
-  const [completedQuestTitle, setCompletedQuestTitle] = useState('');
 
   // Helper to show points toast
   const showToast = (points: number, type: 'promotion' | 'xp' | 'stat', label?: string) => {

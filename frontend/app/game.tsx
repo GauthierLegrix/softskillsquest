@@ -402,32 +402,7 @@ export default function GameScreen() {
       // Check challenge progress to see if already done
       const challengeProgress = player.challenge_progress || [];
       
-      // Challenge 1: Quest 1 completed -> Sprint to Manager
-      if (completedQuests.includes('Q001_REUNION_TENDUE')) {
-        const ch1Progress = challengeProgress.find((cp: any) => cp.challenge_id === 'CH001_SPRINT_MANAGER');
-        if (!ch1Progress || (ch1Progress.status !== 'completed' && ch1Progress.status !== 'failed')) {
-          // Start Challenge 1
-          console.log('Starting Challenge 1: Sprint to Manager');
-          setActiveChallenge({
-            challenge_id: 'CH001_SPRINT_MANAGER',
-            title: 'Sprint vers le Manager',
-            type: 'timer',
-            time_limit: 8,
-            target_npc_id: 'NPC_SARAH_MANAGER',
-            target_name: 'Sarah (Manager)'
-          });
-          setChallengeTimer(8);
-          setChallengeStatus('active');
-          
-          // Start the API call
-          try {
-            await api.post('/challenges/CH001_SPRINT_MANAGER/start');
-          } catch (e) {
-            console.log('Challenge already started or error:', e);
-          }
-          return;
-        }
-      }
+      // Challenge 1 has been removed - skip directly to Challenge 2
       
       // Challenge 2: Quest 2 completed -> Negotiate with Finance
       if (completedQuests.includes('Q002_DEADLINE_IMPOSSIBLE')) {

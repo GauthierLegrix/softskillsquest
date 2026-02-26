@@ -30,7 +30,7 @@ const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 const MAP_ASPECT_RATIO = 947 / 1850; // ~0.51
 const MAP_WIDTH = SCREEN_WIDTH;
 const MAP_HEIGHT = MAP_WIDTH / MAP_ASPECT_RATIO;
-const HEADER_HEIGHT = 95; // Height of the top overlay including safe area
+const HEADER_HEIGHT = 130; // Height of the top overlay including safe area - increased for game HUD
 const BOTTOM_PANEL_HEIGHT = 120; // Space reserved for the NPC info panel
 
 // Position map just below header, leaving space for bottom panel

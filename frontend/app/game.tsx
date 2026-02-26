@@ -304,8 +304,6 @@ export default function GameScreen() {
 
   // Get current active quest info for quest bubble
   const currentQuestInfo = useMemo(() => {
-    if (!player?.quest_progress) return null;
-    
     // Define quest info
     const questsInfo: Record<string, { title: string; instruction: string }> = {
       'Q001_REUNION_TENDUE': {
@@ -322,8 +320,10 @@ export default function GameScreen() {
       }
     };
     
+    const questProgress = player?.quest_progress || [];
+    
     // First check for in_progress quest
-    const activeQuestProgress = player.quest_progress.find(qp => qp.status === 'in_progress');
+    const activeQuestProgress = questProgress.find(qp => qp.status === 'in_progress');
     if (activeQuestProgress && questsInfo[activeQuestProgress.quest_id]) {
       return {
         ...questsInfo[activeQuestProgress.quest_id],
@@ -331,22 +331,20 @@ export default function GameScreen() {
       };
     }
     
-    // Check for next available quest (not_started)
+    // Check for next available quest (not_started or not in progress list)
     const questOrder = ['Q001_REUNION_TENDUE', 'Q002_DEADLINE_IMPOSSIBLE', 'Q003_CONFLIT_EQUIPE'];
-    const completedQuests = player.quest_progress
+    const completedQuests = questProgress
       .filter(qp => qp.status === 'completed')
       .map(qp => qp.quest_id);
     
     for (const questId of questOrder) {
       if (!completedQuests.includes(questId)) {
-        const questProgress = player.quest_progress.find(qp => qp.quest_id === questId);
-        if (!questProgress || questProgress.status === 'not_started') {
-          return {
-            ...questsInfo[questId],
-            status: 'available',
-            instruction: 'Appuie sur Quêtes pour commencer !'
-          };
-        }
+        // Quest not completed - show it as available
+        return {
+          title: questsInfo[questId].title,
+          instruction: 'Appuie sur Quêtes pour commencer !',
+          status: 'available'
+        };
       }
     }
     

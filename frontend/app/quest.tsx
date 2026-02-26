@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
   Text,
@@ -7,18 +7,19 @@ import {
   ScrollView,
   ActivityIndicator,
   Image,
+  Dimensions,
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useGameStore } from '../src/store/gameStore';
 import { TopDownAvatar } from '../src/components/TopDownAvatar';
-import { DialogueBox } from '../src/components/DialogueBox';
 import { DebriefModal } from '../src/components/DebriefModal';
-import { StressMeter } from '../src/components/StressMeter';
 import { COLORS, SPACING, FONTS } from '../src/theme/colors';
 
-// NPC Sprites mapping
+const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
+
+// NPC Sprites mapping (top-down view)
 const NPC_SPRITES: { [key: string]: any } = {
   NPC_MARC_SENIOR: require('../assets/images/npcs/marc_senior.png'),
   NPC_SARAH_MANAGER: require('../assets/images/npcs/sarah_manager.png'),
@@ -34,10 +35,36 @@ const NPC_SPRITES: { [key: string]: any } = {
   NPC_EMMA_BIENETRE: require('../assets/images/npcs/emma_bienetre.png'),
 };
 
+// NPC Face avatars mapping (front view)
+const NPC_FACES: { [key: string]: any } = {
+  NPC_MARC_SENIOR: require('../assets/images/npc_faces/Marc.png'),
+  NPC_SARAH_MANAGER: require('../assets/images/npc_faces/Sarah.png'),
+  NPC_JULIEN_JUNIOR: require('../assets/images/npc_faces/Julien.png'),
+  NPC_AMINA_RH: require('../assets/images/npc_faces/Amina.png'),
+  NPC_THOMAS_CEO: require('../assets/images/npc_faces/Thomas.png'),
+  NPC_CLARA_COMM: require('../assets/images/npc_faces/Clara.png'),
+  NPC_HUGO_IT: require('../assets/images/npc_faces/Hugo.png'),
+  NPC_LEA_COMMERCIAL: require('../assets/images/npc_faces/Léa.png'),
+  NPC_ANTOINE_FINANCE: require('../assets/images/npc_faces/Antoine.png'),
+  NPC_SOFIA_CONSULTANT: require('../assets/images/npc_faces/Sofia.png'),
+  NPC_LUCAS_DISCRET: require('../assets/images/npc_faces/Lucas.png'),
+  NPC_EMMA_BIENETRE: require('../assets/images/npc_faces/Emma.png'),
+};
+
+// Message type for chat history
+interface ChatMessage {
+  id: string;
+  speaker: string;
+  speakerId: string;
+  text: string;
+  isPlayer: boolean;
+}
+
 export default function QuestScreen() {
   const router = useRouter();
   const { questId } = useLocalSearchParams<{ questId: string }>();
   const activeQuestId = questId || 'Q001_REUNION_TENDUE';
+  const scrollViewRef = useRef<ScrollView>(null);
   
   const {
     player,
@@ -60,6 +87,7 @@ export default function QuestScreen() {
   const [isLoading, setIsLoading] = useState(true);
   const [questStarted, setQuestStarted] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [chatHistory, setChatHistory] = useState<ChatMessage[]>([]);
   
   // Check if quest is already completed
   const questProgress = player?.quest_progress?.find(qp => qp.quest_id === activeQuestId);
@@ -88,6 +116,39 @@ export default function QuestScreen() {
     }
   }, [isQuestInProgress, questStarted, questProgress]);
 
+  // Add dialogue to chat history when dialogue changes
+  useEffect(() => {
+    if (currentQuestState?.type === 'DIALOGUE_SCENE' && currentQuestState.dialogue) {
+      const currentDialogue = currentQuestState.dialogue[questDialogueIndex];
+      if (currentDialogue) {
+        const speaker = currentDialogue.speaker === 'PLAYER' 
+          ? player?.avatar_name || 'Vous'
+          : npcs.find(n => n.npc_id === currentDialogue.speaker)?.name || 'NPC';
+        
+        const newMessage: ChatMessage = {
+          id: `${Date.now()}-${questDialogueIndex}`,
+          speaker,
+          speakerId: currentDialogue.speaker,
+          text: currentDialogue.text,
+          isPlayer: currentDialogue.speaker === 'PLAYER',
+        };
+        
+        setChatHistory(prev => {
+          // Avoid duplicates
+          if (prev.some(m => m.text === newMessage.text && m.speaker === newMessage.speaker)) {
+            return prev;
+          }
+          return [...prev, newMessage];
+        });
+        
+        // Scroll to bottom
+        setTimeout(() => {
+          scrollViewRef.current?.scrollToEnd({ animated: true });
+        }, 100);
+      }
+    }
+  }, [questDialogueIndex, currentQuestState]);
+
   const handleStartQuest = async () => {
     if (isQuestCompleted) {
       setErrorMessage('Cette quête est déjà terminée. Choisis une autre quête !');
@@ -96,6 +157,7 @@ export default function QuestScreen() {
     
     setIsLoading(true);
     setErrorMessage(null);
+    setChatHistory([]);
     try {
       await startQuest(activeQuestId);
       setQuestStarted(true);
@@ -114,6 +176,16 @@ export default function QuestScreen() {
   };
 
   const handleSelectChoice = async (choice: any) => {
+    // Add player choice to chat history
+    const choiceMessage: ChatMessage = {
+      id: `choice-${Date.now()}`,
+      speaker: player?.avatar_name || 'Vous',
+      speakerId: 'PLAYER',
+      text: choice.text,
+      isPlayer: true,
+    };
+    setChatHistory(prev => [...prev, choiceMessage]);
+    
     setIsLoading(true);
     try {
       await selectChoice(choice);
@@ -139,6 +211,19 @@ export default function QuestScreen() {
     closeDebrief();
     router.replace('/quests');
   };
+
+  // Get current speaker NPC
+  const getCurrentSpeaker = () => {
+    if (currentQuestState?.type === 'DIALOGUE_SCENE' && currentQuestState.dialogue) {
+      const currentDialogue = currentQuestState.dialogue[questDialogueIndex];
+      if (currentDialogue && currentDialogue.speaker !== 'PLAYER') {
+        return npcs.find(n => n.npc_id === currentDialogue.speaker);
+      }
+    }
+    return null;
+  };
+
+  const currentSpeaker = getCurrentSpeaker();
 
   if (isLoading && !currentQuest) {
     return (
@@ -172,10 +257,12 @@ export default function QuestScreen() {
             <Text style={styles.questChapter}>Chapitre {currentQuest.chapter}</Text>
           </View>
 
-          {/* Quest giver */}
+          {/* Quest giver with face avatar */}
           {questGiver && (
             <View style={styles.questGiverCard}>
-              {NPC_SPRITES[questGiver.npc_id] ? (
+              {NPC_FACES[questGiver.npc_id] ? (
+                <Image source={NPC_FACES[questGiver.npc_id]} style={styles.npcFaceIntro} />
+              ) : NPC_SPRITES[questGiver.npc_id] ? (
                 <Image source={NPC_SPRITES[questGiver.npc_id]} style={styles.npcAvatarLarge} />
               ) : (
                 <TopDownAvatar color={questGiver.avatar_color} size={56} />
@@ -207,19 +294,6 @@ export default function QuestScreen() {
             ))}
           </View>
 
-          {/* Recommended stats */}
-          <View style={styles.recommendedCard}>
-            <Text style={styles.recommendedTitle}>Stats recommandées</Text>
-            <View style={styles.recommendedStats}>
-              {Object.entries(currentQuest.recommended_stats).map(([stat, value]) => (
-                <View key={stat} style={styles.recommendedStat}>
-                  <Text style={styles.recommendedStatName}>{stat}</Text>
-                  <Text style={styles.recommendedStatValue}>{value}+</Text>
-                </View>
-              ))}
-            </View>
-          </View>
-
           {/* Error message */}
           {errorMessage && (
             <View style={styles.errorCard}>
@@ -234,12 +308,12 @@ export default function QuestScreen() {
               <Ionicons name="checkmark-circle" size={24} color={COLORS.success} />
               <View style={styles.completedInfo}>
                 <Text style={styles.completedTitle}>Quête terminée</Text>
-                <Text style={styles.completedText}>Tu as déjà terminé cette quête. Choisis-en une autre depuis le menu Quêtes.</Text>
+                <Text style={styles.completedText}>Tu as déjà terminé cette quête.</Text>
               </View>
             </View>
           )}
 
-          {/* Start button - only show if not completed */}
+          {/* Start button */}
           {!isQuestCompleted && (
             <TouchableOpacity
               style={styles.startButton}
@@ -257,7 +331,6 @@ export default function QuestScreen() {
             </TouchableOpacity>
           )}
 
-          {/* Back to quests button for completed quests */}
           {isQuestCompleted && (
             <TouchableOpacity
               style={styles.backToQuestsButton}
@@ -272,120 +345,167 @@ export default function QuestScreen() {
     );
   }
 
-  // Quest gameplay
+  // Quest gameplay - New Design
   return (
-    <SafeAreaView style={styles.container}>
-      {/* HUD */}
-      <View style={styles.hud}>
-        <View style={styles.hudLeft}>
-          <Text style={styles.hudQuestTitle} numberOfLines={1}>
-            {currentQuest?.title}
-          </Text>
+    <View style={styles.gameContainer}>
+      {/* Header HUD */}
+      <SafeAreaView edges={['top']} style={styles.hudContainer}>
+        <View style={styles.hud}>
+          <TouchableOpacity style={styles.hudBackBtn} onPress={() => router.back()}>
+            <Ionicons name="chevron-back" size={24} color={COLORS.white} />
+          </TouchableOpacity>
+          <View style={styles.hudCenter}>
+            <Text style={styles.hudQuestTitle} numberOfLines={1}>
+              {currentQuest?.title}
+            </Text>
+          </View>
+          <View style={styles.hudStress}>
+            <Ionicons 
+              name="pulse" 
+              size={16} 
+              color={(player?.stress || 0) > 70 ? '#FF4444' : (player?.stress || 0) > 40 ? '#FFAA00' : '#44BB44'} 
+            />
+            <Text style={styles.hudStressText}>{player?.stress || 0}</Text>
+          </View>
         </View>
-        {player && (
-          <View style={styles.hudRight}>
-            <StressMeter value={player.stress} compact />
+      </SafeAreaView>
+
+      {/* Main Content */}
+      <View style={styles.mainContent}>
+        {/* Chat History - Scrollable */}
+        <ScrollView 
+          ref={scrollViewRef}
+          style={styles.chatHistory}
+          contentContainerStyle={styles.chatHistoryContent}
+          showsVerticalScrollIndicator={false}
+        >
+          {chatHistory.map((message) => {
+            const messageNpc = !message.isPlayer ? npcs.find(n => n.npc_id === message.speakerId) : null;
+            return (
+              <View 
+                key={message.id} 
+                style={[
+                  styles.chatMessage,
+                  message.isPlayer ? styles.chatMessagePlayer : styles.chatMessageNpc
+                ]}
+              >
+                {!message.isPlayer && messageNpc && (
+                  <View style={styles.chatMessageAvatar}>
+                    {NPC_FACES[message.speakerId] ? (
+                      <Image source={NPC_FACES[message.speakerId]} style={styles.chatAvatarSmall} />
+                    ) : (
+                      <View style={[styles.chatAvatarFallback, { backgroundColor: messageNpc.avatar_color }]}>
+                        <Text style={styles.chatAvatarInitial}>{message.speaker[0]}</Text>
+                      </View>
+                    )}
+                  </View>
+                )}
+                <View style={[
+                  styles.chatBubble,
+                  message.isPlayer ? styles.chatBubblePlayer : styles.chatBubbleNpc
+                ]}>
+                  {!message.isPlayer && (
+                    <Text style={styles.chatSpeakerName}>{message.speaker}</Text>
+                  )}
+                  <Text style={[
+                    styles.chatText,
+                    message.isPlayer ? styles.chatTextPlayer : styles.chatTextNpc
+                  ]}>{message.text}</Text>
+                </View>
+              </View>
+            );
+          })}
+        </ScrollView>
+
+        {/* Current Speaker Avatar - Large */}
+        {currentSpeaker && currentQuestState?.type === 'DIALOGUE_SCENE' && (
+          <View style={styles.speakerContainer}>
+            {NPC_FACES[currentSpeaker.npc_id] ? (
+              <Image 
+                source={NPC_FACES[currentSpeaker.npc_id]} 
+                style={styles.speakerAvatar}
+                resizeMode="contain"
+              />
+            ) : (
+              <View style={styles.speakerAvatarFallback}>
+                <TopDownAvatar color={currentSpeaker.avatar_color} size={120} />
+              </View>
+            )}
           </View>
         )}
-      </View>
 
-      {/* Game area */}
-      <View style={styles.gameArea}>
-        {/* Scene visualization */}
-        <View style={styles.sceneContainer}>
-          {/* Meeting room visual */}
-          <View style={styles.meetingRoom}>
-            <View style={styles.meetingTable} />
-            
-            {/* NPCs in scene */}
-            {currentQuestState?.participants?.map((participant, index) => {
-              const npc = npcs.find(n => n.npc_id === participant.npc_id);
-              if (!npc) return null;
-              
-              const positions = [
-                { top: 20, left: '50%' },
-                { top: 80, left: '20%' },
-                { top: 80, right: '20%' },
-              ];
-              
-              return (
-                <View 
-                  key={participant.npc_id} 
-                  style={[
-                    styles.npcPosition,
-                    positions[index] || {},
-                  ]}
-                >
-                  {NPC_SPRITES[participant.npc_id] ? (
-                    <Image source={NPC_SPRITES[participant.npc_id]} style={styles.npcAvatarMedium} />
-                  ) : (
-                    <TopDownAvatar color={npc.avatar_color} size={48} />
-                  )}
-                  <Text style={styles.npcLabel}>{npc.name.split(' ')[0]}</Text>
-                </View>
-              );
-            })}
-
-            {/* Player */}
-            <View style={styles.playerPosition}>
-              <TopDownAvatar color={COLORS.primary} size={48} isPlayer />
-              <Text style={styles.npcLabel}>Vous</Text>
-            </View>
-          </View>
-        </View>
-
-        {/* Dialogue/Choice area */}
-        <View style={styles.dialogueArea}>
-          {currentQuestState?.type === 'DIALOGUE_SCENE' && currentQuestState.dialogue && (
-            <DialogueBox
-              dialogue={currentQuestState.dialogue[questDialogueIndex]}
-              npcs={npcs}
-              playerName={player?.avatar_name || 'Joueur'}
-              playerAvatar={player?.selected_avatar}
-              onAdvance={handleAdvance}
-            />
-          )}
-
-          {currentQuestState?.type === 'CHOICE' && currentQuestState.choices && (
-            <DialogueBox
-              choices={currentQuestState.choices}
-              prompt={currentQuestState.prompt}
-              npcs={npcs}
-              playerName={player?.avatar_name || 'Joueur'}
-              playerAvatar={player?.selected_avatar}
-              playerStats={player?.stats}
-              playerTalents={player?.talents}
-              onSelectChoice={handleSelectChoice}
-            />
-          )}
-
-          {currentQuestState?.type === 'RESOLUTION' && (
-            <View style={styles.resolutionContainer}>
-              <Ionicons name="checkmark-circle" size={60} color="#4CAF50" />
-              <Text style={styles.resolutionTitle}>Réunion terminée</Text>
-              <Text style={styles.resolutionText}>
-                Tu as géré ta première réunion sous tension.
+        {/* Current Dialogue Box */}
+        {currentQuestState?.type === 'DIALOGUE_SCENE' && currentQuestState.dialogue && (
+          <TouchableOpacity 
+            style={styles.dialogueBox}
+            onPress={handleAdvance}
+            activeOpacity={0.9}
+          >
+            <View style={styles.dialogueHeader}>
+              <Text style={styles.dialogueSpeaker}>
+                {currentQuestState.dialogue[questDialogueIndex]?.speaker === 'PLAYER'
+                  ? player?.avatar_name || 'Vous'
+                  : currentSpeaker?.name || 'NPC'}
               </Text>
+            </View>
+            <Text style={styles.dialogueText}>
+              {currentQuestState.dialogue[questDialogueIndex]?.text}
+            </Text>
+            <Text style={styles.dialogueContinue}>Toucher pour continuer</Text>
+          </TouchableOpacity>
+        )}
+
+        {/* Choices */}
+        {currentQuestState?.type === 'CHOICE' && currentQuestState.choices && (
+          <View style={styles.choicesContainer}>
+            <Text style={styles.choicesPrompt}>{currentQuestState.prompt}</Text>
+            {currentQuestState.choices.map((choice, index) => (
               <TouchableOpacity
-                style={styles.finishButton}
-                onPress={handleCompleteQuest}
+                key={index}
+                style={styles.choiceButton}
+                onPress={() => handleSelectChoice(choice)}
                 disabled={isLoading}
               >
-                {isLoading ? (
-                  <ActivityIndicator color="#FFFFFF" />
-                ) : (
-                  <Text style={styles.finishButtonText}>Voir le débriefing</Text>
+                <Text style={styles.choiceText}>{choice.text}</Text>
+                {choice.stat_requirement && (
+                  <View style={styles.choiceRequirement}>
+                    <Text style={styles.choiceRequirementText}>
+                      {choice.stat_requirement.stat} {choice.stat_requirement.value}+
+                    </Text>
+                  </View>
                 )}
               </TouchableOpacity>
-            </View>
-          )}
-        </View>
+            ))}
+          </View>
+        )}
+
+        {/* Resolution */}
+        {currentQuestState?.type === 'RESOLUTION' && (
+          <View style={styles.resolutionContainer}>
+            <Ionicons name="checkmark-circle" size={60} color={COLORS.success} />
+            <Text style={styles.resolutionTitle}>Quête terminée</Text>
+            <Text style={styles.resolutionText}>
+              Tu as terminé cette quête avec succès.
+            </Text>
+            <TouchableOpacity
+              style={styles.finishButton}
+              onPress={handleCompleteQuest}
+              disabled={isLoading}
+            >
+              {isLoading ? (
+                <ActivityIndicator color={COLORS.dark} />
+              ) : (
+                <Text style={styles.finishButtonText}>Voir le débriefing</Text>
+              )}
+            </TouchableOpacity>
+          </View>
+        )}
       </View>
 
       {/* Loading overlay */}
       {isLoading && (
         <View style={styles.loadingOverlay}>
-          <ActivityIndicator size="large" color="#4CAF50" />
+          <ActivityIndicator size="large" color={COLORS.primary} />
         </View>
       )}
 
@@ -395,14 +515,18 @@ export default function QuestScreen() {
         data={debriefData}
         onClose={handleCloseDebrief}
       />
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0a0a1a',
+    backgroundColor: COLORS.background,
+  },
+  gameContainer: {
+    flex: 1,
+    backgroundColor: '#1a1a2e',
   },
   loadingContainer: {
     flex: 1,
@@ -410,340 +534,440 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   loadingText: {
-    color: '#888',
-    marginTop: 12,
+    marginTop: SPACING.md,
+    color: COLORS.textSecondary,
   },
+  
+  // Intro styles
   introContent: {
-    padding: 20,
+    padding: SPACING.lg,
+    paddingBottom: 40,
   },
   backButton: {
-    marginBottom: 20,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#f0f0f0',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: SPACING.lg,
   },
   questHeader: {
     alignItems: 'center',
-    marginBottom: 24,
+    marginBottom: SPACING.xl,
   },
   questBadge: {
-    width: 70,
-    height: 70,
-    borderRadius: 35,
-    backgroundColor: 'rgba(255, 215, 0, 0.2)',
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: 'rgba(254, 235, 23, 0.15)',
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 12,
+    marginBottom: SPACING.md,
   },
   questTitle: {
     fontFamily: 'Montserrat_700Bold',
     fontSize: 24,
-    color: '#FFFFFF',
+    color: COLORS.dark,
     textAlign: 'center',
+    marginBottom: SPACING.xs,
   },
   questChapter: {
     fontSize: 14,
-    color: '#FFD700',
-    marginTop: 4,
+    color: COLORS.textSecondary,
   },
   questGiverCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#1a1a2e',
+    backgroundColor: '#f8f8f8',
     borderRadius: 12,
-    padding: 16,
-    marginBottom: 16,
+    padding: SPACING.md,
+    marginBottom: SPACING.lg,
+  },
+  npcFaceIntro: {
+    width: 70,
+    height: 90,
+    borderRadius: 8,
   },
   npcAvatarLarge: {
     width: 56,
     height: 56,
     borderRadius: 28,
   },
-  npcAvatarMedium: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-  },
   questGiverInfo: {
-    marginLeft: 16,
+    marginLeft: SPACING.md,
+    flex: 1,
   },
   questGiverLabel: {
     fontSize: 12,
-    color: '#888',
+    color: COLORS.textSecondary,
   },
   questGiverName: {
     fontFamily: 'Montserrat_600SemiBold',
-    fontSize: 18,
-    color: '#FFFFFF',
+    fontSize: 16,
+    color: COLORS.dark,
   },
   questGiverRole: {
     fontSize: 13,
-    color: '#4CAF50',
+    color: COLORS.textSecondary,
   },
   summaryCard: {
-    backgroundColor: '#1a1a2e',
+    backgroundColor: '#202020',
     borderRadius: 12,
-    padding: 16,
-    marginBottom: 16,
+    padding: SPACING.md,
+    marginBottom: SPACING.md,
   },
   summaryTitle: {
     fontFamily: 'Montserrat_600SemiBold',
     fontSize: 14,
-    color: '#888',
-    marginBottom: 8,
+    color: COLORS.primary,
+    marginBottom: SPACING.sm,
   },
   summaryText: {
-    fontSize: 15,
-    color: '#FFFFFF',
+    fontSize: 14,
+    color: COLORS.white,
     lineHeight: 22,
   },
   objectivesCard: {
-    backgroundColor: '#1a1a2e',
+    backgroundColor: '#f8f8f8',
     borderRadius: 12,
-    padding: 16,
-    marginBottom: 16,
+    padding: SPACING.md,
+    marginBottom: SPACING.md,
   },
   objectivesTitle: {
     fontFamily: 'Montserrat_600SemiBold',
     fontSize: 14,
-    color: '#888',
-    marginBottom: 12,
+    color: COLORS.dark,
+    marginBottom: SPACING.sm,
   },
   objectiveItem: {
     flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 10,
+    alignItems: 'flex-start',
+    marginBottom: SPACING.sm,
   },
   objectiveNumber: {
     width: 24,
     height: 24,
     borderRadius: 12,
-    backgroundColor: 'rgba(76, 175, 80, 0.2)',
+    backgroundColor: COLORS.primary,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 12,
+    marginRight: SPACING.sm,
   },
   objectiveNumberText: {
-    color: '#4CAF50',
-    fontWeight: 'bold',
+    fontFamily: 'Montserrat_600SemiBold',
     fontSize: 12,
+    color: COLORS.dark,
   },
   objectiveText: {
     flex: 1,
-    color: '#FFFFFF',
     fontSize: 14,
-  },
-  recommendedCard: {
-    backgroundColor: '#1a1a2e',
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 24,
-  },
-  recommendedTitle: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    color: '#888',
-    marginBottom: 12,
-  },
-  recommendedStats: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-  },
-  recommendedStat: {
-    backgroundColor: 'rgba(33, 150, 243, 0.2)',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderWidth: 1,
-    borderColor: '#2196F3',
-  },
-  recommendedStatName: {
-    color: '#2196F3',
-    fontWeight: 'bold',
-    fontSize: 12,
-  },
-  recommendedStatValue: {
-    color: '#64B5F6',
-    fontSize: 11,
-  },
-  startButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#4CAF50',
-    borderRadius: 12,
-    paddingVertical: 16,
-  },
-  startButtonText: {
-    fontFamily: 'Montserrat_700Bold',
-    color: '#FFFFFF',
-    fontSize: 18,
-    marginLeft: 10,
-  },
-  // Gameplay styles
-  hud: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: 12,
-    backgroundColor: 'rgba(0, 0, 0, 0.8)',
-    borderBottomWidth: 1,
-    borderBottomColor: '#333',
-  },
-  hudLeft: {
-    flex: 1,
-  },
-  hudQuestTitle: {
-    fontFamily: 'Montserrat_600SemiBold',
-    color: '#FFD700',
-    fontSize: 14,
-  },
-  hudRight: {
-    marginLeft: 12,
-  },
-  gameArea: {
-    flex: 1,
-  },
-  sceneContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 20,
-  },
-  meetingRoom: {
-    width: '100%',
-    height: 200,
-    backgroundColor: '#1a1a2e',
-    borderRadius: 16,
-    position: 'relative',
-    borderWidth: 2,
-    borderColor: '#333',
-  },
-  meetingTable: {
-    position: 'absolute',
-    top: '40%',
-    left: '20%',
-    right: '20%',
-    height: 40,
-    backgroundColor: '#3a2a1a',
-    borderRadius: 8,
-  },
-  npcPosition: {
-    position: 'absolute',
-    alignItems: 'center',
-  },
-  npcLabel: {
-    fontSize: 10,
-    color: COLORS.textPrimary,
-    marginTop: 4,
-    textAlign: 'center',
-  },
-  playerPosition: {
-    position: 'absolute',
-    bottom: 20,
-    left: '50%',
-    marginLeft: -24,
-    alignItems: 'center',
-  },
-  dialogueArea: {
-    padding: 16,
-    paddingBottom: 24,
-  },
-  resolutionContainer: {
-    backgroundColor: 'rgba(0, 0, 0, 0.9)',
-    borderRadius: 16,
-    padding: 24,
-    alignItems: 'center',
-  },
-  resolutionTitle: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    color: '#4CAF50',
-    marginTop: 12,
-  },
-  resolutionText: {
-    fontSize: 15,
-    color: '#CCCCCC',
-    textAlign: 'center',
-    marginTop: 8,
-    marginBottom: 20,
-  },
-  finishButton: {
-    backgroundColor: '#4CAF50',
-    borderRadius: 8,
-    paddingVertical: 12,
-    paddingHorizontal: 24,
-  },
-  finishButtonText: {
-    fontFamily: 'Montserrat_600SemiBold',
-    color: '#FFFFFF',
-    fontSize: 16,
-  },
-  loadingOverlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    justifyContent: 'center',
-    alignItems: 'center',
+    color: COLORS.dark,
+    lineHeight: 22,
   },
   errorCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(244, 67, 54, 0.15)',
-    borderRadius: 12,
+    backgroundColor: 'rgba(216, 40, 135, 0.1)',
+    borderRadius: 8,
     padding: SPACING.md,
     marginBottom: SPACING.md,
-    borderWidth: 1,
-    borderColor: COLORS.error,
   },
   errorText: {
-    color: COLORS.error,
-    marginLeft: SPACING.sm,
     flex: 1,
-    fontSize: FONTS.sizes.sm,
+    marginLeft: SPACING.sm,
+    color: COLORS.error,
+    fontSize: 14,
   },
   completedCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(76, 175, 80, 0.15)',
+    backgroundColor: 'rgba(76, 175, 80, 0.1)',
     borderRadius: 12,
     padding: SPACING.md,
     marginBottom: SPACING.md,
-    borderWidth: 1,
-    borderColor: COLORS.success,
   },
   completedInfo: {
     marginLeft: SPACING.md,
     flex: 1,
   },
   completedTitle: {
+    fontFamily: 'Montserrat_600SemiBold',
+    fontSize: 16,
     color: COLORS.success,
-    fontWeight: 'bold',
-    fontSize: FONTS.sizes.md,
-    marginBottom: 4,
   },
   completedText: {
+    fontSize: 13,
     color: COLORS.textSecondary,
-    fontSize: FONTS.sizes.sm,
-    lineHeight: 18,
+    marginTop: 2,
+  },
+  startButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: COLORS.primary,
+    paddingVertical: SPACING.md,
+    borderRadius: 12,
+    marginTop: SPACING.md,
+  },
+  startButtonText: {
+    fontFamily: 'Montserrat_600SemiBold',
+    fontSize: 16,
+    color: COLORS.dark,
+    marginLeft: SPACING.sm,
   },
   backToQuestsButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: COLORS.backgroundCard,
-    borderRadius: 12,
+    backgroundColor: '#f0f0f0',
     paddingVertical: SPACING.md,
-    paddingHorizontal: SPACING.lg,
-    borderWidth: 2,
-    borderColor: COLORS.primary,
+    borderRadius: 12,
     marginTop: SPACING.md,
   },
   backToQuestsText: {
-    color: COLORS.primary,
-    fontWeight: 'bold',
-    fontSize: FONTS.sizes.md,
+    fontFamily: 'Montserrat_600SemiBold',
+    fontSize: 16,
+    color: COLORS.dark,
     marginLeft: SPACING.sm,
+  },
+  
+  // Game HUD styles
+  hudContainer: {
+    backgroundColor: '#1a1a2e',
+  },
+  hud: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: SPACING.md,
+    paddingVertical: SPACING.sm,
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(255,255,255,0.1)',
+  },
+  hudBackBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: 'rgba(255,255,255,0.1)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  hudCenter: {
+    flex: 1,
+    marginHorizontal: SPACING.md,
+  },
+  hudQuestTitle: {
+    fontFamily: 'Montserrat_600SemiBold',
+    fontSize: 16,
+    color: COLORS.white,
+    textAlign: 'center',
+  },
+  hudStress: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255,255,255,0.1)',
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 14,
+  },
+  hudStressText: {
+    fontFamily: 'Montserrat_600SemiBold',
+    fontSize: 14,
+    color: COLORS.white,
+    marginLeft: 4,
+  },
+  
+  // Main content
+  mainContent: {
+    flex: 1,
+  },
+  
+  // Chat history
+  chatHistory: {
+    flex: 1,
+    maxHeight: SCREEN_HEIGHT * 0.3,
+  },
+  chatHistoryContent: {
+    padding: SPACING.md,
+    paddingBottom: SPACING.sm,
+  },
+  chatMessage: {
+    flexDirection: 'row',
+    marginBottom: SPACING.sm,
+  },
+  chatMessagePlayer: {
+    justifyContent: 'flex-end',
+  },
+  chatMessageNpc: {
+    justifyContent: 'flex-start',
+  },
+  chatMessageAvatar: {
+    marginRight: SPACING.xs,
+  },
+  chatAvatarSmall: {
+    width: 32,
+    height: 40,
+    borderRadius: 4,
+  },
+  chatAvatarFallback: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  chatAvatarInitial: {
+    fontFamily: 'Montserrat_600SemiBold',
+    fontSize: 14,
+    color: COLORS.white,
+  },
+  chatBubble: {
+    maxWidth: '75%',
+    borderRadius: 12,
+    padding: SPACING.sm,
+  },
+  chatBubblePlayer: {
+    backgroundColor: COLORS.primary,
+    borderBottomRightRadius: 4,
+  },
+  chatBubbleNpc: {
+    backgroundColor: 'rgba(255,255,255,0.1)',
+    borderBottomLeftRadius: 4,
+  },
+  chatSpeakerName: {
+    fontFamily: 'Montserrat_600SemiBold',
+    fontSize: 11,
+    color: COLORS.primary,
+    marginBottom: 2,
+  },
+  chatText: {
+    fontSize: 13,
+    lineHeight: 18,
+  },
+  chatTextPlayer: {
+    color: COLORS.dark,
+  },
+  chatTextNpc: {
+    color: COLORS.white,
+  },
+  
+  // Speaker avatar
+  speakerContainer: {
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    paddingBottom: SPACING.md,
+  },
+  speakerAvatar: {
+    width: SCREEN_WIDTH * 0.6,
+    height: SCREEN_HEIGHT * 0.35,
+  },
+  speakerAvatarFallback: {
+    padding: SPACING.lg,
+  },
+  
+  // Dialogue box
+  dialogueBox: {
+    backgroundColor: '#2d2d44',
+    borderTopWidth: 3,
+    borderTopColor: COLORS.primary,
+    padding: SPACING.md,
+    paddingBottom: SPACING.lg,
+  },
+  dialogueHeader: {
+    marginBottom: SPACING.xs,
+  },
+  dialogueSpeaker: {
+    fontFamily: 'Montserrat_700Bold',
+    fontSize: 16,
+    color: COLORS.primary,
+  },
+  dialogueText: {
+    fontSize: 15,
+    color: COLORS.white,
+    lineHeight: 24,
+    marginBottom: SPACING.sm,
+  },
+  dialogueContinue: {
+    fontSize: 12,
+    color: 'rgba(255,255,255,0.5)',
+    textAlign: 'center',
+    fontStyle: 'italic',
+  },
+  
+  // Choices
+  choicesContainer: {
+    backgroundColor: '#2d2d44',
+    borderTopWidth: 3,
+    borderTopColor: COLORS.primary,
+    padding: SPACING.md,
+  },
+  choicesPrompt: {
+    fontFamily: 'Montserrat_600SemiBold',
+    fontSize: 14,
+    color: COLORS.white,
+    marginBottom: SPACING.md,
+    textAlign: 'center',
+  },
+  choiceButton: {
+    backgroundColor: 'rgba(255,255,255,0.1)',
+    borderRadius: 10,
+    padding: SPACING.md,
+    marginBottom: SPACING.sm,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.2)',
+  },
+  choiceText: {
+    fontSize: 14,
+    color: COLORS.white,
+    textAlign: 'center',
+  },
+  choiceRequirement: {
+    marginTop: SPACING.xs,
+    alignItems: 'center',
+  },
+  choiceRequirementText: {
+    fontSize: 11,
+    color: COLORS.primary,
+    fontStyle: 'italic',
+  },
+  
+  // Resolution
+  resolutionContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: SPACING.xl,
+  },
+  resolutionTitle: {
+    fontFamily: 'Montserrat_700Bold',
+    fontSize: 24,
+    color: COLORS.white,
+    marginTop: SPACING.md,
+  },
+  resolutionText: {
+    fontSize: 16,
+    color: 'rgba(255,255,255,0.7)',
+    textAlign: 'center',
+    marginTop: SPACING.sm,
+    marginBottom: SPACING.xl,
+  },
+  finishButton: {
+    backgroundColor: COLORS.primary,
+    paddingVertical: SPACING.md,
+    paddingHorizontal: SPACING.xl,
+    borderRadius: 12,
+  },
+  finishButtonText: {
+    fontFamily: 'Montserrat_600SemiBold',
+    fontSize: 16,
+    color: COLORS.dark,
+  },
+  
+  // Loading overlay
+  loadingOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });

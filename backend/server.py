@@ -1182,6 +1182,9 @@ async def register(user_data: UserCreate):
         "current_chapter": 1,
         "relationships": relationships,
         "quest_progress": [],
+        "challenge_progress": [],
+        "last_login": datetime.utcnow(),
+        "login_streak": 1,
         "created_at": datetime.utcnow(),
         "updated_at": datetime.utcnow()
     }

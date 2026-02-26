@@ -1774,6 +1774,23 @@ const styles = StyleSheet.create({
   editorButtonActive: {
     backgroundColor: COLORS.primary,
   },
+  editorToggleButton: {
+    position: 'absolute',
+    top: MAP_TOP + 10, // Just below header, on the map
+    left: SPACING.md,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: COLORS.white,
+    justifyContent: 'center',
+    alignItems: 'center',
+    elevation: 3,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 3,
+    zIndex: 100,
+  },
   editorBanner: {
     position: 'absolute',
     top: 95,

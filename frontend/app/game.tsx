@@ -209,6 +209,9 @@ export default function GameScreen() {
   const [showWelcomeBack, setShowWelcomeBack] = useState(false);
   const [welcomeBackData, setWelcomeBackData] = useState<any>(null);
 
+  // Key Skills dropdown state
+  const [showKeySkillsDropdown, setShowKeySkillsDropdown] = useState(false);
+
   // Points Toast state
   const [showPointsToast, setShowPointsToast] = useState(false);
   const [toastPoints, setToastPoints] = useState(0);

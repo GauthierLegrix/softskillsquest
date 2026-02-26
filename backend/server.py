@@ -1366,6 +1366,76 @@ async def update_player_avatar(avatar_update: AvatarUpdate, current_user: dict =
     
     return {"message": "Avatar mis à jour", "avatar_url": avatar_update.avatar_url}
 
+@api_router.post("/player/check-welcome-back")
+async def check_welcome_back(current_user: dict = Depends(get_current_user)):
+    """
+    Check if player is returning after being away.
+    Awards +5 resilience points if they've been away for more than 1 hour.
+    """
+    player = await db.players.find_one({"user_id": current_user["_id"]})
+    if not player:
+        raise HTTPException(status_code=404, detail="Aucun personnage trouvé")
+    
+    last_login = player.get("last_login")
+    now = datetime.utcnow()
+    
+    # Check if this is a returning player (away for more than 1 hour)
+    is_returning = False
+    bonus_awarded = False
+    hours_away = 0
+    
+    if last_login:
+        # Handle both datetime objects and ISO strings
+        if isinstance(last_login, str):
+            last_login = datetime.fromisoformat(last_login.replace('Z', '+00:00').replace('+00:00', ''))
+        
+        time_diff = now - last_login
+        hours_away = time_diff.total_seconds() / 3600
+        
+        # If away for more than 1 hour, give welcome back bonus
+        if hours_away >= 1:
+            is_returning = True
+            bonus_awarded = True
+            
+            # Award +5 resilience points
+            current_resilience = player.get("stats", {}).get("resilience", 5)
+            new_resilience = min(100, current_resilience + 5)  # Cap at 100
+            
+            await db.players.update_one(
+                {"_id": player["_id"]},
+                {
+                    "$set": {
+                        "stats.resilience": new_resilience,
+                        "last_login": now,
+                        "updated_at": now
+                    },
+                    "$inc": {"login_streak": 1}
+                }
+            )
+            
+            logger.info(f"Welcome back bonus: +5 resilience for player {player['_id']}")
+        else:
+            # Just update last login without bonus
+            await db.players.update_one(
+                {"_id": player["_id"]},
+                {"$set": {"last_login": now, "updated_at": now}}
+            )
+    else:
+        # First login tracking - just set last_login
+        await db.players.update_one(
+            {"_id": player["_id"]},
+            {"$set": {"last_login": now, "login_streak": 1, "updated_at": now}}
+        )
+    
+    return {
+        "is_returning": is_returning,
+        "bonus_awarded": bonus_awarded,
+        "bonus_type": "resilience" if bonus_awarded else None,
+        "bonus_amount": 5 if bonus_awarded else 0,
+        "hours_away": round(hours_away, 1),
+        "login_streak": player.get("login_streak", 1) + (1 if is_returning else 0)
+    }
+
 # ============== NPC ENDPOINTS ==============
 
 @api_router.get("/npcs")

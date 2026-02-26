@@ -127,7 +127,7 @@ const NPC_POSITIONS_BY_QUEST: Record<string, Record<string, { x: number; y: numb
     'NPC_HUGO_IT': { x: 0.16, y: 0.13, room: 'Open Space' },
     'NPC_AMINA_RH': { x: 0.69, y: 0.21, room: 'Bureau RH' },
     'NPC_SOFIA_CONSULTANT': { x: 0.55, y: 0.23, room: 'Couloir' },
-    'NPC_SARAH_MANAGER': { x: 0.79, y: 0.37, room: 'Salle de Réunion' },
+    'NPC_SARAH_MANAGER': { x: 0.79, y: 0.56, room: 'Salle de Réunion' },
     'NPC_MARC_SENIOR': { x: 0.89, y: 0.41, room: 'Salle de Réunion' },
     'NPC_LEA_COMMERCIAL': { x: 0.89, y: 0.45, room: 'Salle de Réunion' },
     'NPC_CLARA_COMM': { x: 0.68, y: 0.41, room: 'Salle de Réunion' },

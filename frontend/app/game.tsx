@@ -886,18 +886,26 @@ export default function GameScreen() {
     if (!activeQuestData) return;
     
     try {
-      await api.post(`/quests/${activeQuestData.quest_id}/complete`, { stress_level: player?.stress || 20 });
-      loadPlayer();
+      const response = await api.post(`/quests/${activeQuestData.quest_id}/complete`, { stress_level: player?.stress || 20 });
+      const result = response.data;
+      
+      // Save quest title before clearing
+      setCompletedQuestTitle(activeQuestData.title);
+      
+      // Clear interactive quest state
       setActiveQuestData(null);
       setCurrentObjectiveIndex(0);
       setShowObjectiveTracker(false);
       
-      // Show completion toast
-      showToast(activeQuestData.state_machine?.states?.find((s: any) => s.type === 'RESOLUTION')?.rewards?.xp || 100, 'xp', 'Quête terminée!');
+      // Show the result modal with all rewards
+      setQuestResult(result);
+      setShowQuestResultModal(true);
       
-      Alert.alert('Quête terminée!', 'Félicitations, tu as complété la quête avec succès!');
+      // Reload player data
+      loadPlayer();
     } catch (error) {
       console.error('Error completing quest:', error);
+      Alert.alert('Erreur', 'Impossible de terminer la quête.');
     }
   }, [activeQuestData, player, loadPlayer]);
 

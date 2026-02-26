@@ -1522,57 +1522,48 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     zIndex: 2000,
   },
-  // Challenge Footer Styles
-  challengeFooter: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
+  // Challenge in hint panel styles
+  hintPanelChallenge: {
     backgroundColor: '#202020',
-    paddingVertical: SPACING.md,
-    paddingHorizontal: SPACING.md,
-    paddingBottom: 34, // Safe area
-    zIndex: 1500,
+    borderColor: COLORS.primary,
+    borderWidth: 2,
   },
-  challengeFooterContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  challengeIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
+  challengeHintIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
     backgroundColor: COLORS.primary,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: SPACING.md,
+    marginRight: SPACING.sm,
   },
-  challengeInfo: {
+  challengeHintContent: {
     flex: 1,
   },
-  challengeTitle: {
+  challengeHintTitle: {
     fontFamily: 'Montserrat_700Bold',
-    fontSize: FONTS.sizes.md,
+    fontSize: FONTS.sizes.sm,
     color: COLORS.white,
   },
-  challengeDescription: {
+  challengeHintText: {
     fontFamily: 'Montserrat_400Regular',
-    fontSize: FONTS.sizes.sm,
+    fontSize: FONTS.sizes.xs,
     color: '#aaa',
     marginTop: 2,
   },
-  timerBadge: {
+  timerBubble: {
     backgroundColor: COLORS.primary,
     paddingHorizontal: SPACING.md,
-    paddingVertical: SPACING.sm,
-    borderRadius: 20,
+    paddingVertical: SPACING.xs,
+    borderRadius: 16,
+    marginLeft: SPACING.sm,
   },
-  timerBadgeUrgent: {
+  timerBubbleUrgent: {
     backgroundColor: COLORS.error,
   },
-  timerText: {
+  timerBubbleText: {
     fontFamily: 'Montserrat_700Bold',
-    fontSize: FONTS.sizes.xl,
+    fontSize: FONTS.sizes.lg,
     color: COLORS.dark,
   },
 });

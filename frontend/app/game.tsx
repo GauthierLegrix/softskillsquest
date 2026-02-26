@@ -327,19 +327,22 @@ export default function GameScreen() {
 
   // Get current active quest info for quest bubble
   const currentQuestInfo = useMemo(() => {
-    // Define quest info
-    const questsInfo: Record<string, { title: string; instruction: string }> = {
+    // Define quest info with associated NPCs
+    const questsInfo: Record<string, { title: string; instruction: string; targetNpcs: string[] }> = {
       'Q001_REUNION_TENDUE': {
         title: 'Réunion tendue',
-        instruction: 'Rejoins la salle de réunion et écoute Sarah'
+        instruction: 'Rejoins la salle de réunion et écoute Sarah',
+        targetNpcs: ['NPC_SARAH_MANAGER']
       },
       'Q002_DEADLINE_IMPOSSIBLE': {
         title: 'Deadline impossible',
-        instruction: 'Parle à ton manager pour comprendre la situation'
+        instruction: 'Parle à ton manager pour comprendre la situation',
+        targetNpcs: ['NPC_SARAH_MANAGER', 'NPC_THOMAS_CEO']
       },
       'Q003_CONFLIT_EQUIPE': {
         title: 'Conflit d\'équipe',
-        instruction: 'Enquête auprès de tes collègues sur le conflit'
+        instruction: 'Enquête auprès de tes collègues sur le conflit',
+        targetNpcs: ['NPC_LUCAS_DISCRET', 'NPC_EMMA_BIENETRE', 'NPC_JULIEN_JUNIOR']
       }
     };
     

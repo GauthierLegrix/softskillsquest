@@ -57,10 +57,14 @@ promotion_score =
    - Player name, career title badge
    - Level & XP display
    
-2. **Key Skills Card** (prominent, yellow border)
+2. **Key Skills Card** (prominent, yellow border) **WITH ANIMATIONS**
    - Displays 3 key skills for current career role
    - Each skill shows: icon, name, value, progress bar
    - Visual emphasis with star icon in header
+   - **Animations:**
+     - Staggered entrance (slide-in from right)
+     - Progress bar fill animation
+     - Subtle pulse on skill icons
    
 3. **Quick Stats Row** (2 columns)
    - Stress meter with colored indicator

@@ -42,6 +42,7 @@ export default function QuestsListScreen() {
   const [showResultModal, setShowResultModal] = useState(false);
   const [selectedQuestResult, setSelectedQuestResult] = useState<any>(null);
   const [selectedQuest, setSelectedQuest] = useState<Quest | null>(null);
+  const [showDetailModal, setShowDetailModal] = useState(false);
 
   const loadData = async () => {
     try {

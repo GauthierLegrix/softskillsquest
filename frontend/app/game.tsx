@@ -306,11 +306,8 @@ export default function GameScreen() {
   const currentQuestInfo = useMemo(() => {
     if (!player?.quest_progress) return null;
     
-    const activeQuestProgress = player.quest_progress.find(qp => qp.status === 'in_progress');
-    if (!activeQuestProgress) return null;
-    
-    // Define quest first instructions
-    const questInstructions: Record<string, { title: string; instruction: string }> = {
+    // Define quest info
+    const questsInfo: Record<string, { title: string; instruction: string }> = {
       'Q001_REUNION_TENDUE': {
         title: 'Réunion tendue',
         instruction: 'Rejoins la salle de réunion et écoute Sarah'
@@ -325,7 +322,36 @@ export default function GameScreen() {
       }
     };
     
-    return questInstructions[activeQuestProgress.quest_id] || null;
+    // First check for in_progress quest
+    const activeQuestProgress = player.quest_progress.find(qp => qp.status === 'in_progress');
+    if (activeQuestProgress && questsInfo[activeQuestProgress.quest_id]) {
+      return {
+        ...questsInfo[activeQuestProgress.quest_id],
+        status: 'in_progress'
+      };
+    }
+    
+    // Check for next available quest (not_started)
+    const questOrder = ['Q001_REUNION_TENDUE', 'Q002_DEADLINE_IMPOSSIBLE', 'Q003_CONFLIT_EQUIPE'];
+    const completedQuests = player.quest_progress
+      .filter(qp => qp.status === 'completed')
+      .map(qp => qp.quest_id);
+    
+    for (const questId of questOrder) {
+      if (!completedQuests.includes(questId)) {
+        const questProgress = player.quest_progress.find(qp => qp.quest_id === questId);
+        if (!questProgress || questProgress.status === 'not_started') {
+          return {
+            ...questsInfo[questId],
+            status: 'available',
+            instruction: 'Appuie sur Quêtes pour commencer !'
+          };
+        }
+      }
+    }
+    
+    // All quests completed
+    return null;
   }, [player?.quest_progress]);
 
   // Handle challenge success

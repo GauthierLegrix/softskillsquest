@@ -783,21 +783,36 @@ export default function GameScreen() {
       
       setChatMessages(prev => [...prev, { role: 'assistant', content: response.data.response }]);
       
+      // Show toast if promotion point was awarded (every 3 messages)
+      if (response.data.promotion_points_awarded && response.data.promotion_points_awarded > 0) {
+        showToast(response.data.promotion_points_awarded, 'promotion', 'Discussion');
+        // Reload career info to update HUD
+        loadCareerInfo();
+      }
+      
       // Check if challenge was completed (NPC validated)
       if (response.data.challenge_completed && activeChallenge) {
         console.log('Challenge completed via keyword!');
         // Auto-complete the challenge
         try {
-          await api.post(`/challenges/${activeChallenge.challenge_id}/complete`);
+          const completeResponse = await api.post(`/challenges/${activeChallenge.challenge_id}/complete`);
           setChallengeStatus('completed');
           setActiveChallenge(null);
           setChallengeTimer(null);
+          
+          // Show promotion points toast for challenge completion
+          if (completeResponse.data.promotion_points_gained) {
+            showToast(completeResponse.data.promotion_points_gained, 'promotion', 'Points Carrière');
+          }
+          
           // Reload player data
           loadPlayer();
+          loadCareerInfo();
+          
           // Show success message
           setChatMessages(prev => [...prev, { 
             role: 'system', 
-            content: "🎉 Défi réussi ! Tu as obtenu la validation." 
+            content: `🎉 Défi réussi ! +${completeResponse.data.promotion_points_gained || 5} pts carrière` 
           }]);
         } catch (completeError) {
           console.error('Error completing challenge:', completeError);
@@ -810,12 +825,18 @@ export default function GameScreen() {
         setChallengeStatus('failed');
         setActiveChallenge(null);
         setChallengeTimer(null);
+        
+        // Show negative points toast for challenge failure
+        showToast(-2, 'promotion', 'Points Carrière');
+        
         // Reload player data
         loadPlayer();
+        loadCareerInfo();
+        
         // Show failure message
         setChatMessages(prev => [...prev, { 
           role: 'system', 
-          content: "❌ Défi échoué ! Tu n'as pas réussi à convaincre Antoine à temps." 
+          content: "❌ Défi échoué ! -2 pts carrière" 
         }]);
       }
       

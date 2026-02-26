@@ -335,7 +335,7 @@ export default function ProfileScreen() {
           </View>
         </View>
 
-        {/* KEY SKILLS - PROMINENT SECTION */}
+        {/* KEY SKILLS - PROMINENT SECTION WITH ANIMATIONS */}
         {careerInfo && careerInfo.current_level?.key_skills && (
           <View style={styles.keySkillsCard}>
             <View style={styles.keySkillsHeader}>
@@ -343,32 +343,19 @@ export default function ProfileScreen() {
               <Text style={styles.keySkillsTitle}>Compétences clés pour {careerInfo.current_level.title}</Text>
             </View>
             <View style={styles.keySkillsGrid}>
-              {careerInfo.current_level.key_skills.map((skill: string) => {
+              {careerInfo.current_level.key_skills.map((skill: string, index: number) => {
                 const skillValue = (player.stats as Record<string, number>)[skill] || 0;
                 const skillColor = statColors[skill] || COLORS.primary;
                 const skillIcon = statIcons[skill] || 'star';
                 return (
-                  <View key={skill} style={styles.keySkillItem}>
-                    <View style={[styles.keySkillIconCircle, { backgroundColor: `${skillColor}15` }]}>
-                      <Ionicons name={skillIcon as any} size={20} color={skillColor} />
-                    </View>
-                    <View style={styles.keySkillInfo}>
-                      <View style={styles.keySkillNameRow}>
-                        <Text style={styles.keySkillName}>
-                          {skill.charAt(0).toUpperCase() + skill.slice(1)}
-                        </Text>
-                        <Text style={[styles.keySkillValue, { color: skillColor }]}>{skillValue}</Text>
-                      </View>
-                      <View style={styles.keySkillBarBg}>
-                        <View 
-                          style={[
-                            styles.keySkillBarFill, 
-                            { width: `${Math.min(100, skillValue)}%`, backgroundColor: skillColor }
-                          ]} 
-                        />
-                      </View>
-                    </View>
-                  </View>
+                  <AnimatedSkillBar
+                    key={skill}
+                    skill={skill}
+                    value={skillValue}
+                    color={skillColor}
+                    icon={skillIcon}
+                    index={index}
+                  />
                 );
               })}
             </View>

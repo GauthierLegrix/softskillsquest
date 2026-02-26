@@ -62,11 +62,27 @@ interface ChatMessage {
 
 export default function QuestScreen() {
   const router = useRouter();
-  const { questId, startState, fromInteractive } = useLocalSearchParams<{ 
+  const params = useLocalSearchParams<{ 
     questId: string; 
     startState?: string;
     fromInteractive?: string;
   }>();
+  
+  // Extract params - handle both string and array cases from Expo Router
+  const questId = Array.isArray(params.questId) ? params.questId[0] : params.questId;
+  const startState = Array.isArray(params.startState) ? params.startState[0] : params.startState;
+  const fromInteractive = Array.isArray(params.fromInteractive) ? params.fromInteractive[0] : params.fromInteractive;
+  
+  // Check if we're in interactive mode - direct check, no state needed
+  const isInteractiveMode = fromInteractive === 'true';
+  
+  console.log('=== QUEST SCREEN PARAMS ===');
+  console.log('questId:', questId);
+  console.log('startState:', startState);
+  console.log('fromInteractive:', fromInteractive);
+  console.log('isInteractiveMode:', isInteractiveMode);
+  console.log('Raw params:', JSON.stringify(params));
+  
   const activeQuestId = questId || 'Q001_REUNION_TENDUE';
   const scrollViewRef = useRef<ScrollView>(null);
   

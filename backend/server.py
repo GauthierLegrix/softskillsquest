@@ -1819,6 +1819,9 @@ async def chat_with_npc(request: NPCChatRequest, current_user: dict = Depends(ge
     active_challenge = None
     challenge_context = ""
     current_msgs = 0
+    max_messages = 15  # Max messages before challenge fails
+    challenge_failed = False
+    
     if player and "challenge_progress" in player:
         for i, cp in enumerate(player["challenge_progress"]):
             # Check for active challenges (status can be "active" or "in_progress")
@@ -1829,13 +1832,45 @@ async def chat_with_npc(request: NPCChatRequest, current_user: dict = Depends(ge
                         active_challenge = challenge
                         # Get current message count BEFORE incrementing
                         current_msgs = cp.get("messages_sent", 0) + 1  # +1 for this message
-                        # Increment message count in DB
-                        await db.players.update_one(
-                            {"user_id": current_user["_id"], "challenge_progress.challenge_id": cp["challenge_id"]},
-                            {"$inc": {"challenge_progress.$.messages_sent": 1}}
-                        )
-                        print(f"CHALLENGE DETECTED: {challenge['challenge_id']}, msgs={current_msgs}")
+                        
+                        # Check if max messages reached - fail the challenge
+                        if current_msgs >= max_messages:
+                            challenge_failed = True
+                            # Mark challenge as failed in DB
+                            await db.players.update_one(
+                                {"user_id": current_user["_id"], "challenge_progress.challenge_id": cp["challenge_id"]},
+                                {"$set": {"challenge_progress.$.status": "failed"}}
+                            )
+                            # Apply penalty
+                            penalty = challenge.get("penalty", {})
+                            if penalty:
+                                penalty_stats = penalty.get("stats", {})
+                                update_ops = {}
+                                for stat, value in penalty_stats.items():
+                                    update_ops[f"stats.{stat}"] = value
+                                if update_ops:
+                                    await db.players.update_one(
+                                        {"user_id": current_user["_id"]},
+                                        {"$inc": update_ops}
+                                    )
+                            print(f"CHALLENGE FAILED: {challenge['challenge_id']} after {current_msgs} messages")
+                        else:
+                            # Increment message count in DB
+                            await db.players.update_one(
+                                {"user_id": current_user["_id"], "challenge_progress.challenge_id": cp["challenge_id"]},
+                                {"$inc": {"challenge_progress.$.messages_sent": 1}}
+                            )
+                            print(f"CHALLENGE DETECTED: {challenge['challenge_id']}, msgs={current_msgs}/{max_messages}")
                         break
+    
+    # If challenge failed, return early with failure message
+    if challenge_failed:
+        return {
+            "response": "Écoute, j'ai été patient mais là je n'ai plus le temps. On en reparlera une autre fois, j'ai des chiffres urgents à traiter.",
+            "npc_id": request.npc_id,
+            "challenge_completed": False,
+            "challenge_failed": True
+        }
     
     # If there's an active challenge, add context for the NPC
     if active_challenge:

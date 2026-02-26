@@ -357,6 +357,30 @@ export default function GameScreen() {
     }
   }, [params.startInteractiveQuest, params.questData]);
 
+  // Continue interactive quest after returning from dialogue
+  useEffect(() => {
+    if (params.continueInteractiveQuest === 'true' && params.objectiveCompleted === '3') {
+      console.log('Continuing interactive quest after dialogue - objective 3 completed');
+      // Advance to objective 4 (leave the room)
+      setCurrentObjectiveIndex(3);
+      setShowQuestBubble(true);
+      
+      // Restore the active quest data from the player's current quest
+      const loadQuestData = async () => {
+        try {
+          const response = await api.get('/quests');
+          const quest = response.data.find((q: any) => q.quest_id === 'Q001_REUNION_TENDUE');
+          if (quest) {
+            setActiveQuestData(quest);
+          }
+        } catch (error) {
+          console.error('Error loading quest data:', error);
+        }
+      };
+      loadQuestData();
+    }
+  }, [params.continueInteractiveQuest, params.objectiveCompleted]);
+
   // Challenge detection - Check if a challenge should start when quests are completed
   useEffect(() => {
     const checkAndStartChallenge = async () => {

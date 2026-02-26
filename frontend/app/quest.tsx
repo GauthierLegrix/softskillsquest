@@ -166,7 +166,22 @@ export default function QuestScreen() {
     try {
       await startQuest(activeQuestId);
       setQuestStarted(true);
-      setQuestState('S1_INTRO');
+      
+      // Find the first dialogue state (skip TRIGGER states)
+      const stateMachine = currentQuest?.state_machine;
+      if (stateMachine?.states) {
+        const startState = stateMachine.states.find((s: any) => s.id === stateMachine.start_state);
+        if (startState?.type === 'TRIGGER' && startState.transitions?.[0]?.to) {
+          // If start state is TRIGGER, go to the next state
+          setQuestState(startState.transitions[0].to);
+        } else if (startState) {
+          setQuestState(startState.id);
+        } else {
+          setQuestState('S1_INTRO');
+        }
+      } else {
+        setQuestState('S1_INTRO');
+      }
     } catch (error: any) {
       console.error('Error starting quest:', error);
       const detail = error.response?.data?.detail || 'Erreur lors du démarrage de la quête';

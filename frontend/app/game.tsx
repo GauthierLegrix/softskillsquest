@@ -265,16 +265,18 @@ export default function GameScreen() {
     loadPlayer();
   }, []);
 
-  // Load career info for HUD
+  // Load career info for HUD - moved outside useEffect to be accessible
+  const loadCareerInfo = async () => {
+    try {
+      const response = await api.get('/career');
+      setCareerInfo(response.data);
+    } catch (error) {
+      console.log('Career info not available');
+    }
+  };
+
+  // Trigger career info load on player changes
   useEffect(() => {
-    const loadCareerInfo = async () => {
-      try {
-        const response = await api.get('/career');
-        setCareerInfo(response.data);
-      } catch (error) {
-        console.log('Career info not available');
-      }
-    };
     loadCareerInfo();
   }, [player?.xp, player?.level]);
 

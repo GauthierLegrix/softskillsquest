@@ -1063,6 +1063,7 @@ QUEST_004 = {
                     {
                         "id": "C_A_DEFENSIVE",
                         "label": "« Le retard vient d'un imprévu technique indépendant de notre volonté. »",
+                        "conditions": [],
                         "effects": [
                             {"type": "STAT_DELTA", "stat": "ANALYSE", "delta": 1},
                             {"type": "STAT_DELTA", "stat": "COMMUNICATION", "delta": -1},
@@ -1076,6 +1077,7 @@ QUEST_004 = {
                     {
                         "id": "C_B_EMPATHY_SOLUTION",
                         "label": "« Je comprends votre frustration. Voilà ce que nous mettons en place pour corriger la situation immédiatement. »",
+                        "conditions": [],
                         "effects": [
                             {"type": "STAT_DELTA", "stat": "COMMUNICATION", "delta": 2},
                             {"type": "STAT_DELTA", "stat": "RELATIONNEL", "delta": 2},

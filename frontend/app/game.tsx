@@ -415,17 +415,22 @@ export default function GameScreen() {
     return activeChallenge.target_npc_id === nearbyNPC.npc_id;
   }, [nearbyNPC, activeChallenge, challengeStatus]);
 
-  // Check if player is in target room
-  const currentRoom = useMemo(() => {
+  // Check if player is in target room - using state instead of useMemo for reactivity
+  const [currentRoom, setCurrentRoom] = useState<string | null>(null);
+  
+  useEffect(() => {
+    let foundRoom: string | null = null;
     for (const [roomId, zone] of Object.entries(ROOM_ZONES)) {
       if (playerPos.x >= zone.minX && playerPos.x <= zone.maxX &&
           playerPos.y >= zone.minY && playerPos.y <= zone.maxY) {
-        console.log(`Player in room: ${roomId} (pos: ${playerPos.x.toFixed(2)}, ${playerPos.y.toFixed(2)})`);
-        return roomId;
+        foundRoom = roomId;
+        break;
       }
     }
-    console.log(`Player not in any room (pos: ${playerPos.x.toFixed(2)}, ${playerPos.y.toFixed(2)})`);
-    return null;
+    if (foundRoom !== currentRoom) {
+      console.log(`Room changed: ${currentRoom} -> ${foundRoom} (player pos: ${playerPos.x.toFixed(2)}, ${playerPos.y.toFixed(2)})`);
+      setCurrentRoom(foundRoom);
+    }
   }, [playerPos.x, playerPos.y]);
 
   // Track if we already triggered the room-based action to avoid repeated triggers

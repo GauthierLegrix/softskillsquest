@@ -212,18 +212,17 @@ export default function QuestScreen() {
     router.replace('/quests');
   };
 
-  // Get current speaker NPC
-  const getCurrentSpeaker = () => {
+  // Get current speaker NPC for dialogue box
+  const getCurrentSpeakerName = () => {
     if (currentQuestState?.type === 'DIALOGUE_SCENE' && currentQuestState.dialogue) {
       const currentDialogue = currentQuestState.dialogue[questDialogueIndex];
       if (currentDialogue && currentDialogue.speaker !== 'PLAYER') {
-        return npcs.find(n => n.npc_id === currentDialogue.speaker);
+        const npc = npcs.find(n => n.npc_id === currentDialogue.speaker);
+        return npc?.name || 'NPC';
       }
     }
-    return null;
+    return 'NPC';
   };
-
-  const currentSpeaker = getCurrentSpeaker();
 
   if (isLoading && !currentQuest) {
     return (

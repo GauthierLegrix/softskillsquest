@@ -1000,14 +1000,286 @@ QUEST_003 = {
                     ],
                     "next_tip": "Astuce : Dans un conflit, évite de prendre parti publiquement. Cherche plutôt à déplacer la conversation ou à calmer les émotions."
                 },
-                "next_quest_id": "Q004_PRESENTATION_DIRECTION"
+                "next_quest_id": "Q004_CLIENT_FURIEUX"
+            }
+        ]
+    }
+}
+
+# Quest 4: Client furieux
+QUEST_004 = {
+    "quest_id": "Q004_CLIENT_FURIEUX",
+    "version": "1.0.0",
+    "title": "Client furieux",
+    "chapter": 1,
+    "summary": "Un client important est mécontent d'un retard. Ton manager te demande de l'appeler immédiatement pour gérer la situation.",
+    "quest_giver_npc_id": "NPC_LEA_COMMERCIAL",
+    "primary_npc_ids": ["NPC_LEA_COMMERCIAL", "NPC_SARAH_MANAGER"],
+    "location": {
+        "map_id": "NOVA_FLOOR_01",
+        "required_room_id": "open_space"
+    },
+    "availability": {
+        "requires_quests_completed": ["Q003_CONFLIT_EQUIPE"],
+        "requires_player_level_min": 2
+    },
+    "objectives": [
+        {"id": "OBJ_1", "type": "GO_TO", "target": "open_space", "text": "Rends-toi à ton poste."},
+        {"id": "OBJ_2", "type": "DIALOGUE", "target": "NPC_LEA_COMMERCIAL", "text": "Comprendre la situation client."},
+        {"id": "OBJ_3", "type": "CHOICE", "target": "CLIENT_CALL", "text": "Répondre au client."},
+        {"id": "OBJ_4", "type": "RESOLVE", "target": "SCENE_END", "text": "Clore l'appel."}
+    ],
+    "tags": ["client", "pressure", "communication", "reputation"],
+    "recommended_stats": {"COMMUNICATION": 6, "RESILIENCE": 5},
+    "state_machine": {
+        "start_state": "S0_BRIEF",
+        "states": [
+            {
+                "id": "S0_BRIEF",
+                "type": "DIALOGUE_SCENE",
+                "dialogue": [
+                    {"speaker": "NPC_LEA_COMMERCIAL", "text": "Le client est furieux. Il parle de rupture de contrat. Il faut l'appeler maintenant."},
+                    {"speaker": "NPC_SARAH_MANAGER", "text": "Tu prends l'appel. Montre-moi que tu sais gérer la pression."}
+                ],
+                "on_enter": [
+                    {"action": "SET_ACTIVE_OBJECTIVE", "params": {"objective_id": "OBJ_3"}},
+                    {"action": "STRESS_DELTA", "params": {"delta": 5}}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S1_CLIENT_CALL"}]
+            },
+            {
+                "id": "S1_CLIENT_CALL",
+                "type": "DIALOGUE_SCENE",
+                "dialogue": [
+                    {"speaker": "CLIENT", "text": "C'est inadmissible. Vous aviez promis vendredi. On a perdu du temps et de l'argent."}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S2_PLAYER_CHOICE"}]
+            },
+            {
+                "id": "S2_PLAYER_CHOICE",
+                "type": "CHOICE",
+                "prompt": "Comment réponds-tu au client ?",
+                "choices": [
+                    {
+                        "id": "C_A_DEFENSIVE",
+                        "label": "« Le retard vient d'un imprévu technique indépendant de notre volonté. »",
+                        "effects": [
+                            {"type": "STAT_DELTA", "stat": "ANALYSE", "delta": 1},
+                            {"type": "STAT_DELTA", "stat": "COMMUNICATION", "delta": -1},
+                            {"type": "REPUTATION_DELTA", "metric": "PUBLIC_IMAGE", "delta": -3},
+                            {"type": "STRESS_DELTA", "delta": 4},
+                            {"type": "RELATION_DELTA", "npc_id": "NPC_LEA_COMMERCIAL", "delta": -2}
+                        ],
+                        "next_state": "S3_OUTCOME_NEGATIVE",
+                        "feedback": "Se justifier d'emblée met le client sur la défensive."
+                    },
+                    {
+                        "id": "C_B_EMPATHY_SOLUTION",
+                        "label": "« Je comprends votre frustration. Voilà ce que nous mettons en place pour corriger la situation immédiatement. »",
+                        "effects": [
+                            {"type": "STAT_DELTA", "stat": "COMMUNICATION", "delta": 2},
+                            {"type": "STAT_DELTA", "stat": "RELATIONNEL", "delta": 2},
+                            {"type": "STAT_DELTA", "stat": "RESILIENCE", "delta": 1},
+                            {"type": "REPUTATION_DELTA", "metric": "PUBLIC_IMAGE", "delta": 3},
+                            {"type": "STRESS_DELTA", "delta": -3},
+                            {"type": "RELATION_DELTA", "npc_id": "NPC_LEA_COMMERCIAL", "delta": 3}
+                        ],
+                        "next_state": "S3_OUTCOME_POSITIVE",
+                        "feedback": "Reconnaître l'impact avant d'expliquer est une excellente approche."
+                    }
+                ]
+            },
+            {
+                "id": "S3_OUTCOME_NEGATIVE",
+                "type": "DIALOGUE_SCENE",
+                "dialogue": [
+                    {"speaker": "CLIENT", "text": "Je ne veux pas d'excuses. Je veux des résultats."},
+                    {"speaker": "NPC_SARAH_MANAGER", "text": "Tu aurais dû reconnaître l'impact avant de te justifier."}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S4_RESOLUTION"}]
+            },
+            {
+                "id": "S3_OUTCOME_POSITIVE",
+                "type": "DIALOGUE_SCENE",
+                "dialogue": [
+                    {"speaker": "CLIENT", "text": "Très bien. Tenez-moi informé avant 16h."},
+                    {"speaker": "NPC_SARAH_MANAGER", "text": "Bonne gestion. Tu as gardé le client."}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S4_RESOLUTION"}]
+            },
+            {
+                "id": "S4_RESOLUTION",
+                "type": "RESOLUTION",
+                "rewards": {
+                    "xp": 150,
+                    "badges": [
+                        {
+                            "badge_id": "BADGE_CLIENT_PRESSURE",
+                            "name": "Sous pression client",
+                            "description": "Tu as géré un client mécontent sous forte pression."
+                        }
+                    ]
+                },
+                "debrief": {
+                    "headline": "Gérer un client en colère",
+                    "skills_touched": [
+                        {"skill_id": "COMMUNICATION"},
+                        {"skill_id": "RELATIONNEL"},
+                        {"skill_id": "RESILIENCE"}
+                    ],
+                    "next_tip": "En situation de crise, commence par reconnaître l'impact avant d'expliquer."
+                },
+                "next_quest_id": "Q005_PRIORITES_CONFLICTUELLES"
+            }
+        ]
+    }
+}
+
+# Quest 5: Priorités conflictuelles
+QUEST_005 = {
+    "quest_id": "Q005_PRIORITES_CONFLICTUELLES",
+    "version": "1.0.0",
+    "title": "Priorités conflictuelles",
+    "chapter": 1,
+    "summary": "Deux responsables te demandent une tâche urgente en même temps. Tu dois arbitrer sans autorité formelle.",
+    "quest_giver_npc_id": "NPC_SARAH_MANAGER",
+    "primary_npc_ids": ["NPC_SARAH_MANAGER", "NPC_LEA_COMMERCIAL", "NPC_MARC_SENIOR"],
+    "location": {
+        "map_id": "NOVA_FLOOR_01",
+        "required_room_id": "open_space"
+    },
+    "availability": {
+        "requires_quests_completed": ["Q004_CLIENT_FURIEUX"],
+        "requires_player_level_min": 2
+    },
+    "objectives": [
+        {"id": "OBJ_1", "type": "EVENT", "target": "DOUBLE_REQUEST", "text": "Recevoir les deux demandes urgentes."},
+        {"id": "OBJ_2", "type": "CHOICE", "target": "PRIORITY_DECISION", "text": "Décider comment gérer les priorités."},
+        {"id": "OBJ_3", "type": "RESOLVE", "target": "SCENE_END", "text": "Assumer les conséquences."}
+    ],
+    "tags": ["priorisation", "pression", "influence", "organisation"],
+    "recommended_stats": {"ORGANISATION": 6, "COMMUNICATION": 6, "RESILIENCE": 5},
+    "state_machine": {
+        "start_state": "S0_DOUBLE_REQUEST",
+        "states": [
+            {
+                "id": "S0_DOUBLE_REQUEST",
+                "type": "DIALOGUE_SCENE",
+                "dialogue": [
+                    {"speaker": "NPC_LEA_COMMERCIAL", "text": "J'ai besoin du reporting client pour 14h. C'est critique."},
+                    {"speaker": "NPC_MARC_SENIOR", "text": "Non, priorité au dossier interne. Le comité commence à 15h."},
+                    {"speaker": "NPC_SARAH_MANAGER", "text": "Je compte sur toi pour gérer ça intelligemment."}
+                ],
+                "on_enter": [
+                    {"action": "SET_ACTIVE_OBJECTIVE", "params": {"objective_id": "OBJ_2"}},
+                    {"action": "STRESS_DELTA", "params": {"delta": 8}}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S1_CHOICE"}]
+            },
+            {
+                "id": "S1_CHOICE",
+                "type": "CHOICE",
+                "prompt": "Comment gères-tu la situation ?",
+                "choices": [
+                    {
+                        "id": "C_A_CHOOSE_ONE",
+                        "label": "Choisir une tâche et ignorer l'autre.",
+                        "effects": [
+                            {"type": "STAT_DELTA", "stat": "ORGANISATION", "delta": -1},
+                            {"type": "RELATION_DELTA", "npc_id": "NPC_LEA_COMMERCIAL", "delta": -5},
+                            {"type": "RELATION_DELTA", "npc_id": "NPC_MARC_SENIOR", "delta": -5},
+                            {"type": "REPUTATION_DELTA", "metric": "REPUTATION_INTERNAL", "delta": -3},
+                            {"type": "STRESS_DELTA", "delta": 6}
+                        ],
+                        "next_state": "S2_OUTCOME_NEGATIVE",
+                        "feedback": "Ignorer une demande crée des tensions inutiles."
+                    },
+                    {
+                        "id": "C_B_NEGOTIATE_ALIGNMENT",
+                        "label": "Réunir les deux et clarifier la vraie priorité ensemble.",
+                        "effects": [
+                            {"type": "STAT_DELTA", "stat": "COMMUNICATION", "delta": 2},
+                            {"type": "STAT_DELTA", "stat": "INFLUENCE", "delta": 2},
+                            {"type": "STAT_DELTA", "stat": "ORGANISATION", "delta": 1},
+                            {"type": "RELATION_DELTA", "npc_id": "NPC_LEA_COMMERCIAL", "delta": 2},
+                            {"type": "RELATION_DELTA", "npc_id": "NPC_MARC_SENIOR", "delta": 2},
+                            {"type": "REPUTATION_DELTA", "metric": "CREDIBILITY_MANAGERIAL", "delta": 2},
+                            {"type": "STRESS_DELTA", "delta": -3}
+                        ],
+                        "next_state": "S2_OUTCOME_POSITIVE",
+                        "feedback": "Réunir les décideurs permet de clarifier sans porter seul la responsabilité."
+                    },
+                    {
+                        "id": "C_C_SPLIT_STRATEGY",
+                        "label": "Découper le travail : livrer une version courte pour chacun.",
+                        "conditions": [{"type": "STAT_MIN", "stat": "ORGANISATION", "value": 5}],
+                        "effects": [
+                            {"type": "STAT_DELTA", "stat": "ORGANISATION", "delta": 2},
+                            {"type": "STAT_DELTA", "stat": "RESILIENCE", "delta": 1},
+                            {"type": "RELATION_DELTA", "npc_id": "NPC_LEA_COMMERCIAL", "delta": 1},
+                            {"type": "RELATION_DELTA", "npc_id": "NPC_MARC_SENIOR", "delta": 1},
+                            {"type": "REPUTATION_DELTA", "metric": "REPUTATION_INTERNAL", "delta": 1},
+                            {"type": "STRESS_DELTA", "delta": 2}
+                        ],
+                        "next_state": "S2_OUTCOME_NEUTRAL",
+                        "feedback": "Solution pragmatique mais qui manque d'arbitrage clair."
+                    }
+                ]
+            },
+            {
+                "id": "S2_OUTCOME_NEGATIVE",
+                "type": "DIALOGUE_SCENE",
+                "dialogue": [
+                    {"speaker": "NPC_SARAH_MANAGER", "text": "Ignorer une demande n'est jamais une bonne stratégie."}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S3_RESOLUTION"}]
+            },
+            {
+                "id": "S2_OUTCOME_POSITIVE",
+                "type": "DIALOGUE_SCENE",
+                "dialogue": [
+                    {"speaker": "NPC_SARAH_MANAGER", "text": "Bonne coordination. Tu as évité un conflit inutile."}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S3_RESOLUTION"}]
+            },
+            {
+                "id": "S2_OUTCOME_NEUTRAL",
+                "type": "DIALOGUE_SCENE",
+                "dialogue": [
+                    {"speaker": "NPC_MARC_SENIOR", "text": "C'est correct… mais ça manque d'arbitrage clair."}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S3_RESOLUTION"}]
+            },
+            {
+                "id": "S3_RESOLUTION",
+                "type": "RESOLUTION",
+                "rewards": {
+                    "xp": 180,
+                    "badges": [
+                        {
+                            "badge_id": "BADGE_PRIORISATION",
+                            "name": "Maître des priorités",
+                            "description": "Tu as géré des priorités contradictoires sous pression."
+                        }
+                    ]
+                },
+                "debrief": {
+                    "headline": "Gérer des priorités conflictuelles",
+                    "skills_touched": [
+                        {"skill_id": "ORGANISATION"},
+                        {"skill_id": "COMMUNICATION"},
+                        {"skill_id": "INFLUENCE"}
+                    ],
+                    "next_tip": "Quand deux urgences s'opposent, réunir les décideurs évite de porter seul la responsabilité."
+                },
+                "next_quest_id": "Q006_PRESENTATION_STRATEGIQUE"
             }
         ]
     }
 }
 
 # Populate ALL_QUESTS list
-ALL_QUESTS = [QUEST_001, QUEST_002, QUEST_003]
+ALL_QUESTS = [QUEST_001, QUEST_002, QUEST_003, QUEST_004, QUEST_005]
 
 # Helper to get quest by ID
 def get_quest_by_id(quest_id: str):

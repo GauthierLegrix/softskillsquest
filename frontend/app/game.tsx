@@ -658,25 +658,26 @@ export default function GameScreen() {
           <View style={styles.playerRing} />
         </View>
 
-        {/* Bottom info panel */}
-        {nearbyNPC && (
-          <View style={styles.bottomPanel}>
-            <Image
-              source={NPC_SPRITES[nearbyNPC.npc_id]}
-              style={styles.panelAvatar}
-              resizeMode="contain"
-            />
-            <View style={styles.panelInfo}>
-              <Text style={styles.panelName}>{nearbyNPC.name}</Text>
-              <Text style={styles.panelRole}>{nearbyNPC.role}</Text>
+        {/* NPC interaction bubble - appears above NPC */}
+        {nearbyNPC && !editorMode && (
+          <View style={[
+            styles.npcBubble,
+            {
+              left: (displayPositions[nearbyNPC.npc_id]?.x || 0.5) * MAP_WIDTH - 70,
+              top: MAP_TOP + (displayPositions[nearbyNPC.npc_id]?.y || 0.5) * MAP_HEIGHT - 75,
+            }
+          ]}>
+            <View style={styles.npcBubbleContent}>
+              <Text style={styles.npcBubbleName}>{nearbyNPC.name.split(' ')[0]}</Text>
+              <TouchableOpacity 
+                style={styles.npcBubbleButton}
+                onPress={() => handleStartChat(nearbyNPC)}
+              >
+                <Ionicons name="chatbubbles" size={16} color={COLORS.white} />
+                <Text style={styles.npcBubbleButtonText}>Discuter</Text>
+              </TouchableOpacity>
             </View>
-            <TouchableOpacity 
-              style={styles.chatButton}
-              onPress={() => handleStartChat(nearbyNPC)}
-            >
-              <Ionicons name="chatbubbles" size={20} color={COLORS.background} />
-              <Text style={styles.chatButtonText}>Discuter</Text>
-            </TouchableOpacity>
+            <View style={styles.npcBubbleTail} />
           </View>
         )}
 

@@ -127,14 +127,6 @@ export default function QuestScreen() {
     };
     init();
   }, [activeQuestId]);
-  
-  // Set interactive mode from URL params on initial mount
-  useEffect(() => {
-    if (fromInteractive === 'true') {
-      console.log('Setting interactive mode to true from URL params');
-      setIsInteractiveMode(true);
-    }
-  }, [fromInteractive]);
 
   // Auto-start if quest is already in progress or coming from interactive mode
   useEffect(() => {
@@ -147,7 +139,7 @@ export default function QuestScreen() {
         setQuestStarted(true);
         
         // If coming from interactive mode, use the provided startState
-        if ((fromInteractive === 'true' || isInteractiveMode) && startState) {
+        if (isInteractiveMode && startState) {
           console.log('Coming from interactive mode, forcing state:', startState);
           // Small delay to ensure quest is fully loaded
           setTimeout(() => {

@@ -327,12 +327,18 @@ export default function GameScreen() {
 
   // Get current active quest info for quest bubble
   const currentQuestInfo = useMemo(() => {
-    // Define quest info with associated NPCs
-    const questsInfo: Record<string, { title: string; instruction: string; targetNpcs: string[] }> = {
+    // Define quest info with associated NPCs and target rooms
+    const questsInfo: Record<string, { 
+      title: string; 
+      instruction: string; 
+      targetNpcs: string[];
+      targetRoom?: string; // If quest objective is to go to a room
+    }> = {
       'Q001_REUNION_TENDUE': {
         title: 'Réunion tendue',
         instruction: 'Rejoins la salle de réunion et écoute Sarah',
-        targetNpcs: ['NPC_SARAH_MANAGER']
+        targetNpcs: ['NPC_SARAH_MANAGER'],
+        targetRoom: 'salle_reunion' // First objective is to go to the meeting room
       },
       'Q002_DEADLINE_IMPOSSIBLE': {
         title: 'Deadline impossible',
@@ -357,6 +363,7 @@ export default function GameScreen() {
         title: questInfo.title,
         instruction: questInfo.instruction,
         targetNpcs: questInfo.targetNpcs,
+        targetRoom: questInfo.targetRoom,
         status: 'in_progress'
       };
     }
@@ -376,6 +383,7 @@ export default function GameScreen() {
           title: questInfo.title,
           instruction: 'Appuie sur Quêtes pour commencer !',
           targetNpcs: questInfo.targetNpcs,
+          targetRoom: questInfo.targetRoom,
           status: 'available'
         };
       }

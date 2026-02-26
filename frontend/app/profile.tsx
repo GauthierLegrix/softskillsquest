@@ -727,49 +727,12 @@ export default function ProfileScreen() {
           </View>
         )}
 
-        {/* Settings Button */}
-        <TouchableOpacity style={styles.settingsButton} onPress={() => router.push('/settings')}>
-          <Ionicons name="settings-outline" size={22} color={COLORS.dark} />
-          <Text style={styles.settingsText}>Mes paramètres</Text>
-        </TouchableOpacity>
-
         {/* Logout Button */}
         <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
           <Ionicons name="log-out-outline" size={22} color={COLORS.error} />
           <Text style={styles.logoutText}>Déconnexion</Text>
         </TouchableOpacity>
       </ScrollView>
-
-      {/* Avatar Change Modal */}
-      <Modal
-        visible={showAvatarModal}
-        transparent={true}
-        animationType="slide"
-        onRequestClose={() => setShowAvatarModal(false)}
-      >
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalContent}>
-            <Text style={styles.modalTitle}>Changer ton avatar</Text>
-            
-            <TouchableOpacity style={styles.modalOption} onPress={takePhoto}>
-              <Ionicons name="camera" size={28} color={COLORS.primary} />
-              <Text style={styles.modalOptionText}>Prendre une photo</Text>
-            </TouchableOpacity>
-            
-            <TouchableOpacity style={styles.modalOption} onPress={pickImageFromGallery}>
-              <Ionicons name="images" size={28} color={COLORS.info} />
-              <Text style={styles.modalOptionText}>Choisir dans la galerie</Text>
-            </TouchableOpacity>
-            
-            <TouchableOpacity 
-              style={styles.modalCancel} 
-              onPress={() => setShowAvatarModal(false)}
-            >
-              <Text style={styles.modalCancelText}>Annuler</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </Modal>
 
       {/* Badge Details Modal */}
       <Modal

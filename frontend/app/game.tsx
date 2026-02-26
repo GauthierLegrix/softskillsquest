@@ -419,9 +419,11 @@ export default function GameScreen() {
     for (const [roomId, zone] of Object.entries(ROOM_ZONES)) {
       if (playerPos.x >= zone.minX && playerPos.x <= zone.maxX &&
           playerPos.y >= zone.minY && playerPos.y <= zone.maxY) {
+        console.log(`Player in room: ${roomId} (pos: ${playerPos.x.toFixed(2)}, ${playerPos.y.toFixed(2)})`);
         return roomId;
       }
     }
+    console.log(`Player not in any room (pos: ${playerPos.x.toFixed(2)}, ${playerPos.y.toFixed(2)})`);
     return null;
   }, [playerPos.x, playerPos.y]);
 

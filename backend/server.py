@@ -107,6 +107,81 @@ class ChallengeProgress(BaseModel):
     completed_at: Optional[datetime] = None
     messages_sent: int = 0  # For conversation challenges
 
+# Career System Models
+class CareerLevel(BaseModel):
+    level_id: str  # COLLABORATEUR, CHEF_PROJET, REFERENT, MANAGER, RESP_DEPT, DIRECTOR, CEO
+    title: str
+    key_skills: List[str]  # 3 main skills for this role
+    objectives: List[str]
+    unlocked_at: Optional[datetime] = None
+
+CAREER_LEVELS = {
+    "COLLABORATEUR": {
+        "order": 1,
+        "title": "Collaborateur",
+        "key_skills": ["communication", "resilience", "organisation"],
+        "objectives": ["Comprendre la culture", "Gagner la confiance", "Faire ses preuves"],
+        "next_level": "CHEF_PROJET",
+        "promotion_weights": None,  # Starting level
+    },
+    "CHEF_PROJET": {
+        "order": 2,
+        "title": "Chef de projet",
+        "key_skills": ["organisation", "influence", "communication"],
+        "objectives": ["Livrer des projets", "Coordonner sans imposer", "Gérer plusieurs parties prenantes"],
+        "next_level": "REFERENT",
+        "promotion_weights": {
+            "xp": 0.20,
+            "reputation": 0.25,
+            "credibility": 0.0,  # Not used for this level
+            "skills": 0.25,
+            "relationships": 0.20,
+            "stress_penalty": 0.10,
+            "threshold": 65
+        },
+    },
+    "REFERENT": {
+        "order": 3,
+        "title": "Lead / Référent",
+        "key_skills": ["influence", "analyse", "leadership"],
+        "objectives": ["Devenir expert technique", "Guider les juniors", "Innover"],
+        "next_level": "MANAGER",
+        "promotion_weights": None,  # To be defined later
+    },
+    "MANAGER": {
+        "order": 4,
+        "title": "Manager",
+        "key_skills": ["leadership", "relationnel", "communication"],
+        "objectives": ["Gérer une équipe", "Développer les talents", "Atteindre les objectifs"],
+        "next_level": "RESP_DEPT",
+        "promotion_weights": None,
+    },
+    "RESP_DEPT": {
+        "order": 5,
+        "title": "Responsable de département",
+        "key_skills": ["organisation", "leadership", "influence"],
+        "objectives": ["Piloter un département", "Définir la stratégie", "Gérer les budgets"],
+        "next_level": "DIRECTOR",
+        "promotion_weights": None,
+    },
+    "DIRECTOR": {
+        "order": 6,
+        "title": "Director",
+        "key_skills": ["analyse", "leadership", "resilience"],
+        "objectives": ["Vision stratégique", "Transformation", "Relations C-level"],
+        "next_level": "CEO",
+        "promotion_weights": None,
+    },
+    "CEO": {
+        "order": 7,
+        "title": "CEO",
+        "key_skills": ["leadership", "influence", "communication"],
+        "objectives": ["Diriger l'entreprise", "Inspirer", "Prendre les grandes décisions"],
+        "next_level": None,
+        "promotion_weights": None,
+    },
+}
+
 class PlayerCreate(BaseModel):
     avatar_name: str
 

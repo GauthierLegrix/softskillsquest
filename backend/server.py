@@ -1912,6 +1912,10 @@ CONTEXTE ACTUEL:
 - C'est un jour de travail normal chez NOVA Corp
 - Tu es occupé mais disponible pour une conversation brève{challenge_context}"""
 
+    # Debug log the challenge context
+    if active_challenge:
+        print(f"CHALLENGE CONTEXT: min_msgs={min_messages}, current={current_msgs}, context_len={len(challenge_context)}")
+
     try:
         # Get OpenAI API key
         openai_key = os.environ.get("OPENAI_API_KEY")

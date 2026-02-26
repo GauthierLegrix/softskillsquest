@@ -338,16 +338,17 @@ export default function ProfileScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         {/* Hero Section - Compact */}
         <View style={styles.heroSection}>
-          <TouchableOpacity onPress={() => setShowAvatarModal(true)} style={styles.avatarContainer}>
-            {avatarUri ? (
-              <Image source={{ uri: avatarUri }} style={styles.avatarImage} />
+          <View style={styles.avatarContainer}>
+            {player?.selected_avatar && PLAYER_AVATARS.find(a => a.id === player.selected_avatar) ? (
+              <Image 
+                source={PLAYER_AVATARS.find(a => a.id === player.selected_avatar)?.source} 
+                style={styles.avatarImage} 
+                resizeMode="contain"
+              />
             ) : (
               <TopDownAvatar color={COLORS.primary} size={70} isPlayer />
             )}
-            <View style={styles.avatarEditBadge}>
-              <Ionicons name="camera" size={12} color={COLORS.background} />
-            </View>
-          </TouchableOpacity>
+          </View>
           <View style={styles.heroInfo}>
             <Text style={styles.playerName}>{player.avatar_name}</Text>
             {careerInfo && (
@@ -372,6 +373,65 @@ export default function ProfileScreen() {
               </View>
             </View>
           </View>
+        </View>
+
+        {/* Avatar Selection Section */}
+        <View style={styles.avatarSelectionCard}>
+          <View style={styles.avatarSelectionHeader}>
+            <Ionicons name="person-circle" size={18} color={COLORS.primary} />
+            <Text style={styles.avatarSelectionTitle}>Choisis ton avatar</Text>
+          </View>
+          
+          <FlatList
+            ref={flatListRef}
+            data={PLAYER_AVATARS}
+            renderItem={renderAvatarItem}
+            keyExtractor={(item) => item.id}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            snapToInterval={AVATAR_SIZE + AVATAR_SPACING}
+            decelerationRate="fast"
+            contentContainerStyle={styles.avatarList}
+            onMomentumScrollEnd={handleAvatarScroll}
+            initialScrollIndex={currentAvatarIndex >= 0 ? currentAvatarIndex : 0}
+            getItemLayout={(data, index) => ({
+              length: AVATAR_SIZE + AVATAR_SPACING,
+              offset: (AVATAR_SIZE + AVATAR_SPACING) * index,
+              index,
+            })}
+          />
+          
+          {/* Dots indicator */}
+          <View style={styles.dotsContainer}>
+            {PLAYER_AVATARS.map((_, index) => (
+              <TouchableOpacity
+                key={index}
+                onPress={() => scrollToAvatar(index)}
+                style={[
+                  styles.dot,
+                  index === selectedAvatarIndex && styles.dotActive,
+                ]}
+              />
+            ))}
+          </View>
+
+          {/* Save Avatar Button */}
+          {PLAYER_AVATARS[selectedAvatarIndex]?.id !== player?.selected_avatar && (
+            <TouchableOpacity
+              style={styles.saveAvatarButton}
+              onPress={handleSaveAvatar}
+              disabled={isSavingAvatar}
+            >
+              {isSavingAvatar ? (
+                <ActivityIndicator color={COLORS.dark} size="small" />
+              ) : (
+                <>
+                  <Ionicons name="checkmark" size={18} color={COLORS.dark} />
+                  <Text style={styles.saveAvatarButtonText}>Confirmer</Text>
+                </>
+              )}
+            </TouchableOpacity>
+          )}
         </View>
 
         {/* KEY SKILLS - PROMINENT SECTION WITH ANIMATIONS */}

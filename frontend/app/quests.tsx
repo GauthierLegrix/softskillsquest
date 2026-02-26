@@ -119,10 +119,27 @@ export default function QuestsListScreen() {
       }
     }
     
-    router.push({
-      pathname: '/quest',
-      params: { questId: quest.quest_id }
-    });
+    // Check if quest has interactive objectives (new system)
+    const hasInteractiveObjectives = quest.objectives?.some(
+      (obj: any) => ['GO_TO_ZONE', 'INTERACT_MARKER', 'DIALOGUE_CHOICE', 'LEAVE_ZONE'].includes(obj.type)
+    );
+    
+    if (hasInteractiveObjectives) {
+      // Navigate to game screen with quest data for interactive mode
+      router.push({
+        pathname: '/game',
+        params: { 
+          startInteractiveQuest: quest.quest_id,
+          questData: JSON.stringify(quest)
+        }
+      });
+    } else {
+      // Use old chat-based quest system
+      router.push({
+        pathname: '/quest',
+        params: { questId: quest.quest_id }
+      });
+    }
   };
 
   if (isLoading) {

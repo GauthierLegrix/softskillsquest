@@ -303,158 +303,118 @@ export default function ProfileScreen() {
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
-        {/* Player Card */}
-        <View style={styles.playerCard}>
+        {/* Hero Card - Avatar + Career Title */}
+        <View style={styles.heroCard}>
           <TouchableOpacity onPress={() => setShowAvatarModal(true)} style={styles.avatarContainer}>
             {avatarUri ? (
               <Image source={{ uri: avatarUri }} style={styles.avatarImage} />
             ) : (
-              <TopDownAvatar color={COLORS.primary} size={80} isPlayer />
+              <TopDownAvatar color={COLORS.primary} size={90} isPlayer />
             )}
             <View style={styles.avatarEditBadge}>
-              <Ionicons name="camera" size={16} color={COLORS.background} />
+              <Ionicons name="camera" size={14} color={COLORS.background} />
             </View>
           </TouchableOpacity>
-          <View style={styles.playerInfo}>
-            <Text style={styles.playerName}>{player.avatar_name}</Text>
-            <Text style={styles.playerLevel}>Niveau {player.level}</Text>
-            <View style={styles.xpContainer}>
-              <StatsBar
-                label="XP"
-                value={player.xp}
-                maxValue={player.xp_to_next_level}
-                color={COLORS.primary}
-              />
+          <Text style={styles.playerName}>{player.avatar_name}</Text>
+          {careerInfo && (
+            <View style={styles.careerBadge}>
+              <Ionicons name="briefcase" size={14} color={COLORS.dark} />
+              <Text style={styles.careerBadgeText}>{careerInfo.current_level.title}</Text>
             </View>
+          )}
+          <Text style={styles.levelText}>Niveau {player.level}</Text>
+        </View>
+
+        {/* 3 Key Skills - PROMINENT */}
+        {careerInfo && (
+          <View style={styles.keySkillsSection}>
+            <Text style={styles.keySkillsTitle}>Compétences clés</Text>
+            <View style={styles.keySkillsGrid}>
+              {careerInfo.current_level.key_skills.map((skill: string) => {
+                const skillValue = player.stats[skill] || 0;
+                const skillColor = statColors[skill] || COLORS.primary;
+                return (
+                  <View key={skill} style={styles.keySkillCard}>
+                    <View style={[styles.keySkillIconBg, { backgroundColor: `${skillColor}20` }]}>
+                      <Ionicons 
+                        name={statIcons[skill] || 'star'} 
+                        size={24} 
+                        color={skillColor} 
+                      />
+                    </View>
+                    <Text style={styles.keySkillName}>
+                      {skill.charAt(0).toUpperCase() + skill.slice(1)}
+                    </Text>
+                    <Text style={[styles.keySkillValue, { color: skillColor }]}>{skillValue}</Text>
+                    <View style={styles.keySkillBarBg}>
+                      <View 
+                        style={[
+                          styles.keySkillBarFill, 
+                          { width: `${skillValue}%`, backgroundColor: skillColor }
+                        ]} 
+                      />
+                    </View>
+                  </View>
+                );
+              })}
+            </View>
+          </View>
+        )}
+
+        {/* Stress Meter - Compact */}
+        <View style={styles.stressCard}>
+          <View style={styles.stressHeader}>
+            <Ionicons name="pulse" size={20} color={player.stress > 70 ? COLORS.error : player.stress > 40 ? COLORS.warning : COLORS.success} />
+            <Text style={styles.stressLabel}>Stress</Text>
+            <Text style={[
+              styles.stressValue,
+              { color: player.stress > 70 ? COLORS.error : player.stress > 40 ? COLORS.warning : COLORS.success }
+            ]}>{player.stress}%</Text>
+          </View>
+          <View style={styles.stressBarBg}>
+            <View 
+              style={[
+                styles.stressBarFill, 
+                { 
+                  width: `${player.stress}%`, 
+                  backgroundColor: player.stress > 70 ? COLORS.error : player.stress > 40 ? COLORS.warning : COLORS.success 
+                }
+              ]} 
+            />
           </View>
         </View>
 
-        {/* Career Section */}
-        {careerInfo && (
-          <View style={styles.careerSection}>
-            <View style={styles.careerHeader}>
-              <View style={styles.careerTitleRow}>
-                <Ionicons name="briefcase" size={24} color={COLORS.primary} />
-                <View style={styles.careerTitleText}>
-                  <Text style={styles.careerTitle}>{careerInfo.current_level.title}</Text>
-                  <Text style={styles.careerSubtitle}>
-                    {careerInfo.current_level.order} / {careerInfo.all_levels.length}
-                  </Text>
-                </View>
-              </View>
+        {/* Career Progression - Compact */}
+        {careerInfo && careerInfo.promotion && careerInfo.next_level && (
+          <View style={styles.progressionCard}>
+            <View style={styles.progressionHeader}>
+              <Text style={styles.progressionTitle}>Progression</Text>
+              <Text style={styles.progressionNextLevel}>→ {careerInfo.next_level.title}</Text>
             </View>
-            
-            {/* Key Skills for Current Role */}
-            <View style={styles.careerSkills}>
-              <Text style={styles.careerSkillsLabel}>Compétences clés :</Text>
-              <View style={styles.careerSkillsRow}>
-                {careerInfo.current_level.key_skills.map((skill: string, index: number) => (
-                  <View key={skill} style={styles.careerSkillBadge}>
-                    <Ionicons 
-                      name={statIcons[skill] || 'star'} 
-                      size={14} 
-                      color={statColors[skill] || COLORS.primary} 
-                    />
-                    <Text style={styles.careerSkillText}>
-                      {skill.charAt(0).toUpperCase() + skill.slice(1)}
-                    </Text>
-                  </View>
-                ))}
-              </View>
+            <View style={styles.progressionBarBg}>
+              <View 
+                style={[
+                  styles.progressionBarFill, 
+                  { 
+                    width: `${Math.min(100, (careerInfo.promotion.score / careerInfo.promotion.threshold) * 100)}%`,
+                    backgroundColor: careerInfo.promotion.eligible ? COLORS.success : COLORS.primary
+                  }
+                ]} 
+              />
             </View>
-
-            {/* Objectives */}
-            <View style={styles.careerObjectives}>
-              <Text style={styles.careerObjectivesLabel}>Objectifs :</Text>
-              {careerInfo.current_level.objectives.map((obj: string, index: number) => (
-                <View key={index} style={styles.careerObjectiveItem}>
-                  <Ionicons name="checkmark-circle-outline" size={16} color={COLORS.textSecondary} />
-                  <Text style={styles.careerObjectiveText}>{obj}</Text>
-                </View>
-              ))}
-            </View>
-
-            {/* Promotion Progress */}
-            {careerInfo.promotion && careerInfo.next_level && (
-              <View style={styles.promotionSection}>
-                <Text style={styles.promotionTitle}>
-                  Progression vers {careerInfo.next_level.title}
-                </Text>
-                <View style={styles.promotionBarContainer}>
-                  <View style={styles.promotionBarBg}>
-                    <View 
-                      style={[
-                        styles.promotionBarFill, 
-                        { 
-                          width: `${Math.min(100, (careerInfo.promotion.score / careerInfo.promotion.threshold) * 100)}%`,
-                          backgroundColor: careerInfo.promotion.eligible ? COLORS.success : COLORS.primary
-                        }
-                      ]} 
-                    />
-                  </View>
-                  <Text style={styles.promotionScoreText}>
-                    {careerInfo.promotion.score.toFixed(0)} / {careerInfo.promotion.threshold}
-                  </Text>
-                </View>
-                
-                {/* Conditions */}
-                <View style={styles.promotionConditions}>
-                  {Object.entries(careerInfo.promotion.conditions).map(([key, met]: [string, any]) => (
-                    <View key={key} style={styles.conditionItem}>
-                      <Ionicons 
-                        name={met ? 'checkmark-circle' : 'close-circle'} 
-                        size={16} 
-                        color={met ? COLORS.success : COLORS.error} 
-                      />
-                      <Text style={[styles.conditionText, met && styles.conditionMet]}>
-                        {key === 'min_quests' && 'Quêtes complétées'}
-                        {key === 'no_severe_conflicts' && 'Pas de conflits majeurs'}
-                        {key === 'skills_threshold' && 'Compétences suffisantes'}
-                      </Text>
-                    </View>
-                  ))}
-                </View>
-
-                {careerInfo.promotion.eligible && (
-                  <TouchableOpacity style={styles.promotionButton} onPress={checkPromotion}>
-                    <Ionicons name="trending-up" size={20} color={COLORS.dark} />
-                    <Text style={styles.promotionButtonText}>Demander une promotion</Text>
-                  </TouchableOpacity>
-                )}
-              </View>
+            <Text style={styles.progressionScore}>
+              {careerInfo.promotion.score.toFixed(0)} / {careerInfo.promotion.threshold} points
+            </Text>
+            {careerInfo.promotion.eligible && (
+              <TouchableOpacity style={styles.promotionBtn} onPress={checkPromotion}>
+                <Ionicons name="trending-up" size={18} color={COLORS.dark} />
+                <Text style={styles.promotionBtnText}>Promotion disponible !</Text>
+              </TouchableOpacity>
             )}
           </View>
         )}
 
-        {/* Stress & Reputation */}
-        <View style={styles.metricsRow}>
-          <View style={styles.metricCard}>
-            <StressMeter value={player.stress} />
-          </View>
-        </View>
-
-        <View style={styles.reputationSection}>
-          <Text style={styles.sectionTitle}>Réputation</Text>
-          <View style={styles.reputationGrid}>
-            <View style={styles.repItem}>
-              <Ionicons name="business" size={20} color="#2196F3" />
-              <Text style={styles.repLabel}>Interne</Text>
-              <Text style={styles.repValue}>{player.reputation.reputation_internal}</Text>
-            </View>
-            <View style={styles.repItem}>
-              <Ionicons name="briefcase" size={20} color="#FF9800" />
-              <Text style={styles.repLabel}>Managériale</Text>
-              <Text style={styles.repValue}>{player.reputation.credibility_managerial}</Text>
-            </View>
-            <View style={styles.repItem}>
-              <Ionicons name="heart" size={20} color="#E91E63" />
-              <Text style={styles.repLabel}>Sociale</Text>
-              <Text style={styles.repValue}>{player.reputation.trust_social}</Text>
-            </View>
-          </View>
-        </View>
-
-        {/* Tabs */}
+        {/* Tabs - Stats / Relations / Inventaire */}
         <View style={styles.tabs}>
           <TouchableOpacity
             style={[styles.tab, activeTab === 'stats' && styles.tabActive]}

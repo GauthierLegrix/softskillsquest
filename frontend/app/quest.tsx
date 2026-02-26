@@ -440,7 +440,7 @@ export default function QuestScreen() {
                 <Text style={styles.dialogueSpeaker}>
                   {currentQuestState.dialogue[questDialogueIndex]?.speaker === 'PLAYER'
                     ? player?.avatar_name || 'Vous'
-                    : currentSpeaker?.name || 'NPC'}
+                    : getCurrentSpeakerName()}
                 </Text>
               </View>
               <Text style={styles.dialogueText}>

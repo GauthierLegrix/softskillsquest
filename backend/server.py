@@ -1735,9 +1735,12 @@ async def complete_challenge(challenge_id: str, current_user: dict = Depends(get
     xp_gain = rewards.get("xp", 0)
     stats_gain = rewards.get("stats", {})
     
+    # PROGRESSION MECHANIC: +5 promotion points for successful challenge
+    promotion_points_gain = 5
+    
     # Build update
     update = {
-        "$inc": {"xp": xp_gain},
+        "$inc": {"xp": xp_gain, "promotion_score": promotion_points_gain},
         "$set": {}
     }
     
@@ -1764,10 +1767,13 @@ async def complete_challenge(challenge_id: str, current_user: dict = Depends(get
     
     await db.players.update_one({"user_id": current_user["_id"]}, update)
     
+    logger.info(f"Challenge completed: {challenge_id}, +{promotion_points_gain} promotion points")
+    
     return {
         "message": "Défi réussi !",
         "xp_gained": xp_gain,
-        "stats_gained": stats_gain
+        "stats_gained": stats_gain,
+        "promotion_points_gained": promotion_points_gain
     }
 
 @api_router.post("/challenges/{challenge_id}/fail")

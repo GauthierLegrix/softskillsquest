@@ -1405,7 +1405,10 @@ export default function GameScreen() {
                   style={styles.npcBubbleButtonQuest}
                   onPress={() => {
                     setHideNpcBubble(true);
-                    if (currentQuestInfo.status === 'in_progress') {
+                    // If interactive quest is active, show objective tracker instead
+                    if (activeQuestData) {
+                      setShowObjectiveTracker(true);
+                    } else if (currentQuestInfo.status === 'in_progress') {
                       router.push(`/quest?questId=${currentQuestInfo.questId}`);
                     } else {
                       router.push('/quests');

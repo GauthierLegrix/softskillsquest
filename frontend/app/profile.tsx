@@ -409,13 +409,13 @@ export default function ProfileScreen() {
               <Text style={styles.quickStatLabel}>Réputation</Text>
             </View>
             <Text style={[styles.quickStatValue, { color: COLORS.info }]}>
-              {player.reputation?.interne || 0}
+              {player.reputation?.reputation_internal || 0}
             </Text>
             <View style={styles.quickStatBarBg}>
               <View 
                 style={[
                   styles.quickStatBarFill, 
-                  { width: `${Math.min(100, player.reputation?.interne || 0)}%`, backgroundColor: COLORS.info }
+                  { width: `${Math.min(100, player.reputation?.reputation_internal || 0)}%`, backgroundColor: COLORS.info }
                 ]} 
               />
             </View>

@@ -93,6 +93,9 @@ export default function QuestScreen() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [chatHistory, setChatHistory] = useState<ChatMessage[]>([]);
   
+  // Track interactive mode in local state (more reliable than URL params)
+  const [isInteractiveMode, setIsInteractiveMode] = useState(false);
+  
   // Check if quest is already completed
   const questProgress = player?.quest_progress?.find(qp => qp.quest_id === activeQuestId);
   const isQuestCompleted = questProgress?.status === 'completed';

@@ -66,9 +66,10 @@ const PLAYER_AVATARS: Record<string, any> = {
 
 // NPC positions per quest (relative 0-1)
 // Legend: 1=CEO Thomas, 2=Emma, 3=Lucas, 4=Hugo, 5=Amina, 6=Sofia, 7=Sarah, 8=Marc, 9=Léa, 10=Clara, 11=Antoine, 12=Julien
+// Positions are used AFTER the quest is completed
 const NPC_POSITIONS_BY_QUEST: Record<string, Record<string, { x: number; y: number; room: string }>> = {
-  // Par défaut / Quest 1 - Réunion tendue
-  'Q001_REUNION_TENDUE': {
+  // Par défaut - Aucune quête faite
+  'DEFAULT': {
     'NPC_THOMAS_CEO': { x: 0.74, y: 0.67, room: 'Bureau' },
     'NPC_EMMA_BIENETRE': { x: 0.52, y: 0.41, room: 'Couloir' },
     'NPC_LUCAS_DISCRET': { x: 0.15, y: 0.26, room: 'Open Space' },
@@ -82,8 +83,8 @@ const NPC_POSITIONS_BY_QUEST: Record<string, Record<string, { x: number; y: numb
     'NPC_ANTOINE_FINANCE': { x: 0.82, y: 0.67, room: 'Bureau' },
     'NPC_JULIEN_JUNIOR': { x: 0.28, y: 0.39, room: 'Open Space' },
   },
-  // Après Quest 1 - Deadline impossible
-  'Q002_DEADLINE_IMPOSSIBLE': {
+  // Après Quest 1 - Réunion tendue faite
+  'Q001_REUNION_TENDUE': {
     'NPC_THOMAS_CEO': { x: 0.88, y: 0.66, room: 'Bureau' },
     'NPC_EMMA_BIENETRE': { x: 0.37, y: 0.68, room: 'Salle de Repos' },
     'NPC_LUCAS_DISCRET': { x: 0.21, y: 0.59, room: 'Salle de Repos' },
@@ -97,8 +98,8 @@ const NPC_POSITIONS_BY_QUEST: Record<string, Record<string, { x: number; y: numb
     'NPC_ANTOINE_FINANCE': { x: 0.82, y: 0.67, room: 'Bureau' },
     'NPC_JULIEN_JUNIOR': { x: 0.22, y: 0.64, room: 'Salle de Repos' },
   },
-  // Après Quest 2 - Conflit équipe
-  'Q003_CONFLIT_EQUIPE': {
+  // Après Quest 2 - Deadline impossible faite
+  'Q002_DEADLINE_IMPOSSIBLE': {
     'NPC_THOMAS_CEO': { x: 0.12, y: 0.65, room: 'Salle de Repos' },
     'NPC_EMMA_BIENETRE': { x: 0.23, y: 0.63, room: 'Salle de Repos' },
     'NPC_LUCAS_DISCRET': { x: 0.15, y: 0.26, room: 'Open Space' },
@@ -111,6 +112,21 @@ const NPC_POSITIONS_BY_QUEST: Record<string, Record<string, { x: number; y: numb
     'NPC_CLARA_COMM': { x: 0.68, y: 0.41, room: 'Salle de Réunion' },
     'NPC_ANTOINE_FINANCE': { x: 0.82, y: 0.67, room: 'Bureau' },
     'NPC_JULIEN_JUNIOR': { x: 0.68, y: 0.46, room: 'Salle de Réunion' },
+  },
+  // Après Quest 3 - Conflit équipe faite
+  'Q003_CONFLIT_EQUIPE': {
+    'NPC_THOMAS_CEO': { x: 0.77, y: 0.38, room: 'Salle de Réunion' },
+    'NPC_EMMA_BIENETRE': { x: 0.67, y: 0.47, room: 'Salle de Réunion' },
+    'NPC_LUCAS_DISCRET': { x: 0.67, y: 0.50, room: 'Salle de Réunion' },
+    'NPC_HUGO_IT': { x: 0.87, y: 0.44, room: 'Salle de Réunion' },
+    'NPC_AMINA_RH': { x: 0.88, y: 0.47, room: 'Salle de Réunion' },
+    'NPC_SOFIA_CONSULTANT': { x: 0.88, y: 0.55, room: 'Salle de Réunion' },
+    'NPC_SARAH_MANAGER': { x: 0.78, y: 0.57, room: 'Salle de Réunion' },
+    'NPC_MARC_SENIOR': { x: 0.68, y: 0.44, room: 'Salle de Réunion' },
+    'NPC_LEA_COMMERCIAL': { x: 0.68, y: 0.41, room: 'Salle de Réunion' },
+    'NPC_CLARA_COMM': { x: 0.88, y: 0.40, room: 'Salle de Réunion' },
+    'NPC_ANTOINE_FINANCE': { x: 0.67, y: 0.54, room: 'Salle de Réunion' },
+    'NPC_JULIEN_JUNIOR': { x: 0.88, y: 0.51, room: 'Salle de Réunion' },
   },
 };
 

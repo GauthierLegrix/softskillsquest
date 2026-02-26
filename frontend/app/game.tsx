@@ -1497,6 +1497,15 @@ export default function GameScreen() {
           <Ionicons name="list" size={20} color={COLORS.white} />
         </TouchableOpacity>
       )}
+
+      {/* Points Toast Notification */}
+      <PointsToast
+        visible={showPointsToast}
+        points={toastPoints}
+        type={toastType}
+        label={toastLabel}
+        onHide={() => setShowPointsToast(false)}
+      />
     </View>
   );
 }

@@ -175,35 +175,38 @@ export default function GameScreen() {
   // Get NPC positions based on completed quests
   // Positions change AFTER a quest is completed
   const currentPositionKey = useMemo((): string => {
-    if (!player?.quest_progress) return 'DEFAULT';
+    if (!player?.quest_progress) {
+      console.log('No quest_progress, using DEFAULT');
+      return 'DEFAULT';
+    }
     
     const completedQuests = player.quest_progress.filter(qp => qp.status === 'completed');
     const completedQuestIds = completedQuests.map(qp => qp.quest_id);
     
-    console.log('Completed quests:', completedQuestIds);
+    console.log('=== POSITION DEBUG ===');
+    console.log('Quest progress:', JSON.stringify(player.quest_progress));
+    console.log('Completed quest IDs:', completedQuestIds);
     
     // Check which positions to use based on the LAST completed quest
     if (completedQuestIds.includes('Q003_CONFLIT_EQUIPE')) {
-      // Quest 3 completed -> use post-Q3 positions
-      console.log('Using positions after Quest 3');
+      console.log('Q3 done → Using Q003_CONFLIT_EQUIPE positions');
       return 'Q003_CONFLIT_EQUIPE';
     } else if (completedQuestIds.includes('Q002_DEADLINE_IMPOSSIBLE')) {
-      // Quest 2 completed -> use post-Q2 positions
-      console.log('Using positions after Quest 2');
+      console.log('Q2 done → Using Q002_DEADLINE_IMPOSSIBLE positions');
       return 'Q002_DEADLINE_IMPOSSIBLE';
     } else if (completedQuestIds.includes('Q001_REUNION_TENDUE')) {
-      // Quest 1 completed -> use post-Q1 positions
-      console.log('Using positions after Quest 1');
+      console.log('Q1 done → Using Q001_REUNION_TENDUE positions');
       return 'Q001_REUNION_TENDUE';
     } else {
-      // No quest completed -> use default positions
-      console.log('Using default positions');
+      console.log('No quests done → Using DEFAULT positions');
       return 'DEFAULT';
     }
   }, [player?.quest_progress]);
 
   // Get NPC positions based on completed quests
   const npcPositions = useMemo((): Record<string, { x: number; y: number; room: string }> => {
+    console.log('currentPositionKey:', currentPositionKey);
+    console.log('Thomas position:', NPC_POSITIONS_BY_QUEST[currentPositionKey]?.['NPC_THOMAS_CEO']);
     if (NPC_POSITIONS_BY_QUEST[currentPositionKey]) {
       return NPC_POSITIONS_BY_QUEST[currentPositionKey];
     }

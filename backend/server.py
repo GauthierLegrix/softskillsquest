@@ -1186,30 +1186,37 @@ QUEST_005 = {
     "tags": ["priorisation", "pression", "influence", "organisation"],
     "recommended_stats": {"ORGANISATION": 6, "COMMUNICATION": 6, "RESILIENCE": 5},
     "state_machine": {
-        "start_state": "S0_DOUBLE_REQUEST",
+        "start_state": "S0_TRIGGER",
         "states": [
             {
-                "id": "S0_DOUBLE_REQUEST",
-                "type": "DIALOGUE_SCENE",
-                "dialogue": [
-                    {"speaker": "NPC_LEA_COMMERCIAL", "text": "J'ai besoin du reporting client pour 14h. C'est critique."},
-                    {"speaker": "NPC_MARC_SENIOR", "text": "Non, priorité au dossier interne. Le comité commence à 15h."},
-                    {"speaker": "NPC_SARAH_MANAGER", "text": "Je compte sur toi pour gérer ça intelligemment."}
-                ],
-                "on_enter": [
-                    {"action": "SET_ACTIVE_OBJECTIVE", "params": {"objective_id": "OBJ_2"}},
-                    {"action": "STRESS_DELTA", "params": {"delta": 8}}
-                ],
-                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S1_CHOICE"}]
+                "id": "S0_TRIGGER",
+                "type": "TRIGGER",
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S1_DOUBLE_REQUEST"}]
             },
             {
-                "id": "S1_CHOICE",
+                "id": "S1_DOUBLE_REQUEST",
+                "type": "DIALOGUE_SCENE",
+                "participants": [
+                    {"npc_id": "NPC_LEA_COMMERCIAL", "role": "requester1"},
+                    {"npc_id": "NPC_MARC_SENIOR", "role": "requester2"},
+                    {"npc_id": "NPC_SARAH_MANAGER", "role": "manager"}
+                ],
+                "dialogue": [
+                    {"speaker": "NPC_LEA_COMMERCIAL", "text": "J'ai besoin du reporting client pour 14h. C'est critique.", "emote": "urgent"},
+                    {"speaker": "NPC_MARC_SENIOR", "text": "Non, priorité au dossier interne. Le comité commence à 15h.", "emote": "serious"},
+                    {"speaker": "NPC_SARAH_MANAGER", "text": "Je compte sur toi pour gérer ça intelligemment.", "emote": "neutral"}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S2_CHOICE"}]
+            },
+            {
+                "id": "S2_CHOICE",
                 "type": "CHOICE",
                 "prompt": "Comment gères-tu la situation ?",
                 "choices": [
                     {
                         "id": "C_A_CHOOSE_ONE",
                         "label": "Choisir une tâche et ignorer l'autre.",
+                        "conditions": [],
                         "effects": [
                             {"type": "STAT_DELTA", "stat": "ORGANISATION", "delta": -1},
                             {"type": "RELATION_DELTA", "npc_id": "NPC_LEA_COMMERCIAL", "delta": -5},
@@ -1217,12 +1224,13 @@ QUEST_005 = {
                             {"type": "REPUTATION_DELTA", "metric": "REPUTATION_INTERNAL", "delta": -3},
                             {"type": "STRESS_DELTA", "delta": 6}
                         ],
-                        "next_state": "S2_OUTCOME_NEGATIVE",
+                        "next_state": "S3_OUTCOME_NEGATIVE",
                         "feedback": "Ignorer une demande crée des tensions inutiles."
                     },
                     {
                         "id": "C_B_NEGOTIATE_ALIGNMENT",
                         "label": "Réunir les deux et clarifier la vraie priorité ensemble.",
+                        "conditions": [],
                         "effects": [
                             {"type": "STAT_DELTA", "stat": "COMMUNICATION", "delta": 2},
                             {"type": "STAT_DELTA", "stat": "INFLUENCE", "delta": 2},
@@ -1232,7 +1240,7 @@ QUEST_005 = {
                             {"type": "REPUTATION_DELTA", "metric": "CREDIBILITY_MANAGERIAL", "delta": 2},
                             {"type": "STRESS_DELTA", "delta": -3}
                         ],
-                        "next_state": "S2_OUTCOME_POSITIVE",
+                        "next_state": "S3_OUTCOME_POSITIVE",
                         "feedback": "Réunir les décideurs permet de clarifier sans porter seul la responsabilité."
                     },
                     {
@@ -1247,40 +1255,57 @@ QUEST_005 = {
                             {"type": "REPUTATION_DELTA", "metric": "REPUTATION_INTERNAL", "delta": 1},
                             {"type": "STRESS_DELTA", "delta": 2}
                         ],
-                        "next_state": "S2_OUTCOME_NEUTRAL",
+                        "next_state": "S3_OUTCOME_NEUTRAL",
                         "feedback": "Solution pragmatique mais qui manque d'arbitrage clair."
                     }
                 ]
             },
             {
-                "id": "S2_OUTCOME_NEGATIVE",
+                "id": "S3_OUTCOME_NEGATIVE",
                 "type": "DIALOGUE_SCENE",
-                "dialogue": [
-                    {"speaker": "NPC_SARAH_MANAGER", "text": "Ignorer une demande n'est jamais une bonne stratégie."}
+                "participants": [
+                    {"npc_id": "NPC_SARAH_MANAGER", "role": "manager"}
                 ],
-                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S3_RESOLUTION"}]
+                "dialogue": [
+                    {"speaker": "NPC_SARAH_MANAGER", "text": "Ignorer une demande n'est jamais une bonne stratégie.", "emote": "disappointed"}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S4_RESOLUTION"}]
             },
             {
-                "id": "S2_OUTCOME_POSITIVE",
+                "id": "S3_OUTCOME_POSITIVE",
                 "type": "DIALOGUE_SCENE",
-                "dialogue": [
-                    {"speaker": "NPC_SARAH_MANAGER", "text": "Bonne coordination. Tu as évité un conflit inutile."}
+                "participants": [
+                    {"npc_id": "NPC_SARAH_MANAGER", "role": "manager"}
                 ],
-                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S3_RESOLUTION"}]
+                "dialogue": [
+                    {"speaker": "NPC_SARAH_MANAGER", "text": "Bonne coordination. Tu as évité un conflit inutile.", "emote": "pleased"}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S4_RESOLUTION"}]
             },
             {
-                "id": "S2_OUTCOME_NEUTRAL",
+                "id": "S3_OUTCOME_NEUTRAL",
                 "type": "DIALOGUE_SCENE",
-                "dialogue": [
-                    {"speaker": "NPC_MARC_SENIOR", "text": "C'est correct… mais ça manque d'arbitrage clair."}
+                "participants": [
+                    {"npc_id": "NPC_MARC_SENIOR", "role": "senior"}
                 ],
-                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S3_RESOLUTION"}]
+                "dialogue": [
+                    {"speaker": "NPC_MARC_SENIOR", "text": "C'est correct… mais ça manque d'arbitrage clair.", "emote": "neutral"}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S4_RESOLUTION"}]
             },
             {
-                "id": "S3_RESOLUTION",
+                "id": "S4_RESOLUTION",
                 "type": "RESOLUTION",
                 "rewards": {
                     "xp": 180,
+                    "items": [
+                        {
+                            "item_id": "ITEM_PRIORITY_MATRIX",
+                            "qty": 1,
+                            "name": "Matrice de priorisation",
+                            "description": "Un outil pour gérer les priorités conflictuelles."
+                        }
+                    ],
                     "badges": [
                         {
                             "badge_id": "BADGE_PRIORISATION",

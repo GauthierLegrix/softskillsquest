@@ -114,6 +114,9 @@ export default function QuestScreen() {
   
   // Auto-start if quest is already in progress or coming from interactive mode
   useEffect(() => {
+    // Wait for quest to be loaded
+    if (!currentQuest || isLoading) return;
+    
     if (!questStarted && questProgress) {
       if (isQuestInProgress) {
         console.log('Restoring quest in progress, state:', questProgress?.current_state);
@@ -122,11 +125,16 @@ export default function QuestScreen() {
         // If coming from interactive mode, use the provided startState
         if (fromInteractive === 'true' && startState) {
           console.log('Coming from interactive mode, forcing state:', startState);
-          setQuestState(startState);
+          // Small delay to ensure quest is fully loaded
+          setTimeout(() => {
+            setQuestState(startState);
+          }, 100);
         } else {
           // Restore the current state
           const savedState = questProgress?.current_state || 'S1_INTRO';
-          setQuestState(savedState);
+          setTimeout(() => {
+            setQuestState(savedState);
+          }, 100);
         }
       }
     }

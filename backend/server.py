@@ -1879,28 +1879,21 @@ async def chat_with_npc(request: NPCChatRequest, current_user: dict = Depends(ge
         
         logger.info(f"Challenge active: messages={current_msgs}/{min_messages}")
         
-        # After enough messages, NPC should be ready to validate
-        if current_msgs >= min_messages:
-            challenge_context = f"""
+        # Give NPC context about the negotiation, but let them decide naturally
+        challenge_context = f"""
 
-⚠️ DÉFI DE NÉGOCIATION - LE JOUEUR A FAIT ASSEZ D'EFFORTS ⚠️
-Le joueur t'a convaincu avec {current_msgs} messages sur le projet PLV.
-C'est le moment de lui donner une réponse positive !
+CONTEXTE - NÉGOCIATION EN COURS:
+Le joueur essaie de te convaincre d'approuver un projet PLV/marketing.
+Tu es le responsable financier, donc tu dois être prudent avec les budgets.
 
-INSTRUCTIONS IMPÉRATIVES:
-- Tu DOIS maintenant accepter sa proposition
-- Ta réponse DOIT contenir EXACTEMENT les mots "{success_keyword}"
-- Exemple de réponse: "D'accord, je valide ton projet. Envoie-moi les documents."
-- Ou: "Bon, tu m'as convaincu. Je valide le budget PLV."
+COMPORTEMENT NATUREL:
+- Pose des questions sur le ROI, le budget, les risques
+- Si les arguments du joueur sont convaincants et bien structurés, tu peux accepter
+- Si tu décides d'accepter, utilise les mots "je valide" dans ta réponse
+- Tu n'es PAS obligé d'accepter si les arguments ne te convainquent pas
+- Reste cohérent avec ton personnage de contrôleur financier rigoureux
 
-Reste dans ton personnage de contrôleur financier prudent mais donne ton accord."""
-        else:
-            challenge_context = f"""
-
-DÉFI DE NÉGOCIATION EN COURS (Messages: {current_msgs}/{min_messages}):
-Le joueur essaie de te convaincre pour un projet PLV/marketing.
-Tu dois être réticent et demander plus de détails.
-NE valide PAS encore, il n'a pas fait assez d'efforts."""
+Messages échangés jusqu'ici: {current_msgs}"""
     
     # Get relationship data
     relationship = None

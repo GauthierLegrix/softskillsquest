@@ -14,31 +14,40 @@ Web-compatible mobile RPG game to teach soft skills in a corporate environment. 
 - Challenge system (timer & conversation-based)
 - PDF resources viewer with sharing
 - Badge system
+- **Career progression system** (7 levels)
+
+## Career System
+### Levels
+1. **Collaborateur** - Communication, Résilience, Organisation
+2. **Chef de projet** - Organisation, Influence, Communication
+3. **Référent** - Influence, Analyse, Leadership
+4. **Manager** - Leadership, Relationnel, Communication
+5. **Responsable de département** - Organisation, Leadership, Influence
+6. **Director** - Analyse, Leadership, Résilience
+7. **CEO** - Leadership, Influence, Communication
+
+### Promotion Score Formula
+```
+promotion_score = 
+  (XP_weight × normalized_xp) +
+  (Reputation_weight × reputation_internal) +
+  (Credibility_weight × credibility_managerial) +
+  (Skill_weight × avg_relevant_skills) +
+  (Relationship_weight × average_relationship_score) -
+  (Stress_penalty × stress_average_last_5_quests)
+```
+
+### Collaborateur → Chef de projet weights
+- XP: 0.20, Reputation: 0.25, Skills: 0.25, Relationships: 0.20, Stress penalty: 0.10
+- Threshold: 65
 
 ## UI/UX
 - White background theme with new logo
 - Comic-book style speech bubbles
 - Unified Quest/Challenge bubbles (dark style, yellow border)
-- Separated icons: Quest (left), Challenge (right) with yellow background
 - Contextual NPC buttons: "Quête" / "Défi" (yellow) vs "Discuter" (black)
 - Auto-navigation when entering target rooms
-
-## Architecture
-```
-/app
-├── backend/
-│   └── server.py       # FastAPI, JWT, OpenAI integration, Challenges
-└── frontend/
-    ├── app/
-    │   ├── game.tsx        # Main game screen (NPC positions, room zones, challenge logic)
-    │   ├── quest.tsx       # Quest dialogue screen
-    │   ├── quests.tsx      # Quest list
-    │   ├── challenges.tsx  # Challenge list
-    │   ├── profile.tsx     # Player profile + PDF viewer
-    │   └── settings.tsx    # Avatar selection
-    └── components/
-        └── DialogueBox.tsx # Comic-style dialogues
-```
+- Career section in profile with progression bar
 
 ## Room Zones (for auto-navigation)
 - salle_reunion: x: 0.60-0.95, y: 0.30-0.55
@@ -47,77 +56,58 @@ Web-compatible mobile RPG game to teach soft skills in a corporate environment. 
 - bureau_rh: x: 0.55-0.85, y: 0.15-0.30
 - bureau_direction: x: 0.60-0.95, y: 0.60-0.85
 
-## NPC Position Layouts
-- DEFAULT: No quests completed
-- Q001_REUNION_TENDUE: After Quest 1
-- Q002_DEADLINE_IMPOSSIBLE: After Quest 2
-- Q003_CONFLIT_EQUIPE: After Quest 3
-
-## Challenge System
-| Challenge | Type | Trigger | Success | Failure |
-|-----------|------|---------|---------|---------|
-| CH001 | Timer | Quest 1 done | Talk to Thomas < 7s | Timeout |
-| CH002 | Conversation | Quest 2 done | Antoine says "je valide" | 15 messages without validation |
-
 ## API Endpoints
 - Auth: `/api/auth/register`, `/api/auth/login`, `/api/auth/me`
 - Player: `/api/player`, `/api/player/avatar-selection`
 - NPCs: `/api/npcs`, `/api/npc/chat`
 - Quests: `/api/quests`, `/api/quests/{id}/start`, `/api/quests/{id}/complete`
-- Challenges: `/api/challenges`, `/api/challenges/{id}/start`, `/api/challenges/{id}/complete`, `/api/challenges/{id}/fail`
+- Challenges: `/api/challenges`, `/api/challenges/{id}/start`, `/api/challenges/{id}/complete`
+- **Career**: `/api/career`, `/api/career/check-promotion`
 
 ---
 
 ## Changelog
 
-### February 26, 2025
-- Fixed Quest hint bubble not appearing (CSS positioning conflict)
-- Fixed NPC interaction bugs (improved nearest-NPC detection with ref-based approach)
-- Redesigned Quest/Challenge bubbles UI:
-  - Separated icons (Quest left, Challenge right)
-  - Yellow background with black icons
-  - Unified dark bubble style with labels "QUÊTE" / "DÉFI"
-- Implemented contextual NPC buttons:
-  - Yellow "Quête" button when NPC is quest-related
-  - Yellow "Défi" button when NPC is challenge-related
-  - Black "Discuter" button for other NPCs
-- Implemented auto-navigation by room zones:
-  - Player entering target room auto-opens quest page
-- Enhanced conversation challenge system:
-  - Antoine has free will (validates naturally when convinced)
-  - Failure after 15 messages without validation
-  - Expanded validation phrase detection
+### February 26, 2025 (Session 2)
+- Added career progression system (7 levels)
+- Implemented promotion score calculation with multi-criteria
+- Added career section to profile page with:
+  - Current role title and key skills
+  - Objectives per role
+  - Progression bar toward next level
+  - Conditions status (quests, conflicts, skills)
+- Made Quest/Challenge bubbles clickable to details page
+- Added first objective text in quest bubble
+- Moved editor button to map (top left)
 
-### Previous Session
-- Implemented avatar selection in Settings page
-- Added comic-book style dialogue boxes
-- Created Challenge system (backend + frontend)
-- Dynamic NPC positioning per quest
-- PDF viewer with sharing capability
+### February 26, 2025 (Session 1)
+- Fixed Quest hint bubble not appearing
+- Fixed NPC interaction bugs
+- Redesigned Quest/Challenge bubbles UI
+- Implemented contextual NPC buttons
+- Implemented auto-navigation by room zones
+- Enhanced conversation challenge system
 
 ---
 
 ## Roadmap
 
-### P0 (High Priority)
-- [x] Fix Quest hint bubble
-- [x] Fix NPC interaction bugs
-- [x] Implement contextual NPC buttons
-- [x] Auto-navigation by room zones
-- [x] Challenge conversation validation
+### P0 (Completed)
+- [x] Career system Phase 1 (UI + basic promotion logic)
+- [x] Contextual NPC buttons
+- [x] Auto-navigation by zones
 
-### P1 (Medium Priority)
-- [ ] Implement Career progression system (based on 4 PDFs)
-- [ ] Add in-game tutorial system
-- [ ] Define more room zones for future quests
+### P1 (Next)
+- [ ] Define weights for all promotion levels
+- [ ] Add promotion celebration modal
+- [ ] Track global_xp in quests/challenges
+- [ ] Boss Quest system (promotion requirement)
 
 ### P2 (Tech Debt)
-- [ ] Migrate hardcoded data (NPCs, Quests, Challenges) to MongoDB
-- [ ] Refactor game.tsx into smaller components/hooks
-- [ ] Replace placeholder PDF files with final documents
+- [ ] Migrate hardcoded data to MongoDB
+- [ ] Refactor game.tsx into smaller components
 
 ### Backlog
-- [ ] Relationship system enhancement
-- [ ] Cloud synchronization for player progress
-- [ ] Additional quests (Chapter 2+)
-- [ ] Leaderboard / social features
+- [ ] New rooms/NPCs unlocked by promotion
+- [ ] Level-specific quests
+- [ ] Tutorial system

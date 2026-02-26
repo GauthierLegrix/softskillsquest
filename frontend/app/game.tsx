@@ -645,6 +645,21 @@ export default function GameScreen() {
         }
       }
       
+      // Check if challenge failed (too many messages)
+      if (response.data.challenge_failed && activeChallenge) {
+        console.log('Challenge failed - too many messages!');
+        setChallengeStatus('failed');
+        setActiveChallenge(null);
+        setChallengeTimer(null);
+        // Reload player data
+        loadPlayer();
+        // Show failure message
+        setChatMessages(prev => [...prev, { 
+          role: 'system', 
+          content: "❌ Défi échoué ! Tu n'as pas réussi à convaincre Antoine à temps." 
+        }]);
+      }
+      
       // Scroll to bottom
       setTimeout(() => {
         chatScrollRef.current?.scrollToEnd({ animated: true });

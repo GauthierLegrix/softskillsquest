@@ -116,12 +116,13 @@ export default function ProfileScreen() {
     }
   };
 
-  // Load avatar from player data
+  // Update selected avatar index when player changes
   useEffect(() => {
-    if (player?.avatar_url) {
-      setAvatarUri(player.avatar_url);
+    if (player?.selected_avatar) {
+      const idx = PLAYER_AVATARS.findIndex(a => a.id === player.selected_avatar);
+      if (idx >= 0) setSelectedAvatarIndex(idx);
     }
-  }, [player]);
+  }, [player?.selected_avatar]);
 
   const handleSave = async () => {
     setIsSaving(true);
@@ -135,58 +136,68 @@ export default function ProfileScreen() {
     }
   };
 
-  // Pick image from gallery
-  const pickImageFromGallery = async () => {
-    const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (status !== 'granted') {
-      Alert.alert('Permission refusée', 'Nous avons besoin de la permission pour accéder à ta galerie.');
+  // Avatar selection functions
+  const handleSaveAvatar = async () => {
+    const selectedAvatar = PLAYER_AVATARS[selectedAvatarIndex].id;
+    
+    if (selectedAvatar === player?.selected_avatar) {
       return;
     }
-
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ['images'],
-      allowsEditing: true,
-      aspect: [1, 1],
-      quality: 0.5,
-    });
-
-    if (!result.canceled && result.assets[0]) {
-      setAvatarUri(result.assets[0].uri);
-      setShowAvatarModal(false);
-      // Save to backend
-      await updateAvatar(result.assets[0].uri);
-    }
-  };
-
-  // Take photo with camera
-  const takePhoto = async () => {
-    const { status } = await ImagePicker.requestCameraPermissionsAsync();
-    if (status !== 'granted') {
-      Alert.alert('Permission refusée', 'Nous avons besoin de la permission pour utiliser la caméra.');
-      return;
-    }
-
-    const result = await ImagePicker.launchCameraAsync({
-      allowsEditing: true,
-      aspect: [1, 1],
-      quality: 0.5,
-    });
-
-    if (!result.canceled && result.assets[0]) {
-      setAvatarUri(result.assets[0].uri);
-      setShowAvatarModal(false);
-      // Save to backend
-      await updateAvatar(result.assets[0].uri);
-    }
-  };
-
-  // Update avatar on backend
-  const updateAvatar = async (uri: string) => {
+    
+    setIsSavingAvatar(true);
     try {
-      await api.put('/player/avatar', { avatar_url: uri });
+      await api.put('/player/avatar-selection', { selected_avatar: selectedAvatar });
+      await loadPlayer();
+      Alert.alert('Succès', 'Ton avatar a été mis à jour !');
     } catch (error) {
-      console.error('Error updating avatar:', error);
+      console.error('Error saving avatar:', error);
+      Alert.alert('Erreur', 'Impossible de sauvegarder l\'avatar');
+    } finally {
+      setIsSavingAvatar(false);
     }
+  };
+
+  const scrollToAvatar = (index: number) => {
+    flatListRef.current?.scrollToOffset({
+      offset: index * (AVATAR_SIZE + AVATAR_SPACING),
+      animated: true,
+    });
+    setSelectedAvatarIndex(index);
+  };
+
+  const handleAvatarScroll = (event: any) => {
+    const offsetX = event.nativeEvent.contentOffset.x;
+    const index = Math.round(offsetX / (AVATAR_SIZE + AVATAR_SPACING));
+    if (index >= 0 && index < PLAYER_AVATARS.length) {
+      setSelectedAvatarIndex(index);
+    }
+  };
+
+  const renderAvatarItem = ({ item, index }: { item: typeof PLAYER_AVATARS[0]; index: number }) => {
+    const isSelected = index === selectedAvatarIndex;
+    const isCurrent = item.id === player?.selected_avatar;
+    
+    return (
+      <TouchableOpacity
+        onPress={() => scrollToAvatar(index)}
+        style={[
+          styles.avatarSelectItem,
+          isSelected && styles.avatarSelectItemActive,
+        ]}
+      >
+        <Image source={item.source} style={styles.avatarSelectImage} resizeMode="contain" />
+        {isSelected && (
+          <View style={styles.avatarCheckmark}>
+            <Ionicons name="checkmark-circle" size={20} color={COLORS.success} />
+          </View>
+        )}
+        {isCurrent && !isSelected && (
+          <View style={styles.currentAvatarBadge}>
+            <Text style={styles.currentAvatarBadgeText}>Actuel</Text>
+          </View>
+        )}
+      </TouchableOpacity>
+    );
   };
 
   // Handle logout

@@ -41,6 +41,14 @@ promotion_score =
 - XP: 0.20, Reputation: 0.25, Skills: 0.25, Relationships: 0.20, Stress penalty: 0.10
 - Threshold: 65
 
+### Progression Points System (NEW - Feb 26, 2025)
+Points de progression accumulés via les actions du joueur:
+- **Défi réussi** : +5 points de promotion
+- **Défi échoué** : -2 points de promotion  
+- **Chat avec PNJ** : +1 point tous les 3 messages échangés
+
+Ces points sont stockés dans `promotion_score` et consultables via `/api/player/career-status`
+
 ## UI/UX
 - White background theme with new logo
 - Comic-book style speech bubbles

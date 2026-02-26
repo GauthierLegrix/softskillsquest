@@ -1545,17 +1545,23 @@ export default function GameScreen() {
           </View>
         </View>
 
-        {/* Expanded Quest Bubble - Centered at bottom - CLICKABLE */}
+        {/* Expanded Quest Bubble - Now shows interactive objectives */}
         {currentQuestInfo && showQuestBubble && (
           <TouchableOpacity 
             style={styles.expandedBubbleContainer}
             activeOpacity={0.9}
             onPress={() => {
-              setShowQuestBubble(false);
-              if (currentQuestInfo.status === 'in_progress') {
-                router.push(`/quest?questId=${currentQuestInfo.questId}`);
+              // If we have interactive quest data, don't navigate - show objective tracker
+              if (activeQuestData && activeQuestData.objectives) {
+                setShowQuestBubble(false);
+                setShowObjectiveTracker(true);
               } else {
-                router.push('/quests');
+                setShowQuestBubble(false);
+                if (currentQuestInfo.status === 'in_progress') {
+                  router.push(`/quest?questId=${currentQuestInfo.questId}`);
+                } else {
+                  router.push('/quests');
+                }
               }
             }}
           >
@@ -1574,12 +1580,47 @@ export default function GameScreen() {
                   <Ionicons name="flag" size={16} color={COLORS.dark} />
                 </View>
                 <Text style={styles.bubbleLabel}>QUÊTE</Text>
+                {activeQuestData?.objectives && (
+                  <View style={styles.objectiveProgressBadge}>
+                    <Text style={styles.objectiveProgressText}>
+                      {currentObjectiveIndex + 1}/{activeQuestData.objectives.length}
+                    </Text>
+                  </View>
+                )}
               </View>
               <Text style={styles.bubbleTitle}>{currentQuestInfo.title}</Text>
-              <Text style={styles.bubbleInstruction}>{currentQuestInfo.instruction}</Text>
-              <Text style={styles.bubbleTapHint}>Appuie pour voir les détails →</Text>
+              
+              {/* Show current objective if interactive quest is active */}
+              {activeQuestData?.objectives?.[currentObjectiveIndex] ? (
+                <View style={styles.currentObjectiveRow}>
+                  <View style={styles.objectiveNumberSmall}>
+                    <Text style={styles.objectiveNumberSmallText}>{currentObjectiveIndex + 1}</Text>
+                  </View>
+                  <Text style={styles.bubbleObjectiveText}>
+                    {activeQuestData.objectives[currentObjectiveIndex].text}
+                  </Text>
+                </View>
+              ) : (
+                <Text style={styles.bubbleInstruction}>{currentQuestInfo.instruction}</Text>
+              )}
+              
+              <Text style={styles.bubbleTapHint}>
+                {activeQuestData?.objectives ? 'Appuie pour voir tous les objectifs →' : 'Appuie pour voir les détails →'}
+              </Text>
             </View>
           </TouchableOpacity>
+        )}
+
+        {/* Objective Tracker Modal */}
+        {showObjectiveTracker && activeQuestData?.objectives && (
+          <View style={styles.objectiveTrackerOverlay}>
+            <QuestObjectiveTracker
+              objectives={activeQuestData.objectives}
+              currentObjectiveIndex={currentObjectiveIndex}
+              questTitle={activeQuestData.title}
+              onClose={() => setShowObjectiveTracker(false)}
+            />
+          </View>
         )}
 
         {/* Expanded Challenge Bubble - Centered at bottom - CLICKABLE */}

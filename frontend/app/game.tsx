@@ -905,7 +905,7 @@ export default function GameScreen() {
                   styles.hudCareerBarFill, 
                   { 
                     width: careerInfo?.promotion 
-                      ? `${Math.min(100, (careerInfo.promotion.score / careerInfo.promotion.threshold) * 100)}%`
+                      ? `${Math.min(100, ((careerInfo.promotion_score || 0) / careerInfo.promotion.threshold) * 100)}%`
                       : '0%'
                   }
                 ]} 
@@ -913,7 +913,7 @@ export default function GameScreen() {
             </View>
             <Text style={styles.hudCareerScore}>
               {careerInfo?.promotion 
-                ? `${careerInfo.promotion.score.toFixed(0)} / ${careerInfo.promotion.threshold} pts`
+                ? `${careerInfo.promotion_score || 0} / ${careerInfo.promotion.threshold} pts`
                 : `${player?.xp || 0} XP`
               }
             </Text>

@@ -837,25 +837,25 @@ export default function GameScreen() {
             <Ionicons 
               name="pulse" 
               size={14} 
-              color={player.stress > 70 ? '#FF4444' : player.stress > 40 ? '#FFAA00' : '#44BB44'} 
+              color={(player?.stress || 0) > 70 ? '#FF4444' : (player?.stress || 0) > 40 ? '#FFAA00' : '#44BB44'} 
             />
             <View style={styles.hudStatBarBg}>
               <View 
                 style={[
                   styles.hudStatBarFill, 
                   { 
-                    width: `${player.stress}%`,
-                    backgroundColor: player.stress > 70 ? '#FF4444' : player.stress > 40 ? '#FFAA00' : '#44BB44'
+                    width: `${player?.stress || 0}%`,
+                    backgroundColor: (player?.stress || 0) > 70 ? '#FF4444' : (player?.stress || 0) > 40 ? '#FFAA00' : '#44BB44'
                   }
                 ]} 
               />
             </View>
-            <Text style={styles.hudStatValue}>{player.stress}%</Text>
+            <Text style={styles.hudStatValue}>{player?.stress || 0}%</Text>
           </View>
           
           {/* Key Skills - Top 3 */}
           {['communication', 'organisation', 'resilience'].map((skill) => {
-            const value = (player.stats as Record<string, number>)[skill] || 0;
+            const value = (player?.stats as Record<string, number>)?.[skill] || 0;
             const skillIcons: Record<string, string> = {
               'communication': 'chatbubbles',
               'organisation': 'calendar',

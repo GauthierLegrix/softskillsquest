@@ -11,7 +11,7 @@ export default defineConfig({
     ['json', { outputFile: '/root/.emergent/automation_output/20260225_143446/results.json' }],
   ],
   use: {
-    baseURL: 'https://office-quest-game.preview.emergentagent.com',
+    baseURL: 'https://rpg-office-adventure.preview.emergentagent.com',
     screenshot: 'only-on-failure',
     trace: 'off',
     headless: true,

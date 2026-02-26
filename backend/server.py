@@ -1186,10 +1186,10 @@ QUEST_005 = {
     "tags": ["priorisation", "pression", "influence", "organisation"],
     "recommended_stats": {"ORGANISATION": 6, "COMMUNICATION": 6, "RESILIENCE": 5},
     "state_machine": {
-        "start_state": "S0_TRIGGER",
+        "start_state": "S0_ENTER_ROOM",
         "states": [
             {
-                "id": "S0_TRIGGER",
+                "id": "S0_ENTER_ROOM",
                 "type": "TRIGGER",
                 "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S1_DOUBLE_REQUEST"}]
             },

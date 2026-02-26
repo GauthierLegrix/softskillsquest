@@ -326,11 +326,20 @@ export default function ProfileScreen() {
                 <Text style={styles.careerBadgeText}>{careerInfo.current_level.title}</Text>
               </View>
             )}
-            <View style={styles.levelXpRow}>
-              <View style={styles.levelBadge}>
+            {/* XP Progress Bar */}
+            <View style={styles.xpProgressSection}>
+              <View style={styles.xpProgressHeader}>
                 <Text style={styles.levelText}>Niv. {player.level}</Text>
+                <Text style={styles.xpProgressText}>{player.xp % 100} / 100 XP</Text>
               </View>
-              <Text style={styles.xpText}>{player.xp} XP</Text>
+              <View style={styles.xpProgressBarBg}>
+                <View 
+                  style={[
+                    styles.xpProgressBarFill, 
+                    { width: `${player.xp % 100}%` }
+                  ]} 
+                />
+              </View>
             </View>
           </View>
         </View>

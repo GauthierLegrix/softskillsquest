@@ -267,7 +267,23 @@ export default function GameScreen() {
   useEffect(() => {
     loadNPCs();
     loadPlayer();
+    checkWelcomeBack();
   }, []);
+
+  // Check welcome back bonus
+  const checkWelcomeBack = async () => {
+    try {
+      const response = await api.post('/player/check-welcome-back');
+      if (response.data.is_returning && response.data.bonus_awarded) {
+        setWelcomeBackData(response.data);
+        setShowWelcomeBack(true);
+        // Reload player to get updated stats
+        loadPlayer();
+      }
+    } catch (error) {
+      console.log('Welcome back check failed:', error);
+    }
+  };
 
   // Load career info for HUD - moved outside useEffect to be accessible
   const loadCareerInfo = async () => {

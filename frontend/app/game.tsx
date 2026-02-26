@@ -1003,13 +1003,27 @@ export default function GameScreen() {
           </View>
         </View>
 
-        {/* Expanded Quest Bubble - Centered at bottom */}
+        {/* Expanded Quest Bubble - Centered at bottom - CLICKABLE */}
         {currentQuestInfo && showQuestBubble && (
-          <View style={styles.expandedBubbleContainer}>
+          <TouchableOpacity 
+            style={styles.expandedBubbleContainer}
+            activeOpacity={0.9}
+            onPress={() => {
+              setShowQuestBubble(false);
+              if (currentQuestInfo.status === 'in_progress') {
+                router.push(`/quest?questId=${currentQuestInfo.questId}`);
+              } else {
+                router.push('/quests');
+              }
+            }}
+          >
             <View style={styles.expandedBubble}>
               <TouchableOpacity 
                 style={styles.bubbleCloseButton}
-                onPress={() => setShowQuestBubble(false)}
+                onPress={(e) => {
+                  e.stopPropagation();
+                  setShowQuestBubble(false);
+                }}
               >
                 <Ionicons name="close" size={16} color="#666" />
               </TouchableOpacity>
@@ -1021,17 +1035,28 @@ export default function GameScreen() {
               </View>
               <Text style={styles.bubbleTitle}>{currentQuestInfo.title}</Text>
               <Text style={styles.bubbleInstruction}>{currentQuestInfo.instruction}</Text>
+              <Text style={styles.bubbleTapHint}>Appuie pour voir les détails →</Text>
             </View>
-          </View>
+          </TouchableOpacity>
         )}
 
-        {/* Expanded Challenge Bubble - Centered at bottom */}
+        {/* Expanded Challenge Bubble - Centered at bottom - CLICKABLE */}
         {challengeStatus === 'active' && activeChallenge && showChallengeBubble && (
-          <View style={styles.expandedBubbleContainer}>
+          <TouchableOpacity 
+            style={styles.expandedBubbleContainer}
+            activeOpacity={0.9}
+            onPress={() => {
+              setShowChallengeBubble(false);
+              router.push('/challenges');
+            }}
+          >
             <View style={styles.expandedBubble}>
               <TouchableOpacity 
                 style={styles.bubbleCloseButton}
-                onPress={() => setShowChallengeBubble(false)}
+                onPress={(e) => {
+                  e.stopPropagation();
+                  setShowChallengeBubble(false);
+                }}
               >
                 <Ionicons name="close" size={16} color="#666" />
               </TouchableOpacity>
@@ -1067,8 +1092,9 @@ export default function GameScreen() {
                   Convaincs {activeChallenge.target_name}
                 </Text>
               )}
+              <Text style={styles.bubbleTapHint}>Appuie pour voir les détails →</Text>
             </View>
-          </View>
+          </TouchableOpacity>
         )}
 
       {/* NPC Info Modal */}

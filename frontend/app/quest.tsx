@@ -499,13 +499,24 @@ export default function QuestScreen() {
             );
           })}
           
-          {/* Show resolution in chat area if quest is at resolution state */}
-          {currentQuestState?.type === 'RESOLUTION' && (
+          {/* Show resolution in chat area if quest is at resolution state - but NOT in interactive mode */}
+          {currentQuestState?.type === 'RESOLUTION' && !isInteractiveMode && (
             <View style={styles.resolutionInChat}>
               <Ionicons name="checkmark-circle" size={50} color={COLORS.success} />
               <Text style={styles.resolutionTitle}>Quête terminée</Text>
               <Text style={styles.resolutionText}>
                 Tu as terminé cette quête avec succès.
+              </Text>
+            </View>
+          )}
+          
+          {/* Show different message in interactive mode */}
+          {currentQuestState?.type === 'RESOLUTION' && isInteractiveMode && (
+            <View style={styles.resolutionInChat}>
+              <Ionicons name="checkmark-circle-outline" size={50} color={COLORS.primary} />
+              <Text style={styles.resolutionTitle}>Discussion terminée</Text>
+              <Text style={styles.resolutionText}>
+                Retourne dans la salle pour terminer la réunion.
               </Text>
             </View>
           )}

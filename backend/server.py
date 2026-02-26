@@ -192,9 +192,12 @@ class PlayerProfile(BaseModel):
     level: int = 1
     xp: int = 0
     xp_to_next_level: int = 100
+    global_xp: int = 0  # Total XP accumulated (never resets)
     stats: PlayerStats
     reputation: ReputationMetrics
     stress: int = 20
+    stress_history: List[int] = []  # Last 5 quest stress levels
+    career_level: str = "COLLABORATEUR"  # Current career level
     talents: List[str] = []
     inventory: List[Dict[str, Any]] = []
     badges: List[Dict[str, Any]] = []

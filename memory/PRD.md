@@ -192,6 +192,7 @@ Ces points sont stockés dans `promotion_score` et consultables via `/api/player
 - [x] Contextual NPC buttons
 - [x] Auto-navigation by zones
 - [x] Redesign profile page with key skills focus
+- [x] **Progression mechanics** (+5/-2 for challenges, +1/3 messages for chat)
 
 ### P1 (Next)
 - [ ] Fix Editor Mode (`SyntaxError` in game.tsx)

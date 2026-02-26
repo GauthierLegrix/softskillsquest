@@ -134,10 +134,10 @@ Ces points sont stockés dans `promotion_score` et consultables via `/api/player
 
 ## API Endpoints
 - Auth: `/api/auth/register`, `/api/auth/login`, `/api/auth/me`
-- Player: `/api/player`, `/api/player/avatar-selection`
+- Player: `/api/player`, `/api/player/avatar-selection`, `/api/player/career-status` (NEW)
 - NPCs: `/api/npcs`, `/api/npc/chat`
 - Quests: `/api/quests`, `/api/quests/{id}/start`, `/api/quests/{id}/complete`
-- Challenges: `/api/challenges`, `/api/challenges/{id}/start`, `/api/challenges/{id}/complete`
+- Challenges: `/api/challenges`, `/api/challenges/{id}/start`, `/api/challenges/{id}/complete`, `/api/challenges/{id}/fail`
 - **Career**: `/api/career`, `/api/career/check-promotion`
 
 ---

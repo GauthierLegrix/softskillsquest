@@ -462,16 +462,16 @@ export default function QuestScreen() {
               <ScrollView style={styles.choicesScroll} showsVerticalScrollIndicator={false}>
                 {currentQuestState.choices.map((choice: any, index: number) => (
                   <TouchableOpacity
-                    key={index}
+                    key={choice.id || index}
                     style={styles.choiceButton}
                     onPress={() => handleSelectChoice(choice)}
                     disabled={isLoading}
                   >
-                    <Text style={styles.choiceText}>{choice.text || `Option ${index + 1}`}</Text>
-                    {choice.stat_requirement && (
+                    <Text style={styles.choiceText}>{choice.label || choice.text || `Option ${index + 1}`}</Text>
+                    {choice.conditions && choice.conditions.length > 0 && (
                       <View style={styles.choiceRequirement}>
                         <Text style={styles.choiceRequirementText}>
-                          {choice.stat_requirement.stat} {choice.stat_requirement.value}+
+                          {choice.conditions.map((c: any) => `${c.stat} ${c.value}+`).join(', ')}
                         </Text>
                       </View>
                     )}

@@ -329,6 +329,103 @@ export default function ProfileScreen() {
           </View>
         </View>
 
+        {/* Career Section */}
+        {careerInfo && (
+          <View style={styles.careerSection}>
+            <View style={styles.careerHeader}>
+              <View style={styles.careerTitleRow}>
+                <Ionicons name="briefcase" size={24} color={COLORS.primary} />
+                <View style={styles.careerTitleText}>
+                  <Text style={styles.careerTitle}>{careerInfo.current_level.title}</Text>
+                  <Text style={styles.careerSubtitle}>
+                    {careerInfo.current_level.order} / {careerInfo.all_levels.length}
+                  </Text>
+                </View>
+              </View>
+            </View>
+            
+            {/* Key Skills for Current Role */}
+            <View style={styles.careerSkills}>
+              <Text style={styles.careerSkillsLabel}>Compétences clés :</Text>
+              <View style={styles.careerSkillsRow}>
+                {careerInfo.current_level.key_skills.map((skill: string, index: number) => (
+                  <View key={skill} style={styles.careerSkillBadge}>
+                    <Ionicons 
+                      name={statIcons[skill] || 'star'} 
+                      size={14} 
+                      color={statColors[skill] || COLORS.primary} 
+                    />
+                    <Text style={styles.careerSkillText}>
+                      {skill.charAt(0).toUpperCase() + skill.slice(1)}
+                    </Text>
+                  </View>
+                ))}
+              </View>
+            </View>
+
+            {/* Objectives */}
+            <View style={styles.careerObjectives}>
+              <Text style={styles.careerObjectivesLabel}>Objectifs :</Text>
+              {careerInfo.current_level.objectives.map((obj: string, index: number) => (
+                <View key={index} style={styles.careerObjectiveItem}>
+                  <Ionicons name="checkmark-circle-outline" size={16} color={COLORS.textSecondary} />
+                  <Text style={styles.careerObjectiveText}>{obj}</Text>
+                </View>
+              ))}
+            </View>
+
+            {/* Promotion Progress */}
+            {careerInfo.promotion && careerInfo.next_level && (
+              <View style={styles.promotionSection}>
+                <Text style={styles.promotionTitle}>
+                  Progression vers {careerInfo.next_level.title}
+                </Text>
+                <View style={styles.promotionBarContainer}>
+                  <View style={styles.promotionBarBg}>
+                    <View 
+                      style={[
+                        styles.promotionBarFill, 
+                        { 
+                          width: `${Math.min(100, (careerInfo.promotion.score / careerInfo.promotion.threshold) * 100)}%`,
+                          backgroundColor: careerInfo.promotion.eligible ? COLORS.success : COLORS.primary
+                        }
+                      ]} 
+                    />
+                  </View>
+                  <Text style={styles.promotionScoreText}>
+                    {careerInfo.promotion.score.toFixed(0)} / {careerInfo.promotion.threshold}
+                  </Text>
+                </View>
+                
+                {/* Conditions */}
+                <View style={styles.promotionConditions}>
+                  {Object.entries(careerInfo.promotion.conditions).map(([key, met]: [string, any]) => (
+                    <View key={key} style={styles.conditionItem}>
+                      <Ionicons 
+                        name={met ? 'checkmark-circle' : 'close-circle'} 
+                        size={16} 
+                        color={met ? COLORS.success : COLORS.error} 
+                      />
+                      <Text style={[styles.conditionText, met && styles.conditionMet]}>
+                        {key === 'min_quests' && 'Quêtes complétées'}
+                        {key === 'no_severe_conflicts' && 'Pas de conflits majeurs'}
+                        {key === 'skills_threshold' && 'Compétences suffisantes'}
+                      </Text>
+                    </View>
+                  ))}
+                </View>
+
+                {careerInfo.promotion.eligible && (
+                  <TouchableOpacity style={styles.promotionButton} onPress={checkPromotion}>
+                    <Ionicons name="trending-up" size={20} color={COLORS.dark} />
+                    <Text style={styles.promotionButtonText}>Demander une promotion</Text>
+                  </TouchableOpacity>
+                )}
+              </View>
+            )}
+          </View>
+        )}
+
         {/* Stress & Reputation */}
         <View style={styles.metricsRow}>
           <View style={styles.metricCard}>

@@ -795,10 +795,9 @@ export default function GameScreen() {
         resizeMode="contain"
       />
       
-      {/* Game HUD Header - Video Game Style */}
+      {/* Game HUD Header - Simplified with Career Progress */}
       <View style={styles.gameHud}>
-        {/* Top Row: Avatar + XP Bar + Action Buttons */}
-        <View style={styles.hudTopRow}>
+        <View style={styles.hudRow}>
           {/* Player Info Section */}
           <TouchableOpacity style={styles.hudPlayerSection} onPress={() => router.push('/profile')}>
             {/* Avatar with Level Badge */}
@@ -810,90 +809,46 @@ export default function GameScreen() {
                 />
               ) : (
                 <View style={styles.hudAvatarFallback}>
-                  <Ionicons name="person" size={20} color={COLORS.white} />
+                  <Ionicons name="person" size={18} color={COLORS.white} />
                 </View>
               )}
               <View style={styles.hudLevelBadge}>
                 <Text style={styles.hudLevelText}>{player?.level || 1}</Text>
               </View>
             </View>
-            
-            {/* XP Bar */}
-            <View style={styles.hudXpSection}>
-              <View style={styles.hudXpBarBg}>
-                <View 
-                  style={[
-                    styles.hudXpBarFill, 
-                    { width: `${Math.min(100, ((player?.xp || 0) % 100))}%` }
-                  ]} 
-                />
-              </View>
-              <Text style={styles.hudXpText}>{player?.xp || 0} XP</Text>
-            </View>
           </TouchableOpacity>
           
-          {/* Action Buttons */}
-          <View style={styles.hudActions}>
-            <TouchableOpacity style={styles.hudActionBtn} onPress={() => router.push('/challenges')}>
-              <Ionicons name="trophy" size={18} color={COLORS.primary} />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.hudActionBtn} onPress={() => router.push('/quests')}>
-              <Ionicons name="map" size={18} color={COLORS.dark} />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.hudActionBtn} onPress={() => router.push('/profile')}>
-              <Ionicons name="settings" size={18} color={COLORS.dark} />
-            </TouchableOpacity>
-          </View>
-        </View>
-        
-        {/* Bottom Row: Key Stats */}
-        <View style={styles.hudStatsRow}>
-          {/* Stress Indicator */}
-          <View style={styles.hudStatItem}>
-            <Ionicons 
-              name="pulse" 
-              size={14} 
-              color={(player?.stress || 0) > 70 ? '#FF4444' : (player?.stress || 0) > 40 ? '#FFAA00' : '#44BB44'} 
-            />
-            <View style={styles.hudStatBarBg}>
+          {/* Career Progression - Takes most space */}
+          <View style={styles.hudCareerSection}>
+            <View style={styles.hudCareerHeader}>
+              <Text style={styles.hudCareerTitle}>
+                {careerInfo?.current_level?.title || 'Collaborateur'}
+              </Text>
+              {careerInfo?.next_level && (
+                <Text style={styles.hudCareerNext}>
+                  → {careerInfo.next_level.title}
+                </Text>
+              )}
+            </View>
+            <View style={styles.hudCareerBarBg}>
               <View 
                 style={[
-                  styles.hudStatBarFill, 
+                  styles.hudCareerBarFill, 
                   { 
-                    width: `${player?.stress || 0}%`,
-                    backgroundColor: (player?.stress || 0) > 70 ? '#FF4444' : (player?.stress || 0) > 40 ? '#FFAA00' : '#44BB44'
+                    width: careerInfo?.promotion 
+                      ? `${Math.min(100, (careerInfo.promotion.score / careerInfo.promotion.threshold) * 100)}%`
+                      : '0%'
                   }
                 ]} 
               />
             </View>
-            <Text style={styles.hudStatValue}>{player?.stress || 0}%</Text>
+            <Text style={styles.hudCareerScore}>
+              {careerInfo?.promotion 
+                ? `${careerInfo.promotion.score.toFixed(0)} / ${careerInfo.promotion.threshold} pts`
+                : `${player?.xp || 0} XP`
+              }
+            </Text>
           </View>
-          
-          {/* Key Skills - Top 3 */}
-          {['communication', 'organisation', 'resilience'].map((skill) => {
-            const value = (player?.stats as Record<string, number>)?.[skill] || 0;
-            const skillIcons: Record<string, string> = {
-              'communication': 'chatbubbles',
-              'organisation': 'calendar',
-              'resilience': 'shield',
-            };
-            const skillColors: Record<string, string> = {
-              'communication': '#4A90D9',
-              'organisation': '#9B59B6',
-              'resilience': '#27AE60',
-            };
-            return (
-              <View key={skill} style={styles.hudStatItem}>
-                <Ionicons name={skillIcons[skill] as any} size={14} color={skillColors[skill]} />
-                <View style={styles.hudStatBarBg}>
-                  <View 
-                    style={[styles.hudStatBarFill, { width: `${value}%`, backgroundColor: skillColors[skill] }]} 
-                  />
-                </View>
-                <Text style={styles.hudStatValue}>{value}</Text>
-              </View>
-            );
-          })}
         </View>
       </View>
 

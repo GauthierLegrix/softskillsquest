@@ -405,6 +405,86 @@ export default function QuestsListScreen() {
           </View>
         </View>
       </Modal>
+
+      {/* Quest Detail Modal */}
+      <Modal
+        visible={showDetailModal}
+        transparent={true}
+        animationType="slide"
+        onRequestClose={() => setShowDetailModal(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.detailModalContent}>
+            {selectedQuest && (
+              <>
+                {/* Close button */}
+                <TouchableOpacity 
+                  style={styles.detailCloseButton}
+                  onPress={() => setShowDetailModal(false)}
+                >
+                  <Ionicons name="close" size={24} color={COLORS.textSecondary} />
+                </TouchableOpacity>
+
+                <ScrollView showsVerticalScrollIndicator={false}>
+                  {/* Quest Header */}
+                  <View style={styles.detailHeader}>
+                    <View style={styles.detailIconContainer}>
+                      <Ionicons name="flag" size={32} color={COLORS.primary} />
+                    </View>
+                    <Text style={styles.detailTitle}>{selectedQuest.title}</Text>
+                    
+                    {/* Quest giver */}
+                    {(() => {
+                      const questGiver = npcs.find(n => n.npc_id === selectedQuest.giver_npc_id);
+                      return questGiver ? (
+                        <View style={styles.detailQuestGiver}>
+                          <Text style={styles.detailQuestGiverLabel}>Donnée par</Text>
+                          <Text style={styles.detailQuestGiverName}>{questGiver.name}</Text>
+                        </View>
+                      ) : null;
+                    })()}
+                  </View>
+
+                  {/* Tags */}
+                  <View style={styles.detailTags}>
+                    {selectedQuest.tags.map(tag => (
+                      <View key={tag} style={styles.detailTag}>
+                        <Text style={styles.detailTagText}>{tag}</Text>
+                      </View>
+                    ))}
+                  </View>
+
+                  {/* Briefing */}
+                  <View style={styles.detailSection}>
+                    <Text style={styles.detailSectionTitle}>Briefing</Text>
+                    <Text style={styles.detailSummary}>{selectedQuest.summary}</Text>
+                  </View>
+
+                  {/* Rewards */}
+                  <View style={styles.detailSection}>
+                    <Text style={styles.detailSectionTitle}>Récompenses</Text>
+                    <View style={styles.detailRewards}>
+                      <View style={styles.detailRewardItem}>
+                        <Ionicons name="star" size={20} color={COLORS.primary} />
+                        <Text style={styles.detailRewardText}>{selectedQuest.xp_reward} XP</Text>
+                      </View>
+                    </View>
+                  </View>
+                </ScrollView>
+
+                {/* Start Quest Button */}
+                <TouchableOpacity 
+                  style={styles.startQuestButton}
+                  onPress={handleStartQuest}
+                >
+                  <Text style={styles.startQuestButtonText}>Commencer la quête</Text>
+                  <Ionicons name="arrow-forward" size={20} color="#000" />
+                </TouchableOpacity>
+              </>
+            )}
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }

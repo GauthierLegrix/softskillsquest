@@ -491,10 +491,20 @@ export default function GameScreen() {
     npcsRef.current = npcs;
   }, [npcs]);
 
+  // Ref to store NPC positions for PanResponder
+  const npcPositionsRef = useRef(npcPositions);
+  useEffect(() => {
+    npcPositionsRef.current = npcPositions;
+  }, [npcPositions]);
+
   // Check for nearby NPCs - find the CLOSEST NPC to player
-  const checkNearbyNPCs = useCallback((px: number, py: number) => {
-    const proximityThreshold = 0.12; // Slightly increased threshold for better detection
+  // Using ref-based approach for stable reference in PanResponder
+  const checkNearbyNPCsRef = useRef<(px: number, py: number) => void>(() => {});
+  
+  checkNearbyNPCsRef.current = (px: number, py: number) => {
+    const proximityThreshold = 0.12; // Threshold for detection
     const currentNpcs = npcsRef.current;
+    const currentPositions = npcPositionsRef.current;
     
     // If no NPCs loaded yet, don't set any nearby NPC
     if (!currentNpcs || currentNpcs.length === 0) {
@@ -505,10 +515,7 @@ export default function GameScreen() {
     let closestNpc: typeof currentNpcs[0] | null = null;
     let closestDistance = Infinity;
     
-    // Use display positions (editable in editor mode, normal otherwise)
-    const positionsToCheck = editorMode ? editablePositions : npcPositions;
-    
-    for (const [npcId, pos] of Object.entries(positionsToCheck)) {
+    for (const [npcId, pos] of Object.entries(currentPositions)) {
       if (!pos || typeof pos.x !== 'number' || typeof pos.y !== 'number') {
         continue; // Skip invalid positions
       }
@@ -524,7 +531,12 @@ export default function GameScreen() {
     }
     
     setNearbyNPC(closestNpc);
-  }, [npcPositions, editorMode, editablePositions]);
+  };
+  
+  // Stable wrapper for use in components
+  const checkNearbyNPCs = useCallback((px: number, py: number) => {
+    checkNearbyNPCsRef.current(px, py);
+  }, []);
 
   // Player drag responder
   const playerPanResponder = useRef(

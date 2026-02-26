@@ -295,6 +295,39 @@ export default function GameScreen() {
     }
   }, [nearbyNPC, challengeStatus, activeChallenge]);
 
+  // Reset NPC bubble visibility when NPC changes
+  useEffect(() => {
+    if (nearbyNPC) {
+      setHideNpcBubble(false);
+    }
+  }, [nearbyNPC?.npc_id]);
+
+  // Get current active quest info for quest bubble
+  const currentQuestInfo = useMemo(() => {
+    if (!player?.quest_progress) return null;
+    
+    const activeQuestProgress = player.quest_progress.find(qp => qp.status === 'in_progress');
+    if (!activeQuestProgress) return null;
+    
+    // Define quest first instructions
+    const questInstructions: Record<string, { title: string; instruction: string }> = {
+      'Q001_REUNION_TENDUE': {
+        title: 'Réunion tendue',
+        instruction: 'Rejoins la salle de réunion et écoute Sarah'
+      },
+      'Q002_DEADLINE_IMPOSSIBLE': {
+        title: 'Deadline impossible',
+        instruction: 'Parle à ton manager pour comprendre la situation'
+      },
+      'Q003_CONFLIT_EQUIPE': {
+        title: 'Conflit d\'équipe',
+        instruction: 'Enquête auprès de tes collègues sur le conflit'
+      }
+    };
+    
+    return questInstructions[activeQuestProgress.quest_id] || null;
+  }, [player?.quest_progress]);
+
   // Handle challenge success
   const handleChallengeSuccess = async () => {
     if (challengeTimerRef.current) {

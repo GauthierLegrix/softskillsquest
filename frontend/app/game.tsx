@@ -205,6 +205,10 @@ export default function GameScreen() {
   // NPC Card modal (opens when clicking on NPC)
   const [selectedNpcForCard, setSelectedNpcForCard] = useState<NPC | null>(null);
 
+  // Welcome Back Modal state
+  const [showWelcomeBack, setShowWelcomeBack] = useState(false);
+  const [welcomeBackData, setWelcomeBackData] = useState<any>(null);
+
   // Points Toast state
   const [showPointsToast, setShowPointsToast] = useState(false);
   const [toastPoints, setToastPoints] = useState(0);

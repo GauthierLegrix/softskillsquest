@@ -138,7 +138,7 @@ export default function QuestScreen() {
         }
       }
     }
-  }, [isQuestInProgress, questStarted, questProgress, currentQuest]);
+  }, [isQuestInProgress, questStarted, questProgress, currentQuest, isLoading, fromInteractive, startState, setQuestState]);
 
   // Add dialogue to chat history when dialogue changes
   useEffect(() => {

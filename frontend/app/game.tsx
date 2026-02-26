@@ -189,7 +189,12 @@ const DEFAULT_NPC_POSITIONS: Record<string, { x: number; y: number; room: string
 
 export default function GameScreen() {
   const router = useRouter();
-  const params = useLocalSearchParams<{ startInteractiveQuest?: string; questData?: string }>();
+  const params = useLocalSearchParams<{ 
+    startInteractiveQuest?: string; 
+    questData?: string;
+    continueInteractiveQuest?: string;
+    objectiveCompleted?: string;
+  }>();
   const { player, npcs, loadNPCs, loadPlayer } = useGameStore();
   
   // Player position state (0-1 range)

@@ -201,6 +201,9 @@ export default function GameScreen() {
   // Career info for HUD
   const [careerInfo, setCareerInfo] = useState<any>(null);
 
+  // NPC Card modal (opens when clicking on NPC)
+  const [selectedNpcForCard, setSelectedNpcForCard] = useState<NPC | null>(null);
+
   // Get NPC positions based on completed quests
   // Positions change AFTER a quest is completed
   const currentPositionKey = useMemo((): string => {

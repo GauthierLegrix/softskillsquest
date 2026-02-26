@@ -953,6 +953,31 @@ const styles = StyleSheet.create({
     fontSize: 11,
     color: COLORS.white,
   },
+  xpProgressSection: {
+    marginTop: 4,
+  },
+  xpProgressHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 4,
+  },
+  xpProgressText: {
+    fontFamily: 'Montserrat_500Medium',
+    fontSize: 10,
+    color: COLORS.primary,
+  },
+  xpProgressBarBg: {
+    height: 6,
+    backgroundColor: 'rgba(255,255,255,0.15)',
+    borderRadius: 3,
+    overflow: 'hidden',
+  },
+  xpProgressBarFill: {
+    height: '100%',
+    backgroundColor: COLORS.primary,
+    borderRadius: 3,
+  },
   xpText: {
     fontFamily: 'Montserrat_600SemiBold',
     fontSize: 12,

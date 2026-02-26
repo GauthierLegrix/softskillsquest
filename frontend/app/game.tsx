@@ -880,15 +880,6 @@ export default function GameScreen() {
           </View>
         )}
 
-          {/* Default hint - only when no quest and no challenge */}
-          {!currentQuestInfo && challengeStatus !== 'active' && !nearbyNPC && (
-            <View style={styles.hintPanel}>
-              <Ionicons name="hand-left" size={18} color={COLORS.textSecondary} />
-              <Text style={styles.hintText}>Glisse ton avatar vers un collègue</Text>
-            </View>
-          )}
-        </View>
-
       {/* NPC Info Modal */}
       <Modal
         visible={showNPCModal}

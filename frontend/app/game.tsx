@@ -238,6 +238,15 @@ export default function GameScreen() {
   // Key Skills dropdown state
   const [showKeySkillsDropdown, setShowKeySkillsDropdown] = useState(false);
 
+  // Interactive Quest Objectives state
+  const [activeQuestData, setActiveQuestData] = useState<any>(null);
+  const [currentObjectiveIndex, setCurrentObjectiveIndex] = useState(0);
+  const [showObjectiveTracker, setShowObjectiveTracker] = useState(false);
+  const [showMarkerBubble, setShowMarkerBubble] = useState(false);
+  const [waitingForDialogue, setWaitingForDialogue] = useState(false);
+  const [dialogueCountdown, setDialogueCountdown] = useState(0);
+  const markerPulseAnim = useRef(new Animated.Value(1)).current;
+
   // Points Toast state
   const [showPointsToast, setShowPointsToast] = useState(false);
   const [toastPoints, setToastPoints] = useState(0);

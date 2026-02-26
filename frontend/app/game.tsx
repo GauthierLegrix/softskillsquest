@@ -366,6 +366,13 @@ export default function GameScreen() {
       setShowQuestBubble(true);
       setShowObjectiveTracker(true); // Show the objective tracker
       
+      // IMPORTANT: Teleport player INSIDE the meeting room so they can "leave" it
+      // Meeting room zone: x: 0.60-0.95, y: 0.30-0.55
+      const insideRoomPosition = { x: 0.75, y: 0.42 };
+      setPlayerPos(insideRoomPosition);
+      playerPosRef.current = insideRoomPosition;
+      console.log('Teleported player inside meeting room for final objective');
+      
       // Restore the active quest data from the player's current quest
       const loadQuestData = async () => {
         try {

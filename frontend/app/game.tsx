@@ -1377,10 +1377,24 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 14,
   },
+  npcBubbleButtonQuest: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: COLORS.primary, // Yellow background
+    paddingHorizontal: SPACING.sm,
+    paddingVertical: 6,
+    borderRadius: 14,
+  },
   npcBubbleButtonText: {
     fontFamily: 'Montserrat_600SemiBold',
     fontSize: FONTS.sizes.xs,
     color: COLORS.white,
+    marginLeft: 4,
+  },
+  npcBubbleButtonTextDark: {
+    fontFamily: 'Montserrat_600SemiBold',
+    fontSize: FONTS.sizes.xs,
+    color: COLORS.dark, // Black text
     marginLeft: 4,
   },
   npcBubbleTail: {

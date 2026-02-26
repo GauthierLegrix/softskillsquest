@@ -782,13 +782,7 @@ export default function GameScreen() {
       {/* Top overlay with buttons - positioned at top */}
       <View style={styles.topOverlay}>
         <View style={styles.topLeft}>
-          {/* Editor Mode Toggle */}
-          <TouchableOpacity 
-            style={[styles.topButton, editorMode && styles.editorButtonActive]} 
-            onPress={() => setEditorMode(!editorMode)}
-          >
-            <Ionicons name="construct" size={20} color={editorMode ? COLORS.white : COLORS.dark} />
-          </TouchableOpacity>
+          {/* Empty - Editor button moved to map */}
         </View>
         <View style={styles.topRight}>
           <TouchableOpacity style={styles.topButton} onPress={() => router.push('/challenges')}>
@@ -802,6 +796,14 @@ export default function GameScreen() {
           </TouchableOpacity>
         </View>
       </View>
+
+      {/* Editor Mode Toggle - On map, below header, left side */}
+      <TouchableOpacity 
+        style={[styles.editorToggleButton, editorMode && styles.editorButtonActive]} 
+        onPress={() => setEditorMode(!editorMode)}
+      >
+        <Ionicons name="construct" size={18} color={editorMode ? COLORS.white : COLORS.dark} />
+      </TouchableOpacity>
 
       {/* Editor Mode Banner */}
       {editorMode && (

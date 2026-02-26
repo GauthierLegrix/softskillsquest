@@ -889,9 +889,6 @@ export default function GameScreen() {
       const response = await api.post(`/quests/${activeQuestData.quest_id}/complete`, { stress_level: player?.stress || 20 });
       const result = response.data;
       
-      // Save quest title before clearing
-      setCompletedQuestTitle(activeQuestData.title);
-      
       // Clear interactive quest state
       setActiveQuestData(null);
       setCurrentObjectiveIndex(0);

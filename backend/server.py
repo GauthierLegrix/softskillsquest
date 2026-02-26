@@ -1690,6 +1690,129 @@ async def get_me(current_user: dict = Depends(get_current_user)):
         created_at=current_user["created_at"]
     )
 
+# ============== SOFT SKILLS QUIZ ENDPOINTS ==============
+
+class QuizSubmission(BaseModel):
+    answers: Dict[str, str]  # e.g., {"Q1": "A", "Q2": "B", ...}
+
+@api_router.get("/quiz")
+async def get_quiz():
+    """Get the soft skills quiz questions"""
+    return {
+        "quiz_id": SOFT_SKILLS_QUIZ["quiz_id"],
+        "title": SOFT_SKILLS_QUIZ["title"],
+        "description": SOFT_SKILLS_QUIZ["description"],
+        "questions": [
+            {
+                "id": q["id"],
+                "text": q["text"],
+                "choices": [{"id": c["id"], "text": c["text"]} for c in q["choices"]]
+            }
+            for q in SOFT_SKILLS_QUIZ["questions"]
+        ],
+        "total_questions": len(SOFT_SKILLS_QUIZ["questions"])
+    }
+
+@api_router.post("/quiz/submit")
+async def submit_quiz(submission: QuizSubmission, current_user: dict = Depends(get_current_user)):
+    """Submit quiz answers and calculate skill scores"""
+    
+    # Calculate scores from answers
+    skill_scores = {
+        "communication": 0,
+        "leadership": 0,
+        "resilience": 0,
+        "influence": 0,
+        "organisation": 0,
+        "relationnel": 0,
+        "analyse": 0,
+        "adaptabilite": 0
+    }
+    
+    for question in SOFT_SKILLS_QUIZ["questions"]:
+        question_id = question["id"]
+        if question_id in submission.answers:
+            answer_id = submission.answers[question_id]
+            for choice in question["choices"]:
+                if choice["id"] == answer_id:
+                    for skill, points in choice["skills"].items():
+                        skill_scores[skill] += points
+                    break
+    
+    # Get interpretation for each skill
+    def get_interpretation(score):
+        if score >= 18:
+            return {"level": "Dominante", "emoji": "⭐"}
+        elif score >= 14:
+            return {"level": "Forte", "emoji": "🟢"}
+        elif score >= 8:
+            return {"level": "Fonctionnelle", "emoji": "🟡"}
+        else:
+            return {"level": "À développer", "emoji": "🔴"}
+    
+    results = {
+        skill: {
+            "score": score,
+            **get_interpretation(score)
+        }
+        for skill, score in skill_scores.items()
+    }
+    
+    # Update player stats (add quiz scores to existing stats)
+    player = await db.players.find_one({"user_id": current_user["_id"]})
+    if player:
+        current_stats = player.get("stats", {})
+        new_stats = {
+            "communication": current_stats.get("communication", 5) + skill_scores["communication"],
+            "leadership": current_stats.get("leadership", 5) + skill_scores["leadership"],
+            "resilience": current_stats.get("resilience", 5) + skill_scores["resilience"],
+            "influence": current_stats.get("influence", 5) + skill_scores["influence"],
+            "organisation": current_stats.get("organisation", 5) + skill_scores["organisation"],
+            "relationnel": current_stats.get("relationnel", 5) + skill_scores["relationnel"],
+            "analyse": current_stats.get("analyse", 5) + skill_scores["analyse"],
+            "adaptabilite": current_stats.get("adaptabilite", 5) + skill_scores["adaptabilite"]
+        }
+        
+        await db.players.update_one(
+            {"user_id": current_user["_id"]},
+            {
+                "$set": {
+                    "stats": new_stats,
+                    "quiz_completed": True,
+                    "quiz_results": results,
+                    "updated_at": datetime.utcnow()
+                }
+            }
+        )
+    
+    # Find top 3 skills
+    sorted_skills = sorted(skill_scores.items(), key=lambda x: x[1], reverse=True)
+    top_skills = sorted_skills[:3]
+    
+    return {
+        "message": "Quiz terminé !",
+        "results": results,
+        "top_skills": [
+            {"skill": skill, "score": score, **get_interpretation(score)}
+            for skill, score in top_skills
+        ],
+        "skill_scores": skill_scores
+    }
+
+@api_router.post("/quiz/skip")
+async def skip_quiz(current_user: dict = Depends(get_current_user)):
+    """Mark quiz as skipped"""
+    await db.players.update_one(
+        {"user_id": current_user["_id"]},
+        {
+            "$set": {
+                "quiz_skipped": True,
+                "updated_at": datetime.utcnow()
+            }
+        }
+    )
+    return {"message": "Quiz passé"}
+
 # ============== PLAYER ENDPOINTS ==============
 
 @api_router.post("/player/create")

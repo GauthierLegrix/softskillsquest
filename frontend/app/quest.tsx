@@ -345,7 +345,7 @@ export default function QuestScreen() {
     );
   }
 
-  // Quest gameplay - New Design
+  // Quest gameplay - Chat Style Interface
   return (
     <View style={styles.gameContainer}>
       {/* Header HUD */}
@@ -370,9 +370,9 @@ export default function QuestScreen() {
         </View>
       </SafeAreaView>
 
-      {/* Main Content */}
+      {/* Main Content - Chat takes all space except footer */}
       <View style={styles.mainContent}>
-        {/* Chat History - Scrollable */}
+        {/* Chat History - Scrollable, fills available space */}
         <ScrollView 
           ref={scrollViewRef}
           style={styles.chatHistory}
@@ -415,91 +415,92 @@ export default function QuestScreen() {
               </View>
             );
           })}
-        </ScrollView>
-
-        {/* Current Speaker Avatar - Large */}
-        {currentSpeaker && currentQuestState?.type === 'DIALOGUE_SCENE' && (
-          <View style={styles.speakerContainer}>
-            {NPC_FACES[currentSpeaker.npc_id] ? (
-              <Image 
-                source={NPC_FACES[currentSpeaker.npc_id]} 
-                style={styles.speakerAvatar}
-                resizeMode="contain"
-              />
-            ) : (
-              <View style={styles.speakerAvatarFallback}>
-                <TopDownAvatar color={currentSpeaker.avatar_color} size={120} />
-              </View>
-            )}
-          </View>
-        )}
-
-        {/* Current Dialogue Box */}
-        {currentQuestState?.type === 'DIALOGUE_SCENE' && currentQuestState.dialogue && (
-          <TouchableOpacity 
-            style={styles.dialogueBox}
-            onPress={handleAdvance}
-            activeOpacity={0.9}
-          >
-            <View style={styles.dialogueHeader}>
-              <Text style={styles.dialogueSpeaker}>
-                {currentQuestState.dialogue[questDialogueIndex]?.speaker === 'PLAYER'
-                  ? player?.avatar_name || 'Vous'
-                  : currentSpeaker?.name || 'NPC'}
+          
+          {/* Show resolution in chat area if quest is at resolution state */}
+          {currentQuestState?.type === 'RESOLUTION' && (
+            <View style={styles.resolutionInChat}>
+              <Ionicons name="checkmark-circle" size={50} color={COLORS.success} />
+              <Text style={styles.resolutionTitle}>Quête terminée</Text>
+              <Text style={styles.resolutionText}>
+                Tu as terminé cette quête avec succès.
               </Text>
             </View>
-            <Text style={styles.dialogueText}>
-              {currentQuestState.dialogue[questDialogueIndex]?.text}
-            </Text>
-            <Text style={styles.dialogueContinue}>Toucher pour continuer</Text>
-          </TouchableOpacity>
-        )}
+          )}
+        </ScrollView>
 
-        {/* Choices */}
-        {currentQuestState?.type === 'CHOICE' && currentQuestState.choices && (
-          <View style={styles.choicesContainer}>
-            <Text style={styles.choicesPrompt}>{currentQuestState.prompt}</Text>
-            {currentQuestState.choices.map((choice, index) => (
+        {/* Footer - Fixed at bottom */}
+        <View style={styles.footer}>
+          {/* Current Dialogue Box */}
+          {currentQuestState?.type === 'DIALOGUE_SCENE' && currentQuestState.dialogue && currentQuestState.dialogue[questDialogueIndex] && (
+            <TouchableOpacity 
+              style={styles.dialogueBox}
+              onPress={handleAdvance}
+              activeOpacity={0.9}
+            >
+              <View style={styles.dialogueHeader}>
+                <Text style={styles.dialogueSpeaker}>
+                  {currentQuestState.dialogue[questDialogueIndex]?.speaker === 'PLAYER'
+                    ? player?.avatar_name || 'Vous'
+                    : currentSpeaker?.name || 'NPC'}
+                </Text>
+              </View>
+              <Text style={styles.dialogueText}>
+                {currentQuestState.dialogue[questDialogueIndex]?.text}
+              </Text>
+              <Text style={styles.dialogueContinue}>Toucher pour continuer</Text>
+            </TouchableOpacity>
+          )}
+
+          {/* Choices - Fixed at bottom */}
+          {currentQuestState?.type === 'CHOICE' && currentQuestState.choices && currentQuestState.choices.length > 0 && (
+            <View style={styles.choicesContainer}>
+              <Text style={styles.choicesPrompt}>{currentQuestState.prompt || 'Que fais-tu ?'}</Text>
+              <ScrollView style={styles.choicesScroll} showsVerticalScrollIndicator={false}>
+                {currentQuestState.choices.map((choice: any, index: number) => (
+                  <TouchableOpacity
+                    key={index}
+                    style={styles.choiceButton}
+                    onPress={() => handleSelectChoice(choice)}
+                    disabled={isLoading}
+                  >
+                    <Text style={styles.choiceText}>{choice.text || `Option ${index + 1}`}</Text>
+                    {choice.stat_requirement && (
+                      <View style={styles.choiceRequirement}>
+                        <Text style={styles.choiceRequirementText}>
+                          {choice.stat_requirement.stat} {choice.stat_requirement.value}+
+                        </Text>
+                      </View>
+                    )}
+                  </TouchableOpacity>
+                ))}
+              </ScrollView>
+            </View>
+          )}
+
+          {/* Resolution Button - Fixed at bottom */}
+          {currentQuestState?.type === 'RESOLUTION' && (
+            <View style={styles.resolutionFooter}>
               <TouchableOpacity
-                key={index}
-                style={styles.choiceButton}
-                onPress={() => handleSelectChoice(choice)}
+                style={styles.finishButton}
+                onPress={handleCompleteQuest}
                 disabled={isLoading}
               >
-                <Text style={styles.choiceText}>{choice.text}</Text>
-                {choice.stat_requirement && (
-                  <View style={styles.choiceRequirement}>
-                    <Text style={styles.choiceRequirementText}>
-                      {choice.stat_requirement.stat} {choice.stat_requirement.value}+
-                    </Text>
-                  </View>
+                {isLoading ? (
+                  <ActivityIndicator color={COLORS.dark} />
+                ) : (
+                  <Text style={styles.finishButtonText}>Voir le débriefing</Text>
                 )}
               </TouchableOpacity>
-            ))}
-          </View>
-        )}
-
-        {/* Resolution */}
-        {currentQuestState?.type === 'RESOLUTION' && (
-          <View style={styles.resolutionContainer}>
-            <Ionicons name="checkmark-circle" size={60} color={COLORS.success} />
-            <Text style={styles.resolutionTitle}>Quête terminée</Text>
-            <Text style={styles.resolutionText}>
-              Tu as terminé cette quête avec succès.
-            </Text>
-            <TouchableOpacity
-              style={styles.finishButton}
-              onPress={handleCompleteQuest}
-              disabled={isLoading}
-            >
-              {isLoading ? (
-                <ActivityIndicator color={COLORS.dark} />
-              ) : (
-                <Text style={styles.finishButtonText}>Voir le débriefing</Text>
-              )}
-            </TouchableOpacity>
-          </View>
-        )}
+            </View>
+          )}
+          
+          {/* Empty state when nothing to show */}
+          {!currentQuestState && questStarted && (
+            <View style={styles.emptyFooter}>
+              <Text style={styles.emptyFooterText}>Chargement...</Text>
+            </View>
+          )}
+        </View>
       </View>
 
       {/* Loading overlay */}

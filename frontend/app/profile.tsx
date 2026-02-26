@@ -27,6 +27,7 @@ import { StatsBar } from '../src/components/StatsBar';
 import { StressMeter } from '../src/components/StressMeter';
 import { COLORS, SPACING, FONTS } from '../src/theme/colors';
 import api from '../src/services/api';
+import { AnimatedSkillBar } from '../src/components/AnimatedSkillBar';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 

@@ -533,6 +533,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: SPACING.sm,
   },
+  questGiverAvatar: {
+    width: 28,
+    height: 36,
+    borderRadius: 4,
+  },
   questGiverName: {
     fontSize: FONTS.sizes.sm,
     color: COLORS.primary,

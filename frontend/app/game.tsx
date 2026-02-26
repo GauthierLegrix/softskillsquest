@@ -1091,16 +1091,19 @@ const styles = StyleSheet.create({
     borderColor: COLORS.primary,
     opacity: 0.5,
   },
-  bottomPanel: {
+  // NPC interaction bubble (appears above NPC)
+  npcBubble: {
     position: 'absolute',
-    bottom: 30,
-    left: SPACING.md,
-    right: SPACING.md,
-    flexDirection: 'row',
+    width: 140,
     alignItems: 'center',
+    zIndex: 200,
+  },
+  npcBubbleContent: {
     backgroundColor: COLORS.white,
-    borderRadius: 16,
-    padding: SPACING.md,
+    borderRadius: 12,
+    paddingVertical: SPACING.sm,
+    paddingHorizontal: SPACING.md,
+    alignItems: 'center',
     borderWidth: 2,
     borderColor: COLORS.dark,
     elevation: 5,
@@ -1109,35 +1112,36 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.2,
     shadowRadius: 4,
   },
-  panelAvatar: {
-    width: 50,
-    height: 50,
-    marginRight: SPACING.md,
-  },
-  panelInfo: {
-    flex: 1,
-  },
-  panelName: {
+  npcBubbleName: {
     fontFamily: 'Montserrat_600SemiBold',
-    color: COLORS.dark,
-    fontSize: FONTS.sizes.md,
-  },
-  panelRole: {
-    color: COLORS.textSecondary,
     fontSize: FONTS.sizes.sm,
+    color: COLORS.dark,
+    marginBottom: SPACING.xs,
   },
-  chatButton: {
+  npcBubbleButton: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: COLORS.dark,
-    paddingHorizontal: SPACING.md,
-    paddingVertical: SPACING.sm,
-    borderRadius: 20,
+    paddingHorizontal: SPACING.sm,
+    paddingVertical: 6,
+    borderRadius: 14,
   },
-  chatButtonText: {
+  npcBubbleButtonText: {
     fontFamily: 'Montserrat_600SemiBold',
+    fontSize: FONTS.sizes.xs,
     color: COLORS.white,
-    marginLeft: SPACING.xs,
+    marginLeft: 4,
+  },
+  npcBubbleTail: {
+    width: 0,
+    height: 0,
+    borderLeftWidth: 8,
+    borderRightWidth: 8,
+    borderTopWidth: 10,
+    borderLeftColor: 'transparent',
+    borderRightColor: 'transparent',
+    borderTopColor: COLORS.dark,
+    marginTop: -1,
   },
   hintPanel: {
     position: 'absolute',

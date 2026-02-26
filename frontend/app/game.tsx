@@ -1662,10 +1662,27 @@ export default function GameScreen() {
                   <Text style={styles.bubbleInstruction}>{currentQuestInfo.instruction}</Text>
                   <TouchableOpacity
                     style={styles.bubbleActionButton}
-                    onPress={() => {
+                    onPress={async () => {
                       setShowQuestBubble(false);
                       if (currentQuestInfo.status === 'in_progress') {
-                        router.push(`/quest?questId=${currentQuestInfo.questId}`);
+                        // Check if this quest has interactive objectives
+                        try {
+                          const response = await api.get('/quests');
+                          const quest = response.data.find((q: any) => q.quest_id === currentQuestInfo.questId);
+                          const hasInteractiveObjectives = quest?.objectives?.some(
+                            (obj: any) => ['GO_TO_ZONE', 'INTERACT_MARKER', 'DIALOGUE_CHOICE', 'LEAVE_ZONE'].includes(obj.type)
+                          );
+                          if (hasInteractiveObjectives && quest) {
+                            // Start interactive mode
+                            setActiveQuestData(quest);
+                            setShowObjectiveTracker(true);
+                            setShowQuestBubble(true);
+                          } else {
+                            router.push(`/quest?questId=${currentQuestInfo.questId}`);
+                          }
+                        } catch (e) {
+                          router.push(`/quest?questId=${currentQuestInfo.questId}`);
+                        }
                       } else {
                         router.push('/quests');
                       }

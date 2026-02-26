@@ -779,21 +779,105 @@ export default function GameScreen() {
         resizeMode="contain"
       />
       
-      {/* Top overlay with buttons - positioned at top */}
-      <View style={styles.topOverlay}>
-        <View style={styles.topLeft}>
-          {/* Empty - Editor button moved to map */}
+      {/* Game HUD Header - Video Game Style */}
+      <View style={styles.gameHud}>
+        {/* Top Row: Avatar + XP Bar + Action Buttons */}
+        <View style={styles.hudTopRow}>
+          {/* Player Info Section */}
+          <TouchableOpacity style={styles.hudPlayerSection} onPress={() => router.push('/profile')}>
+            {/* Avatar with Level Badge */}
+            <View style={styles.hudAvatarContainer}>
+              {player.selected_avatar && PLAYER_AVATARS[player.selected_avatar] ? (
+                <Image
+                  source={PLAYER_AVATARS[player.selected_avatar]}
+                  style={styles.hudAvatar}
+                />
+              ) : (
+                <View style={styles.hudAvatarFallback}>
+                  <Ionicons name="person" size={20} color={COLORS.white} />
+                </View>
+              )}
+              <View style={styles.hudLevelBadge}>
+                <Text style={styles.hudLevelText}>{player.level}</Text>
+              </View>
+            </View>
+            
+            {/* XP Bar */}
+            <View style={styles.hudXpSection}>
+              <View style={styles.hudXpBarBg}>
+                <View 
+                  style={[
+                    styles.hudXpBarFill, 
+                    { width: `${Math.min(100, (player.xp % 100))}%` }
+                  ]} 
+                />
+              </View>
+              <Text style={styles.hudXpText}>{player.xp} XP</Text>
+            </View>
+          </TouchableOpacity>
+          
+          {/* Action Buttons */}
+          <View style={styles.hudActions}>
+            <TouchableOpacity style={styles.hudActionBtn} onPress={() => router.push('/challenges')}>
+              <Ionicons name="trophy" size={18} color={COLORS.primary} />
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.hudActionBtn} onPress={() => router.push('/quests')}>
+              <Ionicons name="map" size={18} color={COLORS.dark} />
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.hudActionBtn} onPress={() => router.push('/profile')}>
+              <Ionicons name="settings" size={18} color={COLORS.dark} />
+            </TouchableOpacity>
+          </View>
         </View>
-        <View style={styles.topRight}>
-          <TouchableOpacity style={styles.topButton} onPress={() => router.push('/challenges')}>
-            <Ionicons name="trophy" size={22} color={COLORS.primary} />
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.topButton} onPress={() => router.push('/quests')}>
-            <Ionicons name="list" size={22} color={COLORS.dark} />
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.topButton} onPress={() => router.push('/profile')}>
-            <Ionicons name="person-circle" size={24} color={COLORS.dark} />
-          </TouchableOpacity>
+        
+        {/* Bottom Row: Key Stats */}
+        <View style={styles.hudStatsRow}>
+          {/* Stress Indicator */}
+          <View style={styles.hudStatItem}>
+            <Ionicons 
+              name="pulse" 
+              size={14} 
+              color={player.stress > 70 ? '#FF4444' : player.stress > 40 ? '#FFAA00' : '#44BB44'} 
+            />
+            <View style={styles.hudStatBarBg}>
+              <View 
+                style={[
+                  styles.hudStatBarFill, 
+                  { 
+                    width: `${player.stress}%`,
+                    backgroundColor: player.stress > 70 ? '#FF4444' : player.stress > 40 ? '#FFAA00' : '#44BB44'
+                  }
+                ]} 
+              />
+            </View>
+            <Text style={styles.hudStatValue}>{player.stress}%</Text>
+          </View>
+          
+          {/* Key Skills - Top 3 */}
+          {['communication', 'organisation', 'resilience'].map((skill) => {
+            const value = (player.stats as Record<string, number>)[skill] || 0;
+            const skillIcons: Record<string, string> = {
+              'communication': 'chatbubbles',
+              'organisation': 'calendar',
+              'resilience': 'shield',
+            };
+            const skillColors: Record<string, string> = {
+              'communication': '#4A90D9',
+              'organisation': '#9B59B6',
+              'resilience': '#27AE60',
+            };
+            return (
+              <View key={skill} style={styles.hudStatItem}>
+                <Ionicons name={skillIcons[skill] as any} size={14} color={skillColors[skill]} />
+                <View style={styles.hudStatBarBg}>
+                  <View 
+                    style={[styles.hudStatBarFill, { width: `${value}%`, backgroundColor: skillColors[skill] }]} 
+                  />
+                </View>
+                <Text style={styles.hudStatValue}>{value}</Text>
+              </View>
+            );
+          })}
         </View>
       </View>
 

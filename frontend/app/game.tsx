@@ -937,8 +937,7 @@ export default function GameScreen() {
             onPress={() => {
               const npc = npcs.find(n => n.npc_id === npcId);
               if (npc) {
-                setSelectedNPC(npc);
-                setShowNPCModal(true);
+                setSelectedNpcForCard(npc);
               }
             }}
           >

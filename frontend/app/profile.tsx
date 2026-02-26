@@ -36,6 +36,18 @@ const AVATAR_SPACING = 10;
 // PDF Resource URL (placeholder - to be replaced with actual files later)
 const RESOURCE_PDF_URL = 'https://customer-assets.emergentagent.com/job_51728df2-e6e1-4077-bddf-921b52de7171/artifacts/fhs9mbtr_Tableau_%20Note%2026000043_17022026.pdf';
 
+// Player avatars for selection
+const PLAYER_AVATARS = [
+  { id: 'homme_1', source: require('../assets/images/player_avatars/homme_1.png') },
+  { id: 'homme_2', source: require('../assets/images/player_avatars/homme_2.png') },
+  { id: 'homme_3', source: require('../assets/images/player_avatars/homme_3.png') },
+  { id: 'homme_4', source: require('../assets/images/player_avatars/homme_4.png') },
+  { id: 'femme_1', source: require('../assets/images/player_avatars/femme_1.png') },
+  { id: 'femme_2', source: require('../assets/images/player_avatars/femme_2.png') },
+  { id: 'femme_3', source: require('../assets/images/player_avatars/femme_3.png') },
+  { id: 'femme_4', source: require('../assets/images/player_avatars/femme_4.png') },
+];
+
 // NPC Sprites mapping
 const NPC_SPRITES: { [key: string]: any } = {
   NPC_MARC_SENIOR: require('../assets/images/npcs/marc_senior.png'),

@@ -1846,14 +1846,18 @@ async def chat_with_npc(request: NPCChatRequest, current_user: dict = Depends(ge
         
         challenge_context = f"""
 
-CONTEXTE DÉFI EN COURS:
-- Le joueur essaie de te convaincre pour un projet (PLV/marketing)
-- Tu es réticent au début car ça implique un budget
-- Si le joueur fait au moins {min_messages} messages pertinents ET te pose une question du type "Est-ce que tu valides ?", "Tu es d'accord ?", "On fait comme ça ?", tu peux répondre favorablement
-- Messages actuels du joueur: {current_msgs}/{min_messages}
-- Si tu acceptes la proposition après suffisamment d'échanges, inclus EXACTEMENT les mots "{success_keyword}" dans ta réponse
-- Exemples de validation: "Bon, d'accord, je valide le budget.", "Ok je valide, mais surveille les dépenses.", "Allez, je valide ton projet."
-- Ne valide PAS trop facilement, fais-le travailler un peu !"""
+IMPORTANT - DÉFI DE NÉGOCIATION EN COURS:
+Le joueur essaie de te convaincre d'approuver un projet PLV/marketing.
+
+RÈGLES DU DÉFI:
+1. Au début, sois réticent (c'est un investissement)
+2. Le joueur doit envoyer au moins {min_messages} messages pour te convaincre
+3. Messages actuels du joueur: {current_msgs}/{min_messages}
+4. Quand le joueur te demande explicitement si tu valides/approuves/es d'accord ET qu'il a fait au moins {min_messages} messages:
+   - Tu DOIS inclure exactement les mots "{success_keyword}" dans ta réponse
+   - Exemple: "Bon d'accord, je valide ton projet." ou "OK, je valide le budget."
+5. Si le joueur n'a pas encore fait {min_messages} messages, reste réticent
+6. NE DIS JAMAIS "feu vert" ou "d'accord" sans inclure "{success_keyword}" quand tu acceptes"""
     
     # Get relationship data
     relationship = None

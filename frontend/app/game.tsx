@@ -414,6 +414,42 @@ export default function GameScreen() {
     return activeChallenge.target_npc_id === nearbyNPC.npc_id;
   }, [nearbyNPC, activeChallenge, challengeStatus]);
 
+  // Check if player is in target room
+  const currentRoom = useMemo(() => {
+    for (const [roomId, zone] of Object.entries(ROOM_ZONES)) {
+      if (playerPos.x >= zone.minX && playerPos.x <= zone.maxX &&
+          playerPos.y >= zone.minY && playerPos.y <= zone.maxY) {
+        return roomId;
+      }
+    }
+    return null;
+  }, [playerPos.x, playerPos.y]);
+
+  // Track if we already triggered the room-based action to avoid repeated triggers
+  const roomTriggerRef = useRef<string | null>(null);
+
+  // Auto-open quest when player enters target room
+  useEffect(() => {
+    if (!currentRoom || !currentQuestInfo) return;
+    
+    // Check if current quest has a target room
+    if (currentQuestInfo.targetRoom === currentRoom && currentQuestInfo.status === 'in_progress') {
+      // Avoid triggering multiple times for same room/quest combo
+      const triggerKey = `${currentQuestInfo.questId}_${currentRoom}`;
+      if (roomTriggerRef.current !== triggerKey) {
+        roomTriggerRef.current = triggerKey;
+        console.log(`Player entered target room: ${currentRoom}, opening quest ${currentQuestInfo.questId}`);
+        // Navigate to quest page
+        router.push(`/quest?questId=${currentQuestInfo.questId}`);
+      }
+    }
+  }, [currentRoom, currentQuestInfo]);
+
+  // Reset room trigger when quest changes
+  useEffect(() => {
+    roomTriggerRef.current = null;
+  }, [currentQuestInfo?.questId]);
+
   // Handle challenge success
   const handleChallengeSuccess = async () => {
     if (challengeTimerRef.current) {

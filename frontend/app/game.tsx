@@ -1421,7 +1421,18 @@ export default function GameScreen() {
                     if (activeQuestData) {
                       setShowObjectiveTracker(true);
                     } else if (currentQuestInfo.status === 'in_progress') {
-                      router.push(`/quest?questId=${currentQuestInfo.questId}`);
+                      // Check if this quest has interactive objectives
+                      const quest = availableQuests.find(q => q.quest_id === currentQuestInfo.questId);
+                      const hasInteractiveObjectives = quest?.objectives?.some(
+                        (obj: any) => ['GO_TO_ZONE', 'INTERACT_MARKER', 'DIALOGUE_CHOICE', 'LEAVE_ZONE'].includes(obj.type)
+                      );
+                      if (hasInteractiveObjectives && quest) {
+                        // Start interactive mode
+                        setActiveQuestData(quest);
+                        setShowObjectiveTracker(true);
+                      } else {
+                        router.push(`/quest?questId=${currentQuestInfo.questId}`);
+                      }
                     } else {
                       router.push('/quests');
                     }

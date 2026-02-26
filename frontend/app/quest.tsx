@@ -108,13 +108,18 @@ export default function QuestScreen() {
     init();
   }, [activeQuestId]);
   
-  // Auto-start if quest is already in progress
+  // Auto-start if quest is already in progress or at resolution
   useEffect(() => {
-    if (isQuestInProgress && !questStarted) {
-      setQuestStarted(true);
-      setQuestState(questProgress?.current_state || 'S1_INTRO');
+    if (!questStarted && questProgress) {
+      if (isQuestInProgress) {
+        console.log('Restoring quest in progress, state:', questProgress?.current_state);
+        setQuestStarted(true);
+        // Restore the current state
+        const savedState = questProgress?.current_state || 'S1_INTRO';
+        setQuestState(savedState);
+      }
     }
-  }, [isQuestInProgress, questStarted, questProgress]);
+  }, [isQuestInProgress, questStarted, questProgress, currentQuest]);
 
   // Add dialogue to chat history when dialogue changes
   useEffect(() => {

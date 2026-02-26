@@ -48,6 +48,36 @@ promotion_score =
 - Contextual NPC buttons: "Quête" / "Défi" (yellow) vs "Discuter" (black)
 - Auto-navigation when entering target rooms
 - Career section in profile with progression bar
+- **NEW: Redesigned profile page with prominent key skills display**
+
+## Profile Page (Redesigned - Feb 26, 2025)
+### Layout Structure
+1. **Hero Section** (dark card, compact)
+   - Avatar with edit badge
+   - Player name, career title badge
+   - Level & XP display
+   
+2. **Key Skills Card** (prominent, yellow border)
+   - Displays 3 key skills for current career role
+   - Each skill shows: icon, name, value, progress bar
+   - Visual emphasis with star icon in header
+   
+3. **Quick Stats Row** (2 columns)
+   - Stress meter with colored indicator
+   - Reputation score
+   
+4. **Career Progression Card** (dark)
+   - Progress bar to next promotion
+   - Points display
+   - "Postuler" button when eligible
+   
+5. **Collapsible Other Stats** (toggle)
+   - Shows non-key skills in compact format
+   
+6. **Tabs** (Relations / Inventaire)
+   - Light background pills style
+   - Relations with NPC avatars
+   - Inventory with resources & badges
 
 ## Room Zones (for auto-navigation)
 - salle_reunion: x: 0.60-0.95, y: 0.30-0.55
@@ -67,6 +97,16 @@ promotion_score =
 ---
 
 ## Changelog
+
+### February 26, 2025 (Session 3)
+- **Redesigned "Mon profil" page** with modern UI:
+  - New compact hero section with horizontal layout
+  - **Prominent key skills card** (yellow border) showing 3 role-specific skills
+  - Quick stats row (Stress + Reputation) in compact format
+  - Career progression card with progress bar
+  - Collapsible toggle for non-key skills
+  - Simplified tabs (Relations/Inventaire only)
+  - Cleaned up code: removed duplicate styles, unused career styles
 
 ### February 26, 2025 (Session 2)
 - Added career progression system (7 levels)
@@ -96,9 +136,11 @@ promotion_score =
 - [x] Career system Phase 1 (UI + basic promotion logic)
 - [x] Contextual NPC buttons
 - [x] Auto-navigation by zones
+- [x] Redesign profile page with key skills focus
 
 ### P1 (Next)
-- [ ] Define weights for all promotion levels
+- [ ] Fix Editor Mode (`SyntaxError` in game.tsx)
+- [ ] Define weights for all promotion levels (currently only Collaborateur → Chef de projet)
 - [ ] Add promotion celebration modal
 - [ ] Track global_xp in quests/challenges
 - [ ] Boss Quest system (promotion requirement)
@@ -106,8 +148,11 @@ promotion_score =
 ### P2 (Tech Debt)
 - [ ] Migrate hardcoded data to MongoDB
 - [ ] Refactor game.tsx into smaller components
+- [ ] Fix TypeScript type errors across the codebase
 
 ### Backlog
 - [ ] New rooms/NPCs unlocked by promotion
 - [ ] Level-specific quests
 - [ ] Tutorial system
+- [ ] Relationship system implementation
+- [ ] Cloud synchronization

@@ -429,6 +429,122 @@ NPCS = [
     }
 ]
 
+# ============== SOFT SKILLS QUIZ DATA ==============
+
+SOFT_SKILLS_QUIZ = {
+    "quiz_id": "SOFT_SKILLS_SCAN",
+    "title": "Soft Skills Scan",
+    "description": "Découvre tes compétences relationnelles dominantes",
+    "questions": [
+        {
+            "id": "Q1",
+            "text": "Un projet prend du retard. Que fais-tu ?",
+            "choices": [
+                {"id": "A", "text": "Je rassemble l'équipe pour clarifier la situation.", "skills": {"communication": 2, "leadership": 2}},
+                {"id": "B", "text": "Je restructure le planning immédiatement.", "skills": {"organisation": 2, "leadership": 2}},
+                {"id": "C", "text": "J'analyse les causes précises du retard.", "skills": {"analyse": 2, "organisation": 2}},
+                {"id": "D", "text": "Je garde mon calme et j'avance malgré la pression.", "skills": {"resilience": 2, "adaptabilite": 2}}
+            ]
+        },
+        {
+            "id": "Q2",
+            "text": "Un collègue conteste ton idée en réunion.",
+            "choices": [
+                {"id": "A", "text": "Je reformule mon idée pour la rendre plus claire.", "skills": {"communication": 2, "influence": 2}},
+                {"id": "B", "text": "Je cherche un compromis gagnant-gagnant.", "skills": {"relationnel": 2, "influence": 2}},
+                {"id": "C", "text": "J'argumente avec des faits précis.", "skills": {"analyse": 2, "influence": 2}},
+                {"id": "D", "text": "Je prends du recul avant de répondre.", "skills": {"resilience": 2, "adaptabilite": 2}}
+            ]
+        },
+        {
+            "id": "Q3",
+            "text": "Tu as plusieurs tâches urgentes en même temps.",
+            "choices": [
+                {"id": "A", "text": "Je priorise et fais une liste claire.", "skills": {"organisation": 2, "leadership": 2}},
+                {"id": "B", "text": "Je délègue si possible.", "skills": {"leadership": 2, "analyse": 2}},
+                {"id": "C", "text": "J'analyse l'impact de chaque tâche.", "skills": {"analyse": 2, "influence": 2}},
+                {"id": "D", "text": "Je m'adapte en temps réel selon les imprévus.", "skills": {"adaptabilite": 2, "resilience": 2}}
+            ]
+        },
+        {
+            "id": "Q4",
+            "text": "Un client est mécontent.",
+            "choices": [
+                {"id": "A", "text": "Je l'écoute attentivement.", "skills": {"relationnel": 2, "communication": 2}},
+                {"id": "B", "text": "Je propose une solution rapidement.", "skills": {"leadership": 2, "adaptabilite": 2}},
+                {"id": "C", "text": "Je garde mon calme malgré la tension.", "skills": {"resilience": 2, "adaptabilite": 2}},
+                {"id": "D", "text": "Je reformule son besoin pour mieux comprendre.", "skills": {"communication": 2, "analyse": 2}}
+            ]
+        },
+        {
+            "id": "Q5",
+            "text": "On te confie un projet flou et mal défini.",
+            "choices": [
+                {"id": "A", "text": "Je pose des questions pour clarifier.", "skills": {"communication": 2, "analyse": 2}},
+                {"id": "B", "text": "Je structure un plan d'action.", "skills": {"organisation": 2, "leadership": 2}},
+                {"id": "C", "text": "J'avance malgré l'incertitude.", "skills": {"adaptabilite": 2, "resilience": 2}},
+                {"id": "D", "text": "Je cherche à aligner tout le monde autour d'une vision.", "skills": {"leadership": 2, "influence": 2}}
+            ]
+        },
+        {
+            "id": "Q6",
+            "text": "Un changement imprévu bouleverse ton organisation.",
+            "choices": [
+                {"id": "A", "text": "J'ajuste mes priorités.", "skills": {"organisation": 2, "adaptabilite": 2}},
+                {"id": "B", "text": "Je motive l'équipe à rester positive.", "skills": {"leadership": 2, "relationnel": 2}},
+                {"id": "C", "text": "J'analyse rapidement les nouvelles contraintes.", "skills": {"analyse": 2, "organisation": 2}},
+                {"id": "D", "text": "Je garde confiance malgré la pression.", "skills": {"resilience": 2, "adaptabilite": 2}}
+            ]
+        },
+        {
+            "id": "Q7",
+            "text": "Tu dois convaincre quelqu'un d'adopter ton idée.",
+            "choices": [
+                {"id": "A", "text": "Je construis un argumentaire logique.", "skills": {"analyse": 2, "influence": 2}},
+                {"id": "B", "text": "J'adapte mon discours à la personne.", "skills": {"communication": 2, "adaptabilite": 2}},
+                {"id": "C", "text": "Je crée un climat de confiance.", "skills": {"relationnel": 2, "influence": 2}},
+                {"id": "D", "text": "J'affirme ma position avec assurance.", "skills": {"leadership": 2, "influence": 2}}
+            ]
+        },
+        {
+            "id": "Q8",
+            "text": "Un conflit éclate dans ton équipe.",
+            "choices": [
+                {"id": "A", "text": "Je facilite le dialogue.", "skills": {"communication": 2, "relationnel": 2}},
+                {"id": "B", "text": "J'essaie de comprendre les deux points de vue.", "skills": {"analyse": 2, "relationnel": 2}},
+                {"id": "C", "text": "Je tranche rapidement pour avancer.", "skills": {"leadership": 2, "organisation": 2}},
+                {"id": "D", "text": "Je garde une posture neutre et stable.", "skills": {"resilience": 2, "adaptabilite": 2}}
+            ]
+        },
+        {
+            "id": "Q9",
+            "text": "On te donne un objectif ambitieux.",
+            "choices": [
+                {"id": "A", "text": "Je découpe en étapes concrètes.", "skills": {"organisation": 2, "analyse": 2}},
+                {"id": "B", "text": "Je motive les autres à me suivre.", "skills": {"leadership": 2, "influence": 2}},
+                {"id": "C", "text": "J'analyse les risques.", "skills": {"analyse": 2, "resilience": 2}},
+                {"id": "D", "text": "Je persévère même si c'est difficile.", "skills": {"resilience": 2, "adaptabilite": 2}}
+            ]
+        },
+        {
+            "id": "Q10",
+            "text": "Tu arrives dans un environnement totalement nouveau.",
+            "choices": [
+                {"id": "A", "text": "J'observe et j'analyse avant d'agir.", "skills": {"analyse": 2, "adaptabilite": 2}},
+                {"id": "B", "text": "Je crée rapidement du lien avec les autres.", "skills": {"relationnel": 2, "communication": 2}},
+                {"id": "C", "text": "Je teste différentes approches.", "skills": {"adaptabilite": 2, "leadership": 2}},
+                {"id": "D", "text": "Je communique pour comprendre les attentes.", "skills": {"communication": 2, "relationnel": 2}}
+            ]
+        }
+    ],
+    "interpretation": {
+        "0-6": {"level": "À développer", "emoji": "🔴"},
+        "8-12": {"level": "Fonctionnelle", "emoji": "🟡"},
+        "14-16": {"level": "Forte", "emoji": "🟢"},
+        "18+": {"level": "Dominante", "emoji": "⭐"}
+    }
+}
+
 # ============== QUEST DATA ==============
 
 # List to store all quests

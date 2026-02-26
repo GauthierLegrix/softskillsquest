@@ -1821,7 +1821,8 @@ async def chat_with_npc(request: NPCChatRequest, current_user: dict = Depends(ge
     current_msgs = 0
     if player and "challenge_progress" in player:
         for i, cp in enumerate(player["challenge_progress"]):
-            if cp.get("status") == "active":
+            # Check for active challenges (status can be "active" or "in_progress")
+            if cp.get("status") in ["active", "in_progress"]:
                 challenge = get_challenge_by_id(cp["challenge_id"])
                 if challenge and challenge.get("type") == "conversation":
                     if challenge["requirements"].get("target_npc_id") == request.npc_id:
@@ -1833,6 +1834,7 @@ async def chat_with_npc(request: NPCChatRequest, current_user: dict = Depends(ge
                             {"user_id": current_user["_id"], "challenge_progress.challenge_id": cp["challenge_id"]},
                             {"$inc": {"challenge_progress.$.messages_sent": 1}}
                         )
+                        print(f"CHALLENGE DETECTED: {challenge['challenge_id']}, msgs={current_msgs}")
                         break
     
     # If there's an active challenge, add context for the NPC

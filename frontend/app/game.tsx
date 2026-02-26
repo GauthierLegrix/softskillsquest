@@ -433,14 +433,22 @@ export default function GameScreen() {
     if (!currentRoom || !currentQuestInfo) return;
     
     // Check if current quest has a target room
-    if (currentQuestInfo.targetRoom === currentRoom && currentQuestInfo.status === 'in_progress') {
+    if (currentQuestInfo.targetRoom === currentRoom) {
       // Avoid triggering multiple times for same room/quest combo
       const triggerKey = `${currentQuestInfo.questId}_${currentRoom}`;
       if (roomTriggerRef.current !== triggerKey) {
         roomTriggerRef.current = triggerKey;
-        console.log(`Player entered target room: ${currentRoom}, opening quest ${currentQuestInfo.questId}`);
-        // Navigate to quest page
-        router.push(`/quest?questId=${currentQuestInfo.questId}`);
+        console.log(`Player entered target room: ${currentRoom}, quest status: ${currentQuestInfo.status}`);
+        
+        if (currentQuestInfo.status === 'in_progress') {
+          // Quest already started - open quest page directly
+          console.log(`Opening quest page for ${currentQuestInfo.questId}`);
+          router.push(`/quest?questId=${currentQuestInfo.questId}`);
+        } else if (currentQuestInfo.status === 'available') {
+          // Quest not started yet - open quests list to start it
+          console.log(`Quest not started, opening quests page`);
+          router.push('/quests');
+        }
       }
     }
   }, [currentRoom, currentQuestInfo]);

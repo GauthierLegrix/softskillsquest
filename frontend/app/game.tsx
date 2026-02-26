@@ -339,6 +339,19 @@ export default function GameScreen() {
     loadCareerInfo();
   }, [player?.xp, player?.level]);
 
+  // Initialize interactive quest from navigation params
+  useEffect(() => {
+    if (params.startInteractiveQuest && params.questData) {
+      try {
+        const questData = JSON.parse(params.questData);
+        console.log('Starting interactive quest:', questData.quest_id);
+        startInteractiveQuest(questData);
+      } catch (error) {
+        console.error('Error parsing quest data:', error);
+      }
+    }
+  }, [params.startInteractiveQuest, params.questData]);
+
   // Challenge detection - Check if a challenge should start when quests are completed
   useEffect(() => {
     const checkAndStartChallenge = async () => {

@@ -2040,6 +2040,13 @@ const styles = StyleSheet.create({
     color: '#aaa',
     marginTop: 4,
   },
+  bubbleTapHint: {
+    fontFamily: 'Montserrat_400Regular',
+    fontSize: FONTS.sizes.xs,
+    color: COLORS.primary,
+    marginTop: SPACING.sm,
+    textAlign: 'right',
+  },
   timerInline: {
     backgroundColor: COLORS.primary,
     paddingHorizontal: SPACING.sm,

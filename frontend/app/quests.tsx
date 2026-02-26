@@ -223,7 +223,11 @@ export default function QuestsListScreen() {
                 {/* Quest giver */}
                 {questGiver && (
                   <View style={styles.questGiver}>
-                    <TopDownAvatar color={isLocked ? COLORS.textSecondary : questGiver.avatar_color} size={24} />
+                    {NPC_FACES[questGiver.npc_id] ? (
+                      <Image source={NPC_FACES[questGiver.npc_id]} style={styles.questGiverAvatar} />
+                    ) : (
+                      <TopDownAvatar color={isLocked ? COLORS.textSecondary : questGiver.avatar_color} size={24} />
+                    )}
                     <Text style={[styles.questGiverName, isLocked && styles.questGiverNameLocked]}>
                       {questGiver.name}
                     </Text>

@@ -2250,6 +2250,10 @@ async def get_career_info(current_user: dict = Depends(get_current_user)):
     if next_level_id:
         promotion_info = calculate_promotion_score(player, next_level_id)
     
+    # Get player's accumulated promotion points
+    promotion_score = player.get("promotion_score", 0)
+    total_npc_messages = player.get("total_npc_messages", 0)
+    
     return {
         "current_level": {
             "id": current_level,
@@ -2264,6 +2268,8 @@ async def get_career_info(current_user: dict = Depends(get_current_user)):
             "key_skills": next_level_info["key_skills"],
         } if next_level_info else None,
         "promotion": promotion_info,
+        "promotion_score": promotion_score,  # Points accumulated from challenges and chat
+        "total_npc_messages": total_npc_messages,  # For tracking progress
         "all_levels": [
             {"id": k, "title": v["title"], "order": v["order"]}
             for k, v in sorted(CAREER_LEVELS.items(), key=lambda x: x[1]["order"])

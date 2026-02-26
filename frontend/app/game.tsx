@@ -699,15 +699,21 @@ export default function GameScreen() {
         </View>
 
         {/* NPC interaction bubble - appears above NPC */}
-        {nearbyNPC && !editorMode && (
+        {nearbyNPC && !editorMode && !hideNpcBubble && (
           <View style={[
             styles.npcBubble,
             {
               left: (displayPositions[nearbyNPC.npc_id]?.x || 0.5) * MAP_WIDTH - 70,
-              top: MAP_TOP + (displayPositions[nearbyNPC.npc_id]?.y || 0.5) * MAP_HEIGHT - 75,
+              top: MAP_TOP + (displayPositions[nearbyNPC.npc_id]?.y || 0.5) * MAP_HEIGHT - 85,
             }
           ]}>
             <View style={styles.npcBubbleContent}>
+              <TouchableOpacity 
+                style={styles.npcBubbleClose}
+                onPress={() => setHideNpcBubble(true)}
+              >
+                <Ionicons name="close" size={14} color="#999" />
+              </TouchableOpacity>
               <Text style={styles.npcBubbleName}>{nearbyNPC.name.split(' ')[0]}</Text>
               <TouchableOpacity 
                 style={styles.npcBubbleButton}

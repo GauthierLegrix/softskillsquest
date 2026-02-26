@@ -977,111 +977,150 @@ export default function GameScreen() {
           <View style={styles.playerRing} />
         </View>
 
-        {/* NPC Card - appears when player is near NPC */}
-        {nearbyNPC && !editorMode && !hideNpcBubble && (
-          <View style={styles.npcCardOverlay}>
-            <View style={styles.npcCard}>
-              {/* Close button */}
+        {/* NPC interaction bubble - appears when player is near NPC */}
+        {nearbyNPC && !editorMode && !hideNpcBubble && !selectedNpcForCard && (
+          <View style={[
+            styles.npcBubble,
+            {
+              left: (displayPositions[nearbyNPC.npc_id]?.x || 0.5) * MAP_WIDTH - 70,
+              top: MAP_TOP + (displayPositions[nearbyNPC.npc_id]?.y || 0.5) * MAP_HEIGHT - 85,
+            }
+          ]}>
+            <View style={styles.npcBubbleContent}>
               <TouchableOpacity 
-                style={styles.npcCardClose}
+                style={styles.npcBubbleClose}
                 onPress={() => setHideNpcBubble(true)}
               >
-                <Ionicons name="close" size={20} color="#666" />
+                <Ionicons name="close" size={14} color="#999" />
               </TouchableOpacity>
+              <Text style={styles.npcBubbleName}>{nearbyNPC.name.split(' ')[0]}</Text>
               
-              {/* NPC Avatar */}
-              <View style={styles.npcCardAvatarContainer}>
-                {NPC_FACES[nearbyNPC.npc_id] ? (
-                  <Image 
-                    source={NPC_FACES[nearbyNPC.npc_id]} 
-                    style={styles.npcCardAvatar}
-                    resizeMode="cover"
-                  />
-                ) : (
-                  <View style={[styles.npcCardAvatarFallback, { backgroundColor: nearbyNPC.avatar_color }]}>
-                    <Text style={styles.npcCardAvatarInitial}>{nearbyNPC.name[0]}</Text>
-                  </View>
-                )}
-              </View>
-              
-              {/* NPC Info */}
-              <Text style={styles.npcCardName}>{nearbyNPC.name}</Text>
-              <Text style={styles.npcCardRole}>{nearbyNPC.role}</Text>
-              
-              {/* Personality tags */}
-              {nearbyNPC.personality_tags && nearbyNPC.personality_tags.length > 0 && (
-                <View style={styles.npcCardTags}>
-                  {nearbyNPC.personality_tags.slice(0, 3).map((tag: string, index: number) => (
-                    <View key={index} style={styles.npcCardTag}>
-                      <Text style={styles.npcCardTagText}>{tag}</Text>
-                    </View>
-                  ))}
-                </View>
-              )}
-              
-              {/* Skills */}
-              {nearbyNPC.dominant_skills && nearbyNPC.dominant_skills.length > 0 && (
-                <View style={styles.npcCardSkills}>
-                  <Text style={styles.npcCardSkillsLabel}>Compétences :</Text>
-                  <Text style={styles.npcCardSkillsText}>
-                    {nearbyNPC.dominant_skills.slice(0, 2).join(', ')}
-                  </Text>
-                </View>
-              )}
-              
-              {/* Action Buttons */}
-              <View style={styles.npcCardActions}>
-                {/* Quest button - if NPC is quest-related */}
-                {isNpcQuestRelated && currentQuestInfo && (
-                  <TouchableOpacity 
-                    style={styles.npcCardButtonPrimary}
-                    onPress={() => {
-                      setHideNpcBubble(true);
-                      if (currentQuestInfo.status === 'in_progress') {
-                        router.push(`/quest?questId=${currentQuestInfo.questId}`);
-                      } else {
-                        router.push('/quests');
-                      }
-                    }}
-                  >
-                    <Ionicons name="flag" size={18} color={COLORS.dark} />
-                    <Text style={styles.npcCardButtonTextDark}>Voir la quête</Text>
-                  </TouchableOpacity>
-                )}
-                
-                {/* Challenge button - if NPC is challenge-related */}
-                {isNpcChallengeRelated && activeChallenge && (
-                  <TouchableOpacity 
-                    style={styles.npcCardButtonPrimary}
-                    onPress={() => handleStartChat(nearbyNPC)}
-                  >
-                    <Ionicons 
-                      name={activeChallenge.type === 'timer' ? 'timer' : 'trophy'} 
-                      size={18} 
-                      color={COLORS.dark} 
-                    />
-                    <Text style={styles.npcCardButtonTextDark}>Relever le défi</Text>
-                  </TouchableOpacity>
-                )}
-                
-                {/* Chat button - always visible */}
+              {/* Quest button - if NPC is quest-related */}
+              {isNpcQuestRelated && currentQuestInfo && (
                 <TouchableOpacity 
-                  style={isNpcQuestRelated || isNpcChallengeRelated ? styles.npcCardButtonSecondary : styles.npcCardButtonPrimary}
+                  style={styles.npcBubbleButtonQuest}
                   onPress={() => {
                     setHideNpcBubble(true);
-                    handleStartChat(nearbyNPC);
+                    if (currentQuestInfo.status === 'in_progress') {
+                      router.push(`/quest?questId=${currentQuestInfo.questId}`);
+                    } else {
+                      router.push('/quests');
+                    }
                   }}
                 >
+                  <Ionicons name="flag" size={16} color={COLORS.dark} />
+                  <Text style={styles.npcBubbleButtonTextDark}>Quête</Text>
+                </TouchableOpacity>
+              )}
+              
+              {/* Challenge button - if NPC is challenge-related */}
+              {isNpcChallengeRelated && activeChallenge && (
+                <TouchableOpacity 
+                  style={styles.npcBubbleButtonQuest}
+                  onPress={() => handleStartChat(nearbyNPC)}
+                >
                   <Ionicons 
-                    name="chatbubbles" 
-                    size={18} 
-                    color={isNpcQuestRelated || isNpcChallengeRelated ? COLORS.white : COLORS.dark} 
+                    name={activeChallenge.type === 'timer' ? 'timer' : 'trophy'} 
+                    size={16} 
+                    color={COLORS.dark} 
                   />
-                  <Text style={isNpcQuestRelated || isNpcChallengeRelated ? styles.npcCardButtonTextLight : styles.npcCardButtonTextDark}>
-                    Discuter avec {nearbyNPC.name.split(' ')[0]}
-                  </Text>
+                  <Text style={styles.npcBubbleButtonTextDark}>Défi</Text>
+                </TouchableOpacity>
+              )}
+              
+              {/* Regular chat button - if NPC is not quest or challenge related */}
+              {!isNpcQuestRelated && !isNpcChallengeRelated && (
+                <TouchableOpacity 
+                  style={styles.npcBubbleButton}
+                  onPress={() => handleStartChat(nearbyNPC)}
+                >
+                  <Ionicons name="chatbubbles" size={16} color={COLORS.white} />
+                  <Text style={styles.npcBubbleButtonText}>Discuter</Text>
+                </TouchableOpacity>
+              )}
+            </View>
+            <View style={styles.npcBubbleTail} />
+          </View>
+        )}
+        
+        {/* NPC Card Modal - Bottom Sheet style (opens when clicking on NPC) */}
+        {selectedNpcForCard && (
+          <View style={styles.npcCardOverlay}>
+            <TouchableOpacity 
+              style={styles.npcCardBackdrop} 
+              onPress={() => setSelectedNpcForCard(null)}
+              activeOpacity={1}
+            />
+            <View style={styles.npcCardBottomSheet}>
+              {/* Header with avatar, name, role and close button */}
+              <View style={styles.npcCardHeader}>
+                <View style={styles.npcCardHeaderLeft}>
+                  {NPC_FACES[selectedNpcForCard.npc_id] ? (
+                    <Image 
+                      source={NPC_FACES[selectedNpcForCard.npc_id]} 
+                      style={styles.npcCardAvatarSmall}
+                      resizeMode="cover"
+                    />
+                  ) : (
+                    <View style={[styles.npcCardAvatarFallbackSmall, { backgroundColor: selectedNpcForCard.avatar_color }]}>
+                      <Text style={styles.npcCardAvatarInitial}>{selectedNpcForCard.name[0]}</Text>
+                    </View>
+                  )}
+                  <View style={styles.npcCardHeaderInfo}>
+                    <Text style={styles.npcCardName}>{selectedNpcForCard.name}</Text>
+                    <Text style={styles.npcCardRole}>{selectedNpcForCard.role}</Text>
+                    {/* Relation badge */}
+                    <View style={styles.npcCardRelationBadge}>
+                      <Text style={styles.npcCardRelationText}>Neutre</Text>
+                    </View>
+                  </View>
+                </View>
+                <TouchableOpacity 
+                  style={styles.npcCardClose}
+                  onPress={() => setSelectedNpcForCard(null)}
+                >
+                  <Ionicons name="close" size={24} color="#666" />
                 </TouchableOpacity>
               </View>
+              
+              <View style={styles.npcCardDivider} />
+              
+              {/* Personality section */}
+              <View style={styles.npcCardSection}>
+                <Text style={styles.npcCardSectionTitle}>Personnalité</Text>
+                <View style={styles.npcCardInfoRow}>
+                  <Text style={styles.npcCardInfoLabel}>Dominantes:</Text>
+                  <Text style={styles.npcCardInfoValue}>
+                    {selectedNpcForCard.personality_tags?.slice(0, 2).join(', ') || 'Non défini'}
+                  </Text>
+                </View>
+                <View style={styles.npcCardInfoRow}>
+                  <Text style={styles.npcCardInfoLabel}>Fragilités:</Text>
+                  <Text style={styles.npcCardInfoValue}>Non défini</Text>
+                </View>
+              </View>
+              
+              {/* Skills section */}
+              <View style={styles.npcCardSection}>
+                <Text style={styles.npcCardSectionTitle}>Compétences</Text>
+                <Text style={styles.npcCardSkillsText}>
+                  {selectedNpcForCard.dominant_skills?.join(', ') || 'Non défini'}
+                </Text>
+              </View>
+              
+              {/* Action button */}
+              <TouchableOpacity 
+                style={styles.npcCardActionButton}
+                onPress={() => {
+                  setSelectedNpcForCard(null);
+                  handleStartChat(selectedNpcForCard);
+                }}
+              >
+                <Ionicons name="chatbubbles" size={20} color={COLORS.white} />
+                <Text style={styles.npcCardActionButtonText}>
+                  Discuter avec {selectedNpcForCard.name.split(' ')[0]}
+                </Text>
+              </TouchableOpacity>
             </View>
           </View>
         )}

@@ -2096,6 +2096,192 @@ CONTEXTE ACTUEL:
 async def root():
     return {"message": "Soft Skills Quest API", "version": "1.0.0"}
 
+# ==================== CAREER SYSTEM ====================
+
+def calculate_promotion_score(player: dict, target_level: str) -> dict:
+    """
+    Calculate the promotion score for a player trying to reach a target level.
+    Returns score details and whether promotion is possible.
+    """
+    level_config = CAREER_LEVELS.get(target_level)
+    if not level_config or not level_config.get("promotion_weights"):
+        return {"score": 0, "threshold": 100, "eligible": False, "details": {}}
+    
+    weights = level_config["promotion_weights"]
+    threshold = weights["threshold"]
+    
+    # Get player data
+    stats = player.get("stats", {})
+    reputation = player.get("reputation", {})
+    relationships = player.get("relationships", [])
+    stress_history = player.get("stress_history", [])
+    global_xp = player.get("global_xp", player.get("xp", 0))
+    quest_progress = player.get("quest_progress", [])
+    
+    # Calculate normalized XP (0-100 scale, max XP = 1000 for normalization)
+    normalized_xp = min(100, (global_xp / 1000) * 100)
+    
+    # Get reputation values
+    reputation_internal = reputation.get("reputation_internal", 50)
+    credibility_managerial = reputation.get("credibility_managerial", 50)
+    
+    # Calculate average relevant skills for the target level
+    key_skills = level_config["key_skills"]
+    relevant_skill_values = [stats.get(skill, 5) for skill in key_skills]
+    avg_relevant_skills = sum(relevant_skill_values) / len(relevant_skill_values) if relevant_skill_values else 5
+    # Normalize to 0-100 (skills go from 0-100)
+    normalized_skills = avg_relevant_skills
+    
+    # Calculate average relationship score
+    if relationships:
+        avg_relationship = sum(r.get("relationship_score", 0) for r in relationships) / len(relationships)
+        # Normalize to 0-100 (relationship scores go from -100 to 100)
+        normalized_relationships = (avg_relationship + 100) / 2
+    else:
+        normalized_relationships = 50
+    
+    # Calculate stress penalty (average of last 5 quests, 0-100 scale)
+    if stress_history:
+        avg_stress = sum(stress_history[-5:]) / len(stress_history[-5:])
+        normalized_stress = avg_stress  # Already 0-100
+    else:
+        normalized_stress = player.get("stress", 20)
+    
+    # Calculate promotion score
+    score = (
+        (weights["xp"] * normalized_xp) +
+        (weights["reputation"] * reputation_internal) +
+        (weights.get("credibility", 0) * credibility_managerial) +
+        (weights["skills"] * normalized_skills) +
+        (weights["relationships"] * normalized_relationships) -
+        (weights["stress_penalty"] * normalized_stress)
+    )
+    
+    # Check additional conditions
+    completed_quests = [qp for qp in quest_progress if qp.get("status") == "completed"]
+    num_completed_quests = len(completed_quests)
+    
+    # Check for conflicts (relationships with score < -60)
+    active_conflicts = [r for r in relationships if r.get("relationship_score", 0) < -60]
+    
+    # Check skills above 60
+    skills_above_60 = sum(1 for skill, value in stats.items() if value >= 60)
+    
+    # Conditions for promotion
+    conditions = {
+        "min_quests": num_completed_quests >= 2,  # At least 2 completed quests
+        "no_severe_conflicts": len(active_conflicts) == 0,
+        "skills_threshold": skills_above_60 >= 1,  # At least 1 skill above 60 for first promotion
+    }
+    
+    all_conditions_met = all(conditions.values())
+    
+    return {
+        "score": round(score, 1),
+        "threshold": threshold,
+        "eligible": score >= threshold and all_conditions_met,
+        "details": {
+            "xp_contribution": round(weights["xp"] * normalized_xp, 1),
+            "reputation_contribution": round(weights["reputation"] * reputation_internal, 1),
+            "skills_contribution": round(weights["skills"] * normalized_skills, 1),
+            "relationships_contribution": round(weights["relationships"] * normalized_relationships, 1),
+            "stress_penalty": round(weights["stress_penalty"] * normalized_stress, 1),
+        },
+        "conditions": conditions,
+        "all_conditions_met": all_conditions_met
+    }
+
+@api_router.get("/career")
+async def get_career_info(current_user: dict = Depends(get_current_user)):
+    """Get player's career information and promotion progress"""
+    player = await db.players.find_one({"user_id": current_user["_id"]})
+    if not player:
+        raise HTTPException(status_code=404, detail="Joueur non trouvé")
+    
+    current_level = player.get("career_level", "COLLABORATEUR")
+    level_info = CAREER_LEVELS.get(current_level, CAREER_LEVELS["COLLABORATEUR"])
+    
+    # Get next level info
+    next_level_id = level_info.get("next_level")
+    next_level_info = CAREER_LEVELS.get(next_level_id) if next_level_id else None
+    
+    # Calculate promotion score if there's a next level
+    promotion_info = None
+    if next_level_id:
+        promotion_info = calculate_promotion_score(player, next_level_id)
+    
+    return {
+        "current_level": {
+            "id": current_level,
+            "title": level_info["title"],
+            "order": level_info["order"],
+            "key_skills": level_info["key_skills"],
+            "objectives": level_info["objectives"],
+        },
+        "next_level": {
+            "id": next_level_id,
+            "title": next_level_info["title"],
+            "key_skills": next_level_info["key_skills"],
+        } if next_level_info else None,
+        "promotion": promotion_info,
+        "all_levels": [
+            {"id": k, "title": v["title"], "order": v["order"]}
+            for k, v in sorted(CAREER_LEVELS.items(), key=lambda x: x[1]["order"])
+        ]
+    }
+
+@api_router.post("/career/check-promotion")
+async def check_and_apply_promotion(current_user: dict = Depends(get_current_user)):
+    """Check if player is eligible for promotion and apply it if so"""
+    player = await db.players.find_one({"user_id": current_user["_id"]})
+    if not player:
+        raise HTTPException(status_code=404, detail="Joueur non trouvé")
+    
+    current_level = player.get("career_level", "COLLABORATEUR")
+    level_info = CAREER_LEVELS.get(current_level)
+    next_level_id = level_info.get("next_level") if level_info else None
+    
+    if not next_level_id:
+        return {"promoted": False, "message": "Vous êtes déjà au niveau maximum !"}
+    
+    promotion_result = calculate_promotion_score(player, next_level_id)
+    
+    if not promotion_result["eligible"]:
+        return {
+            "promoted": False,
+            "message": "Conditions de promotion non remplies",
+            "score": promotion_result["score"],
+            "threshold": promotion_result["threshold"],
+            "conditions": promotion_result["conditions"]
+        }
+    
+    # Apply promotion!
+    next_level_info = CAREER_LEVELS[next_level_id]
+    
+    await db.players.update_one(
+        {"user_id": current_user["_id"]},
+        {
+            "$set": {
+                "career_level": next_level_id,
+                "updated_at": datetime.utcnow()
+            }
+        }
+    )
+    
+    return {
+        "promoted": True,
+        "new_level": {
+            "id": next_level_id,
+            "title": next_level_info["title"],
+            "key_skills": next_level_info["key_skills"],
+            "objectives": next_level_info["objectives"]
+        },
+        "message": f"Félicitations ! Vous êtes maintenant {next_level_info['title']} !",
+        "score": promotion_result["score"]
+    }
+
+# ==================== END CAREER SYSTEM ====================
+
 @api_router.get("/health")
 async def health():
     return {"status": "healthy"}

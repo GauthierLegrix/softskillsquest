@@ -2041,7 +2041,8 @@ async def complete_quest(quest_id: str, current_user: dict = Depends(get_current
         "level_up": level_up,
         "items_received": items,
         "badges_received": badges,
-        "debrief": resolution_state.get("debrief", {})
+        "debrief": resolution_state.get("debrief", {}),
+        "feedback": resolution_state.get("feedback", "")
     }
 
 # ============== PLAYER AVATAR SELECTION ==============

@@ -186,7 +186,7 @@ export default function QuestScreen() {
       id: `choice-${Date.now()}`,
       speaker: player?.avatar_name || 'Vous',
       speakerId: 'PLAYER',
-      text: choice.text,
+      text: choice.label || choice.text || 'Choix sélectionné',
       isPlayer: true,
     };
     setChatHistory(prev => [...prev, choiceMessage]);

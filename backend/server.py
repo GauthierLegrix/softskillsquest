@@ -1154,6 +1154,9 @@ async def register(user_data: UserCreate):
         "level": 1,
         "xp": 0,
         "xp_to_next_level": 100,
+        "global_xp": 0,
+        "promotion_score": 0,  # Career progression points
+        "total_npc_messages": 0,  # For chat progression tracking
         "stats": {
             "communication": 5,
             "leadership": 5,
@@ -1170,6 +1173,8 @@ async def register(user_data: UserCreate):
             "trust_social": 50
         },
         "stress": 20,
+        "stress_history": [],
+        "career_level": "COLLABORATEUR",
         "talents": [],
         "inventory": [],
         "badges": [],

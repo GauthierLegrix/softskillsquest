@@ -967,7 +967,60 @@ export default function GameScreen() {
               }
             </Text>
           </View>
+
+          {/* Key Skills Icons */}
+          <TouchableOpacity 
+            style={styles.hudKeySkills}
+            onPress={() => setShowKeySkillsDropdown(!showKeySkillsDropdown)}
+          >
+            {(careerInfo?.current_level?.key_skills || ['communication', 'resilience', 'organisation']).map((skill: string, index: number) => (
+              <View key={skill} style={styles.hudSkillIcon}>
+                <Ionicons 
+                  name={SKILL_ICONS[skill] as any || 'star'} 
+                  size={14} 
+                  color={COLORS.primary} 
+                />
+                <Text style={styles.hudSkillValue}>
+                  {player?.stats?.[skill] || 5}
+                </Text>
+              </View>
+            ))}
+          </TouchableOpacity>
         </View>
+
+        {/* Key Skills Dropdown */}
+        {showKeySkillsDropdown && (
+          <View style={styles.keySkillsDropdown}>
+            <Text style={styles.dropdownTitle}>Compétences clés</Text>
+            {(careerInfo?.current_level?.key_skills || ['communication', 'resilience', 'organisation']).map((skill: string) => (
+              <View key={skill} style={styles.dropdownSkillRow}>
+                <View style={styles.dropdownSkillHeader}>
+                  <Ionicons 
+                    name={SKILL_ICONS[skill] as any || 'star'} 
+                    size={16} 
+                    color={COLORS.primary} 
+                  />
+                  <Text style={styles.dropdownSkillName}>{SKILL_LABELS[skill] || skill}</Text>
+                </View>
+                <View style={styles.dropdownSkillBarBg}>
+                  <View 
+                    style={[
+                      styles.dropdownSkillBarFill, 
+                      { width: `${Math.min(100, player?.stats?.[skill] || 5)}%` }
+                    ]} 
+                  />
+                </View>
+                <Text style={styles.dropdownSkillValue}>{player?.stats?.[skill] || 5}/100</Text>
+              </View>
+            ))}
+            <TouchableOpacity 
+              style={styles.dropdownCloseBtn}
+              onPress={() => setShowKeySkillsDropdown(false)}
+            >
+              <Text style={styles.dropdownCloseBtnText}>Fermer</Text>
+            </TouchableOpacity>
+          </View>
+        )}
       </View>
 
       {/* Editor Mode Toggle - On map, below header, left side */}

@@ -2082,10 +2082,33 @@ CONTEXTE ACTUEL:
                     challenge_completed = True
                     break
         
+        # PROGRESSION MECHANIC: Track chat messages and award +1 promotion point every 3 messages
+        promotion_points_awarded = 0
+        if player:
+            # Get current total messages (or 0 if not set)
+            total_messages = player.get("total_npc_messages", 0)
+            new_total = total_messages + 1
+            
+            # Check if we crossed a 3-message threshold
+            # Award point if new_total is divisible by 3
+            if new_total % 3 == 0:
+                promotion_points_awarded = 1
+                await db.players.update_one(
+                    {"user_id": current_user["_id"]},
+                    {"$set": {"total_npc_messages": new_total}, "$inc": {"promotion_score": 1}}
+                )
+                logger.info(f"Chat progression: {new_total} messages, +1 promotion point awarded")
+            else:
+                await db.players.update_one(
+                    {"user_id": current_user["_id"]},
+                    {"$set": {"total_npc_messages": new_total}}
+                )
+        
         return {
             "response": response, 
             "npc_id": request.npc_id,
-            "challenge_completed": challenge_completed
+            "challenge_completed": challenge_completed,
+            "promotion_points_awarded": promotion_points_awarded
         }
         
     except Exception as e:

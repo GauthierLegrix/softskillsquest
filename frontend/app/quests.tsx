@@ -233,7 +233,7 @@ export default function QuestsListScreen() {
                   </View>
                 </View>
                 
-                <Text style={[styles.questSummary, isLocked && styles.questSummaryLocked]} numberOfLines={2}>
+                <Text style={[styles.questSummary, isLocked && styles.questSummaryLocked]}>
                   {quest.summary}
                 </Text>
 

@@ -564,41 +564,8 @@ export default function GameScreen() {
   // Track if we already triggered the room-based action to avoid repeated triggers
   const roomTriggerRef = useRef<string | null>(null);
 
-  // Auto-open quest when player enters target room
-  useEffect(() => {
-    if (!currentRoom || !currentQuestInfo) return;
-    
-    // Check if current quest has a target room
-    if (currentQuestInfo.targetRoom === currentRoom) {
-      // Avoid triggering multiple times for same room/quest combo
-      const triggerKey = `${currentQuestInfo.questId}_${currentRoom}`;
-      if (roomTriggerRef.current !== triggerKey) {
-        roomTriggerRef.current = triggerKey;
-        console.log(`Player entered target room: ${currentRoom}, quest status: ${currentQuestInfo.status}`);
-        
-        // If interactive quest is active, don't auto-open the old quest page
-        if (activeQuestData) {
-          console.log('Interactive quest active - skipping auto-open');
-          return;
-        }
-        
-        if (currentQuestInfo.status === 'in_progress') {
-          // Quest already started - open quest page directly
-          console.log(`Opening quest page for ${currentQuestInfo.questId}`);
-          router.push(`/quest?questId=${currentQuestInfo.questId}`);
-        } else if (currentQuestInfo.status === 'available') {
-          // Quest not started yet - open quests list to start it
-          console.log(`Quest not started, opening quests page`);
-          router.push('/quests');
-        }
-      }
-    }
-  }, [currentRoom, currentQuestInfo, activeQuestData]);
-
-  // Reset room trigger when quest changes
-  useEffect(() => {
-    roomTriggerRef.current = null;
-  }, [currentQuestInfo?.questId]);
+  // Removed: Auto-open quest when player enters target room
+  // The new interactive quest system handles room detection via objectives
 
   // Handle challenge success
   const handleChallengeSuccess = async () => {

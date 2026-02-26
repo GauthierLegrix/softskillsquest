@@ -120,8 +120,19 @@ export default function QuestsListScreen() {
       }
     }
     
+    // Show quest detail modal for available or in_progress quests
+    setSelectedQuest(quest);
+    setShowDetailModal(true);
+  };
+  
+  // Function to actually start the quest
+  const handleStartQuest = () => {
+    if (!selectedQuest) return;
+    
+    setShowDetailModal(false);
+    
     // Check if quest has interactive objectives (new system)
-    const hasInteractiveObjectives = quest.objectives?.some(
+    const hasInteractiveObjectives = selectedQuest.objectives?.some(
       (obj: any) => ['GO_TO_ZONE', 'INTERACT_MARKER', 'DIALOGUE_CHOICE', 'LEAVE_ZONE'].includes(obj.type)
     );
     
@@ -130,15 +141,15 @@ export default function QuestsListScreen() {
       router.push({
         pathname: '/game',
         params: { 
-          startInteractiveQuest: quest.quest_id,
-          questData: JSON.stringify(quest)
+          startInteractiveQuest: selectedQuest.quest_id,
+          questData: JSON.stringify(selectedQuest)
         }
       });
     } else {
       // Use old chat-based quest system
       router.push({
         pathname: '/quest',
-        params: { questId: quest.quest_id }
+        params: { questId: selectedQuest.quest_id }
       });
     }
   };

@@ -1575,6 +1575,8 @@ const styles = StyleSheet.create({
     borderRadius: 19,
     borderWidth: 2,
     borderColor: COLORS.primary,
+    resizeMode: 'contain',
+    backgroundColor: '#333',
   },
   hudAvatarFallback: {
     width: 38,

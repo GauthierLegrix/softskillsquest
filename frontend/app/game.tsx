@@ -130,9 +130,9 @@ const NPC_POSITIONS_BY_QUEST: Record<string, Record<string, { x: number; y: numb
   },
 };
 
-// Default positions (used when no quest is active)
+// Default positions (used when no quest is completed)
 const DEFAULT_NPC_POSITIONS: Record<string, { x: number; y: number; room: string }> = 
-  NPC_POSITIONS_BY_QUEST['Q001_REUNION_TENDUE'];
+  NPC_POSITIONS_BY_QUEST['DEFAULT'];
 
 export default function GameScreen() {
   const router = useRouter();

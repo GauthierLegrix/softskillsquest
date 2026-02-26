@@ -576,6 +576,12 @@ export default function GameScreen() {
         roomTriggerRef.current = triggerKey;
         console.log(`Player entered target room: ${currentRoom}, quest status: ${currentQuestInfo.status}`);
         
+        // If interactive quest is active, don't auto-open the old quest page
+        if (activeQuestData) {
+          console.log('Interactive quest active - skipping auto-open');
+          return;
+        }
+        
         if (currentQuestInfo.status === 'in_progress') {
           // Quest already started - open quest page directly
           console.log(`Opening quest page for ${currentQuestInfo.questId}`);
@@ -587,7 +593,7 @@ export default function GameScreen() {
         }
       }
     }
-  }, [currentRoom, currentQuestInfo]);
+  }, [currentRoom, currentQuestInfo, activeQuestData]);
 
   // Reset room trigger when quest changes
   useEffect(() => {

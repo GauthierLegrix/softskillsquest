@@ -51,16 +51,17 @@ promotion_score =
 - **NEW: Redesigned profile page with prominent key skills display**
 
 ## Game HUD (Redesigned - Feb 26, 2025)
-### Video Game Style Header
+### Simplified Header with Career Progress
 - **Dark theme** (#1a1a1a background) with yellow border accent
-- **Top Row:**
+- **Single row layout:**
   - Player avatar with level badge (clickable → profile)
-  - XP progress bar with current XP value
-  - Action buttons: Trophies, Quests, Settings
-- **Bottom Row - Key Stats:**
-  - Stress indicator (color-coded: green/orange/red)
-  - 3 Key Skills: Communication, Organisation, Résilience
-  - Each with mini progress bars and values
+  - Current career title (e.g., "Collaborateur")
+  - Next promotion target (e.g., "→ Chef de projet") in yellow
+  - Career progression bar
+  - Points progress (e.g., "22 / 65 pts")
+- **Removed:** Action buttons (quests, challenges, settings icons) - already accessible from home
+- **Removed:** Stats row (stress, communication, organisation, résilience) - too small/cluttered
+- **Result:** Cleaner header, map moved up automatically
 
 ## Profile Page (Redesigned - Feb 26, 2025)
 ### Layout Structure

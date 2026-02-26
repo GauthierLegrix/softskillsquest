@@ -11,7 +11,7 @@ def get_backend_url():
             for line in f:
                 if line.startswith('EXPO_PUBLIC_BACKEND_URL='):
                     return line.split('=', 1)[1].strip()
-    return "https://rpg-office-adventure.preview.emergentagent.com"
+    return "https://office-rpg-game.preview.emergentagent.com"
 
 BASE_URL = get_backend_url() + "/api"
 print(f"Testing backend at: {BASE_URL}")

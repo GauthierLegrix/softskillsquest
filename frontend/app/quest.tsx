@@ -572,7 +572,7 @@ export default function QuestScreen() {
                   <ActivityIndicator color={COLORS.dark} />
                 ) : (
                   <Text style={styles.finishButtonText}>
-                    {(isInteractiveMode || fromInteractive === 'true') 
+                    {isInteractiveMode 
                       ? 'Retourner dans la salle' 
                       : 'Voir le débriefing'}
                   </Text>

@@ -831,23 +831,29 @@ export default function GameScreen() {
       if (nextObj?.type === 'DIALOGUE_CHOICE' && nextObj.wait_seconds) {
         setWaitingForDialogue(true);
         setDialogueCountdown(nextObj.wait_seconds);
-        
-        // Start countdown timer
-        const countdownInterval = setInterval(() => {
-          setDialogueCountdown(prev => {
-            if (prev <= 1) {
-              clearInterval(countdownInterval);
-              setWaitingForDialogue(false);
-              // Open the quest dialogue page
-              router.push(`/quest?questId=${activeQuestData.quest_id}`);
-              return 0;
-            }
-            return prev - 1;
-          });
-        }, 1000);
       }
     }
-  }, [activeQuestData, currentObjectiveIndex, router]);
+  }, [activeQuestData, currentObjectiveIndex]);
+
+  // Countdown timer effect
+  useEffect(() => {
+    if (!waitingForDialogue || dialogueCountdown <= 0) return;
+    
+    const timer = setTimeout(() => {
+      if (dialogueCountdown <= 1) {
+        setWaitingForDialogue(false);
+        setDialogueCountdown(0);
+        // Navigate to quest dialogue after countdown finishes
+        if (activeQuestData) {
+          router.push(`/quest?questId=${activeQuestData.quest_id}`);
+        }
+      } else {
+        setDialogueCountdown(prev => prev - 1);
+      }
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, [waitingForDialogue, dialogueCountdown, activeQuestData, router]);
 
   // Complete interactive quest
   const completeInteractiveQuest = useCallback(async () => {

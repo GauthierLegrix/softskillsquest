@@ -1289,6 +1289,9 @@ async def create_player(player_data: PlayerCreate, current_user: dict = Depends(
         "current_chapter": 1,
         "relationships": relationships,
         "quest_progress": [],
+        "challenge_progress": [],
+        "last_login": datetime.utcnow(),
+        "login_streak": 1,
         "created_at": datetime.utcnow(),
         "updated_at": datetime.utcnow()
     }

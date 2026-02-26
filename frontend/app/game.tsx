@@ -529,14 +529,21 @@ export default function GameScreen() {
     
     try {
       const response = await api.post(`/challenges/${activeChallenge.challenge_id}/complete`);
+      
+      // Show promotion points toast
+      if (response.data.promotion_points_gained) {
+        showToast(response.data.promotion_points_gained, 'promotion', 'Points Carrière');
+      }
+      
       Alert.alert(
         '🎉 Défi réussi !',
-        `+${response.data.xp_gained} XP\n${Object.entries(response.data.stats_gained).map(([k, v]) => `+${v} ${k}`).join('\n')}`,
+        `+${response.data.xp_gained} XP\n+${response.data.promotion_points_gained || 5} pts carrière\n${Object.entries(response.data.stats_gained).map(([k, v]) => `+${v} ${k}`).join('\n')}`,
         [{ text: 'Super !', onPress: () => {
           setActiveChallenge(null);
           setChallengeTimer(null);
           setChallengeStatus('idle');
           loadPlayer(); // Reload player to update stats
+          loadCareerInfo(); // Reload career info
         }}]
       );
     } catch (e) {
@@ -553,14 +560,21 @@ export default function GameScreen() {
     
     try {
       const response = await api.post(`/challenges/${activeChallenge.challenge_id}/fail`);
+      
+      // Show promotion points toast (negative)
+      if (response.data.promotion_points_lost) {
+        showToast(-response.data.promotion_points_lost, 'promotion', 'Points Carrière');
+      }
+      
       Alert.alert(
         '😔 Défi échoué',
-        `${Object.entries(response.data.stats_lost).map(([k, v]) => `${v} ${k}`).join('\n')}`,
+        `-${response.data.promotion_points_lost || 2} pts carrière\n${Object.entries(response.data.stats_lost).map(([k, v]) => `${v} ${k}`).join('\n')}`,
         [{ text: 'OK', onPress: () => {
           setActiveChallenge(null);
           setChallengeTimer(null);
           setChallengeStatus('idle');
           loadPlayer();
+          loadCareerInfo();
         }}]
       );
     } catch (e) {

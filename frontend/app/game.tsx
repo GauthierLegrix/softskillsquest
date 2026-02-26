@@ -231,6 +231,19 @@ export default function GameScreen() {
     loadPlayer();
   }, []);
 
+  // Load career info for HUD
+  useEffect(() => {
+    const loadCareerInfo = async () => {
+      try {
+        const response = await api.get('/career');
+        setCareerInfo(response.data);
+      } catch (error) {
+        console.log('Career info not available');
+      }
+    };
+    loadCareerInfo();
+  }, [player?.xp, player?.level]);
+
   // Challenge detection - Check if a challenge should start when quests are completed
   useEffect(() => {
     const checkAndStartChallenge = async () => {

@@ -1931,108 +1931,12 @@ export default function GameScreen() {
         </View>
       </Modal>
 
-      {/* Quest Result Modal */}
-      <Modal
+      {/* Quest Result Modal - Using the same DebriefModal as quest.tsx */}
+      <DebriefModal
         visible={showQuestResultModal}
-        transparent={true}
-        animationType="slide"
-        onRequestClose={() => setShowQuestResultModal(false)}
-      >
-        <View style={styles.questResultModalOverlay}>
-          <View style={styles.questResultModalContent}>
-            <ScrollView showsVerticalScrollIndicator={false}>
-              {questResult && (
-                <>
-                  {/* Header with Trophy */}
-                  <View style={styles.questResultHeader}>
-                    <View style={styles.questResultTrophy}>
-                      <Ionicons name="trophy" size={50} color="#FFD700" />
-                    </View>
-                    <Text style={styles.questResultTitle}>Quête Terminée !</Text>
-                    <Text style={styles.questResultQuestName}>{completedQuestTitle}</Text>
-                  </View>
-
-                  {/* XP Gained */}
-                  <View style={styles.questResultXpSection}>
-                    <View style={styles.questResultXpBadge}>
-                      <Ionicons name="star" size={24} color={COLORS.primary} />
-                      <Text style={styles.questResultXpValue}>+{questResult.xp_gained || 0} XP</Text>
-                    </View>
-                    {questResult.level_up && (
-                      <View style={styles.questResultLevelUp}>
-                        <Ionicons name="arrow-up-circle" size={20} color={COLORS.green} />
-                        <Text style={styles.questResultLevelUpText}>Niveau {questResult.new_level} !</Text>
-                      </View>
-                    )}
-                  </View>
-
-                  {/* Skills Improved */}
-                  {questResult.skills_touched && questResult.skills_touched.length > 0 && (
-                    <View style={styles.questResultSection}>
-                      <Text style={styles.questResultSectionLabel}>Compétences développées</Text>
-                      {questResult.skills_touched.map((skill: any, index: number) => (
-                        <View key={index} style={styles.questResultSkillRow}>
-                          <Ionicons name="trending-up" size={18} color={COLORS.green} />
-                          <Text style={styles.questResultSkillName}>{skill.label}</Text>
-                          <Text style={styles.questResultSkillLevel}>{skill.level_hint}</Text>
-                        </View>
-                      ))}
-                    </View>
-                  )}
-
-                  {/* Debrief Message */}
-                  {questResult.debrief_message && (
-                    <View style={styles.questResultFeedback}>
-                      <Ionicons name="chatbubble-ellipses" size={20} color={COLORS.info} />
-                      <Text style={styles.questResultFeedbackText}>{questResult.debrief_message}</Text>
-                    </View>
-                  )}
-
-                  {/* Items Received */}
-                  {questResult.items_received && questResult.items_received.length > 0 && (
-                    <View style={styles.questResultSection}>
-                      <Text style={styles.questResultSectionLabel}>Objets reçus</Text>
-                      {questResult.items_received.map((item: any, index: number) => (
-                        <View key={index} style={styles.questResultItemRow}>
-                          <Ionicons name="document-text" size={20} color={COLORS.primary} />
-                          <View style={styles.questResultItemInfo}>
-                            <Text style={styles.questResultItemName}>{item.name}</Text>
-                            <Text style={styles.questResultItemDesc}>{item.description}</Text>
-                          </View>
-                        </View>
-                      ))}
-                    </View>
-                  )}
-
-                  {/* Badges Received */}
-                  {questResult.badges_received && questResult.badges_received.length > 0 && (
-                    <View style={styles.questResultSection}>
-                      <Text style={styles.questResultSectionLabel}>Badges obtenus</Text>
-                      {questResult.badges_received.map((badge: any, index: number) => (
-                        <View key={index} style={styles.questResultBadgeRow}>
-                          <Ionicons name="ribbon" size={24} color="#FF9800" />
-                          <View style={styles.questResultBadgeInfo}>
-                            <Text style={styles.questResultBadgeName}>{badge.name}</Text>
-                            <Text style={styles.questResultBadgeDesc}>{badge.description}</Text>
-                          </View>
-                        </View>
-                      ))}
-                    </View>
-                  )}
-                </>
-              )}
-            </ScrollView>
-
-            {/* Continue Button */}
-            <TouchableOpacity 
-              style={styles.questResultContinueButton}
-              onPress={() => setShowQuestResultModal(false)}
-            >
-              <Text style={styles.questResultContinueText}>Continuer</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </Modal>
+        data={questResult}
+        onClose={() => setShowQuestResultModal(false)}
+      />
 
       {/* Coordinates Panel - Editor Mode */}
       {editorMode && showCoordinatesPanel && (

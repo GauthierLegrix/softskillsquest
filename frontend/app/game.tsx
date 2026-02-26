@@ -259,6 +259,11 @@ export default function GameScreen() {
   const [toastType, setToastType] = useState<'promotion' | 'xp' | 'stat'>('promotion');
   const [toastLabel, setToastLabel] = useState<string | undefined>(undefined);
 
+  // Quest Result Modal state
+  const [showQuestResultModal, setShowQuestResultModal] = useState(false);
+  const [questResult, setQuestResult] = useState<any>(null);
+  const [completedQuestTitle, setCompletedQuestTitle] = useState('');
+
   // Helper to show points toast
   const showToast = (points: number, type: 'promotion' | 'xp' | 'stat', label?: string) => {
     setToastPoints(points);

@@ -62,7 +62,11 @@ interface ChatMessage {
 
 export default function QuestScreen() {
   const router = useRouter();
-  const { questId } = useLocalSearchParams<{ questId: string }>();
+  const { questId, startState, fromInteractive } = useLocalSearchParams<{ 
+    questId: string; 
+    startState?: string;
+    fromInteractive?: string;
+  }>();
   const activeQuestId = questId || 'Q001_REUNION_TENDUE';
   const scrollViewRef = useRef<ScrollView>(null);
   
@@ -108,15 +112,22 @@ export default function QuestScreen() {
     init();
   }, [activeQuestId]);
   
-  // Auto-start if quest is already in progress or at resolution
+  // Auto-start if quest is already in progress or coming from interactive mode
   useEffect(() => {
     if (!questStarted && questProgress) {
       if (isQuestInProgress) {
         console.log('Restoring quest in progress, state:', questProgress?.current_state);
         setQuestStarted(true);
-        // Restore the current state
-        const savedState = questProgress?.current_state || 'S1_INTRO';
-        setQuestState(savedState);
+        
+        // If coming from interactive mode, use the provided startState
+        if (fromInteractive === 'true' && startState) {
+          console.log('Coming from interactive mode, forcing state:', startState);
+          setQuestState(startState);
+        } else {
+          // Restore the current state
+          const savedState = questProgress?.current_state || 'S1_INTRO';
+          setQuestState(savedState);
+        }
       }
     }
   }, [isQuestInProgress, questStarted, questProgress, currentQuest]);

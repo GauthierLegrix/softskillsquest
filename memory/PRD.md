@@ -144,6 +144,15 @@ Ces points sont stockés dans `promotion_score` et consultables via `/api/player
 
 ## Changelog
 
+### February 26, 2025 (Session 4)
+- **Implemented Progression Mechanics** (Backend):
+  - +5 promotion points for successful challenge completion
+  - -2 promotion points for failed challenges  
+  - +1 promotion point every 3 messages exchanged with NPCs
+  - New fields: `promotion_score`, `total_npc_messages` in player profile
+  - New endpoint: `/api/player/career-status` for HUD display
+- **Tests**: 49 backend tests passing (new test file: `test_progression_api.py`)
+
 ### February 26, 2025 (Session 3)
 - **Redesigned "Mon profil" page** with modern UI:
   - New compact hero section with horizontal layout

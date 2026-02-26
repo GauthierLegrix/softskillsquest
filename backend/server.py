@@ -457,10 +457,31 @@ QUEST_001 = {
         }
     },
     "objectives": [
-        {"id": "OBJ_1", "type": "GO_TO", "target": "ROOM_MEETING_SMALL", "text": "Rejoins la salle de réunion."},
-        {"id": "OBJ_2", "type": "DIALOGUE", "target": "NPC_SARAH_MANAGER", "text": "Lance ta présentation."},
-        {"id": "OBJ_3", "type": "CHOICE", "target": "NPC_MARC_SENIOR", "text": "Réponds à l'interruption de Marc."},
-        {"id": "OBJ_4", "type": "RESOLVE", "target": "SCENE_END", "text": "Terminer la réunion."}
+        {
+            "id": "OBJ_1", 
+            "type": "GO_TO_ZONE", 
+            "zone": {"x_min": 0.6, "x_max": 1.0, "y_min": 0.0, "y_max": 0.5},
+            "text": "Aller dans la salle de réunion"
+        },
+        {
+            "id": "OBJ_2", 
+            "type": "INTERACT_MARKER", 
+            "marker": {"x": 0.79, "y": 0.38, "icon": "easel", "label": "Présentation"},
+            "text": "Lancer ta présentation"
+        },
+        {
+            "id": "OBJ_3", 
+            "type": "DIALOGUE_CHOICE", 
+            "wait_seconds": 5,
+            "npcs": ["NPC_SARAH_MANAGER", "NPC_MARC_SENIOR"],
+            "text": "Répondre à l'interruption de Marc"
+        },
+        {
+            "id": "OBJ_4", 
+            "type": "LEAVE_ZONE", 
+            "zone": {"x_min": 0.6, "x_max": 1.0, "y_min": 0.0, "y_max": 0.5},
+            "text": "Terminer la réunion"
+        }
     ],
     "tags": ["meeting", "conflict", "communication", "first_impression"],
     "recommended_stats": {"COMMUNICATION": 5, "RESILIENCE": 4},

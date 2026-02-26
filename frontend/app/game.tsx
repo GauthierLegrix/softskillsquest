@@ -205,6 +205,20 @@ export default function GameScreen() {
   // NPC Card modal (opens when clicking on NPC)
   const [selectedNpcForCard, setSelectedNpcForCard] = useState<NPC | null>(null);
 
+  // Points Toast state
+  const [showPointsToast, setShowPointsToast] = useState(false);
+  const [toastPoints, setToastPoints] = useState(0);
+  const [toastType, setToastType] = useState<'promotion' | 'xp' | 'stat'>('promotion');
+  const [toastLabel, setToastLabel] = useState<string | undefined>(undefined);
+
+  // Helper to show points toast
+  const showToast = (points: number, type: 'promotion' | 'xp' | 'stat', label?: string) => {
+    setToastPoints(points);
+    setToastType(type);
+    setToastLabel(label);
+    setShowPointsToast(true);
+  };
+
   // Get NPC positions based on completed quests
   // Positions change AFTER a quest is completed
   const currentPositionKey = useMemo((): string => {

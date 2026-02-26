@@ -680,11 +680,81 @@ export default function GameScreen() {
           </View>
         )}
 
-        {/* Hint when no NPC nearby */}
+        {/* Hint panel - shows challenge info OR default hint */}
         {!nearbyNPC && (
-          <View style={styles.hintPanel}>
-            <Ionicons name="hand-left" size={18} color={COLORS.textSecondary} />
-            <Text style={styles.hintText}>Glisse ton avatar vers un collègue</Text>
+          <View style={[
+            styles.hintPanel,
+            challengeStatus === 'active' && styles.hintPanelChallenge
+          ]}>
+            {challengeStatus === 'active' && activeChallenge ? (
+              <>
+                <View style={styles.challengeHintIcon}>
+                  <Ionicons 
+                    name={activeChallenge.type === 'timer' ? 'timer' : 'chatbubbles'} 
+                    size={20} 
+                    color={COLORS.white} 
+                  />
+                </View>
+                <View style={styles.challengeHintContent}>
+                  <Text style={styles.challengeHintTitle}>{activeChallenge.title}</Text>
+                  {activeChallenge.type === 'timer' ? (
+                    <Text style={styles.challengeHintText}>
+                      Va voir {activeChallenge.target_name} !
+                    </Text>
+                  ) : (
+                    <Text style={styles.challengeHintText}>
+                      Convaincs {activeChallenge.target_name} (min {activeChallenge.min_messages} messages)
+                    </Text>
+                  )}
+                </View>
+                {activeChallenge.type === 'timer' && challengeTimer !== null && (
+                  <View style={[
+                    styles.timerBubble,
+                    challengeTimer <= 3 && styles.timerBubbleUrgent
+                  ]}>
+                    <Text style={styles.timerBubbleText}>{challengeTimer}s</Text>
+                  </View>
+                )}
+              </>
+            ) : (
+              <>
+                <Ionicons name="hand-left" size={18} color={COLORS.textSecondary} />
+                <Text style={styles.hintText}>Glisse ton avatar vers un collègue</Text>
+              </>
+            )}
+          </View>
+        )}
+
+        {/* Show challenge hint even when near NPC during active challenge */}
+        {nearbyNPC && challengeStatus === 'active' && activeChallenge && (
+          <View style={[styles.hintPanel, styles.hintPanelChallenge]}>
+            <View style={styles.challengeHintIcon}>
+              <Ionicons 
+                name={activeChallenge.type === 'timer' ? 'timer' : 'chatbubbles'} 
+                size={20} 
+                color={COLORS.white} 
+              />
+            </View>
+            <View style={styles.challengeHintContent}>
+              <Text style={styles.challengeHintTitle}>{activeChallenge.title}</Text>
+              {nearbyNPC.npc_id === activeChallenge.target_npc_id ? (
+                <Text style={[styles.challengeHintText, { color: COLORS.success }]}>
+                  Tu y es ! Parle-lui !
+                </Text>
+              ) : (
+                <Text style={styles.challengeHintText}>
+                  Ce n'est pas {activeChallenge.target_name}
+                </Text>
+              )}
+            </View>
+            {activeChallenge.type === 'timer' && challengeTimer !== null && (
+              <View style={[
+                styles.timerBubble,
+                challengeTimer <= 3 && styles.timerBubbleUrgent
+              ]}>
+                <Text style={styles.timerBubbleText}>{challengeTimer}s</Text>
+              </View>
+            )}
           </View>
         )}
 

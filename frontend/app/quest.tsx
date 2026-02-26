@@ -781,16 +781,16 @@ const styles = StyleSheet.create({
   // Main content
   mainContent: {
     flex: 1,
+    justifyContent: 'space-between',
   },
   
-  // Chat history
+  // Chat history - takes all available space
   chatHistory: {
     flex: 1,
-    maxHeight: SCREEN_HEIGHT * 0.3,
   },
   chatHistoryContent: {
     padding: SPACING.md,
-    paddingBottom: SPACING.sm,
+    paddingBottom: SPACING.lg,
   },
   chatMessage: {
     flexDirection: 'row',
@@ -852,21 +852,19 @@ const styles = StyleSheet.create({
     color: COLORS.white,
   },
   
-  // Speaker avatar
-  speakerContainer: {
+  // Resolution in chat
+  resolutionInChat: {
     alignItems: 'center',
-    justifyContent: 'flex-end',
-    paddingBottom: SPACING.md,
-  },
-  speakerAvatar: {
-    width: SCREEN_WIDTH * 0.6,
-    height: SCREEN_HEIGHT * 0.35,
-  },
-  speakerAvatarFallback: {
-    padding: SPACING.lg,
+    paddingVertical: SPACING.xl,
+    marginTop: SPACING.lg,
   },
   
-  // Dialogue box
+  // Footer - Fixed at bottom
+  footer: {
+    // Footer container - no flex, just wraps content
+  },
+  
+  // Dialogue box - always at bottom
   dialogueBox: {
     backgroundColor: '#2d2d44',
     borderTopWidth: 3,
@@ -895,12 +893,16 @@ const styles = StyleSheet.create({
     fontStyle: 'italic',
   },
   
-  // Choices
+  // Choices - fixed at bottom
   choicesContainer: {
     backgroundColor: '#2d2d44',
     borderTopWidth: 3,
     borderTopColor: COLORS.primary,
     padding: SPACING.md,
+    maxHeight: SCREEN_HEIGHT * 0.45,
+  },
+  choicesScroll: {
+    maxHeight: SCREEN_HEIGHT * 0.35,
   },
   choicesPrompt: {
     fontFamily: 'Montserrat_600SemiBold',
@@ -932,12 +934,13 @@ const styles = StyleSheet.create({
     fontStyle: 'italic',
   },
   
-  // Resolution
-  resolutionContainer: {
-    flex: 1,
-    justifyContent: 'center',
+  // Resolution footer
+  resolutionFooter: {
+    backgroundColor: '#2d2d44',
+    borderTopWidth: 3,
+    borderTopColor: COLORS.primary,
+    padding: SPACING.md,
     alignItems: 'center',
-    padding: SPACING.xl,
   },
   resolutionTitle: {
     fontFamily: 'Montserrat_700Bold',
@@ -950,18 +953,33 @@ const styles = StyleSheet.create({
     color: 'rgba(255,255,255,0.7)',
     textAlign: 'center',
     marginTop: SPACING.sm,
-    marginBottom: SPACING.xl,
+    marginBottom: SPACING.md,
   },
   finishButton: {
     backgroundColor: COLORS.primary,
     paddingVertical: SPACING.md,
     paddingHorizontal: SPACING.xl,
     borderRadius: 12,
+    width: '100%',
+    alignItems: 'center',
   },
   finishButtonText: {
     fontFamily: 'Montserrat_600SemiBold',
     fontSize: 16,
     color: COLORS.dark,
+  },
+  
+  // Empty footer state
+  emptyFooter: {
+    backgroundColor: '#2d2d44',
+    borderTopWidth: 3,
+    borderTopColor: COLORS.primary,
+    padding: SPACING.xl,
+    alignItems: 'center',
+  },
+  emptyFooterText: {
+    fontSize: 14,
+    color: 'rgba(255,255,255,0.5)',
   },
   
   // Loading overlay

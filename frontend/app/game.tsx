@@ -1623,30 +1623,9 @@ export default function GameScreen() {
                   {/* Before quest activation - just show the action button, no objective text */}
                   <TouchableOpacity
                     style={styles.bubbleActionButton}
-                    onPress={async () => {
+                    onPress={() => {
                       setShowQuestBubble(false);
-                      if (currentQuestInfo.status === 'in_progress') {
-                        // Check if this quest has interactive objectives
-                        try {
-                          const response = await api.get('/quests');
-                          const quest = response.data.find((q: any) => q.quest_id === currentQuestInfo.questId);
-                          const hasInteractiveObjectives = quest?.objectives?.some(
-                            (obj: any) => ['GO_TO_ZONE', 'INTERACT_MARKER', 'DIALOGUE_CHOICE', 'LEAVE_ZONE'].includes(obj.type)
-                          );
-                          if (hasInteractiveObjectives && quest) {
-                            // Start interactive mode
-                            setActiveQuestData(quest);
-                            setShowObjectiveTracker(true);
-                            setShowQuestBubble(true);
-                          } else {
-                            router.push(`/quest?questId=${currentQuestInfo.questId}`);
-                          }
-                        } catch (e) {
-                          router.push(`/quest?questId=${currentQuestInfo.questId}`);
-                        }
-                      } else {
-                        router.push('/quests');
-                      }
+                      router.push('/quests');
                     }}
                   >
                     <Text style={styles.bubbleActionButtonText}>Voir les détails</Text>

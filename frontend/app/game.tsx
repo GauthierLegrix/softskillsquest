@@ -1281,6 +1281,86 @@ export default function GameScreen() {
           <View style={styles.playerRing} />
         </View>
 
+        {/* Interactive Quest Marker (Presentation) */}
+        {activeQuestData && currentObjectiveIndex === 1 && (
+          (() => {
+            const objective = activeQuestData.objectives?.[currentObjectiveIndex];
+            if (objective?.type === 'INTERACT_MARKER' && objective.marker) {
+              const marker = objective.marker;
+              return (
+                <TouchableOpacity
+                  style={[
+                    styles.questMarkerContainer,
+                    {
+                      left: marker.x * MAP_WIDTH - 25,
+                      top: MAP_TOP + marker.y * MAP_HEIGHT - 25,
+                    },
+                  ]}
+                  onPress={() => {
+                    if (isPlayerNearMarker(marker)) {
+                      setShowMarkerBubble(true);
+                    } else {
+                      Alert.alert('Trop loin', 'Rapproche-toi du marker pour interagir.');
+                    }
+                  }}
+                >
+                  <Animated.View 
+                    style={[
+                      styles.questMarkerHalo,
+                      { transform: [{ scale: markerPulseAnim }] }
+                    ]}
+                  />
+                  <View style={styles.questMarkerIcon}>
+                    <Ionicons name="easel" size={22} color={COLORS.dark} />
+                  </View>
+                </TouchableOpacity>
+              );
+            }
+            return null;
+          })()
+        )}
+
+        {/* Marker Interaction Bubble */}
+        {showMarkerBubble && activeQuestData && (
+          (() => {
+            const objective = activeQuestData.objectives?.[currentObjectiveIndex];
+            if (objective?.marker) {
+              return (
+                <View 
+                  style={[
+                    styles.markerBubble,
+                    {
+                      left: objective.marker.x * MAP_WIDTH - 75,
+                      top: MAP_TOP + objective.marker.y * MAP_HEIGHT - 100,
+                    },
+                  ]}
+                >
+                  <Text style={styles.markerBubbleTitle}>{objective.marker.label}</Text>
+                  <TouchableOpacity
+                    style={styles.markerBubbleButton}
+                    onPress={handleMarkerInteraction}
+                  >
+                    <Ionicons name="play" size={16} color={COLORS.dark} />
+                    <Text style={styles.markerBubbleButtonText}>Lancer</Text>
+                  </TouchableOpacity>
+                </View>
+              );
+            }
+            return null;
+          })()
+        )}
+
+        {/* Dialogue Countdown Overlay */}
+        {waitingForDialogue && (
+          <View style={styles.countdownOverlay}>
+            <View style={styles.countdownBox}>
+              <Ionicons name="time" size={32} color={COLORS.primary} />
+              <Text style={styles.countdownText}>{dialogueCountdown}</Text>
+              <Text style={styles.countdownLabel}>Présentation en cours...</Text>
+            </View>
+          </View>
+        )}
+
         {/* NPC interaction bubble - appears when player is near NPC */}
         {nearbyNPC && !editorMode && !hideNpcBubble && !selectedNpcForCard && (
           <View style={[

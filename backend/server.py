@@ -1818,14 +1818,17 @@ async def chat_with_npc(request: NPCChatRequest, current_user: dict = Depends(ge
     # Check if there's an active conversation challenge with this NPC
     active_challenge = None
     challenge_context = ""
+    current_msgs = 0
     if player and "challenge_progress" in player:
-        for cp in player["challenge_progress"]:
+        for i, cp in enumerate(player["challenge_progress"]):
             if cp.get("status") == "active":
                 challenge = get_challenge_by_id(cp["challenge_id"])
                 if challenge and challenge.get("type") == "conversation":
                     if challenge["requirements"].get("target_npc_id") == request.npc_id:
                         active_challenge = challenge
-                        # Increment message count
+                        # Get current message count BEFORE incrementing
+                        current_msgs = cp.get("messages_sent", 0) + 1  # +1 for this message
+                        # Increment message count in DB
                         await db.players.update_one(
                             {"user_id": current_user["_id"], "challenge_progress.challenge_id": cp["challenge_id"]},
                             {"$inc": {"challenge_progress.$.messages_sent": 1}}
@@ -1837,12 +1840,7 @@ async def chat_with_npc(request: NPCChatRequest, current_user: dict = Depends(ge
         min_messages = active_challenge["requirements"].get("min_messages", 3)
         success_keyword = active_challenge["requirements"].get("success_keyword", "je valide")
         
-        # Get current message count
-        current_msgs = 0
-        for cp in player.get("challenge_progress", []):
-            if cp["challenge_id"] == active_challenge["challenge_id"]:
-                current_msgs = cp.get("messages_sent", 0) + 1  # +1 for current message
-                break
+        logger.info(f"Challenge active: messages={current_msgs}/{min_messages}")
         
         # After enough messages, NPC should be ready to validate
         if current_msgs >= min_messages:

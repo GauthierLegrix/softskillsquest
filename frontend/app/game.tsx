@@ -173,38 +173,42 @@ export default function GameScreen() {
   const [hideNpcBubble, setHideNpcBubble] = useState(false);
 
   // Get NPC positions based on completed quests
-  // When Quest N is completed, use positions for Quest N+1
-  const currentQuestId = useMemo((): string => {
-    if (!player?.quest_progress) return 'Q001_REUNION_TENDUE';
+  // Positions change AFTER a quest is completed
+  const currentPositionKey = useMemo((): string => {
+    if (!player?.quest_progress) return 'DEFAULT';
     
     const completedQuests = player.quest_progress.filter(qp => qp.status === 'completed');
     const completedQuestIds = completedQuests.map(qp => qp.quest_id);
     
     console.log('Completed quests:', completedQuestIds);
     
-    // Check which quest positions to use based on completed quests
-    if (completedQuestIds.includes('Q002_DEADLINE_IMPOSSIBLE')) {
-      // Quest 2 completed -> use Quest 3 positions
-      console.log('Using Quest 3 positions');
+    // Check which positions to use based on the LAST completed quest
+    if (completedQuestIds.includes('Q003_CONFLIT_EQUIPE')) {
+      // Quest 3 completed -> use post-Q3 positions
+      console.log('Using positions after Quest 3');
       return 'Q003_CONFLIT_EQUIPE';
-    } else if (completedQuestIds.includes('Q001_REUNION_TENDUE')) {
-      // Quest 1 completed -> use Quest 2 positions
-      console.log('Using Quest 2 positions');
+    } else if (completedQuestIds.includes('Q002_DEADLINE_IMPOSSIBLE')) {
+      // Quest 2 completed -> use post-Q2 positions
+      console.log('Using positions after Quest 2');
       return 'Q002_DEADLINE_IMPOSSIBLE';
-    } else {
-      // No quest completed -> use Quest 1 positions
-      console.log('Using Quest 1 positions');
+    } else if (completedQuestIds.includes('Q001_REUNION_TENDUE')) {
+      // Quest 1 completed -> use post-Q1 positions
+      console.log('Using positions after Quest 1');
       return 'Q001_REUNION_TENDUE';
+    } else {
+      // No quest completed -> use default positions
+      console.log('Using default positions');
+      return 'DEFAULT';
     }
   }, [player?.quest_progress]);
 
-  // Get NPC positions based on current quest
+  // Get NPC positions based on completed quests
   const npcPositions = useMemo((): Record<string, { x: number; y: number; room: string }> => {
-    if (NPC_POSITIONS_BY_QUEST[currentQuestId]) {
-      return NPC_POSITIONS_BY_QUEST[currentQuestId];
+    if (NPC_POSITIONS_BY_QUEST[currentPositionKey]) {
+      return NPC_POSITIONS_BY_QUEST[currentPositionKey];
     }
     return DEFAULT_NPC_POSITIONS;
-  }, [currentQuestId]);
+  }, [currentPositionKey]);
 
   useEffect(() => {
     loadNPCs();

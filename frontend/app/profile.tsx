@@ -62,10 +62,37 @@ export default function ProfileScreen() {
   const [selectedResource, setSelectedResource] = useState<any>(null);
   const [isPdfLoading, setIsPdfLoading] = useState(true);
   const [isSharing, setIsSharing] = useState(false);
+  const [careerInfo, setCareerInfo] = useState<any>(null);
+  const [showPromotionModal, setShowPromotionModal] = useState(false);
+  const [promotionResult, setPromotionResult] = useState<any>(null);
 
   useEffect(() => {
     loadPlayer();
+    loadCareerInfo();
   }, []);
+
+  const loadCareerInfo = async () => {
+    try {
+      const response = await api.get('/career');
+      setCareerInfo(response.data);
+    } catch (error) {
+      console.error('Error loading career info:', error);
+    }
+  };
+
+  const checkPromotion = async () => {
+    try {
+      const response = await api.post('/career/check-promotion');
+      if (response.data.promoted) {
+        setPromotionResult(response.data);
+        setShowPromotionModal(true);
+        loadCareerInfo(); // Reload career info
+        loadPlayer(); // Reload player data
+      }
+    } catch (error) {
+      console.error('Error checking promotion:', error);
+    }
+  };
 
   // Load avatar from player data
   useEffect(() => {

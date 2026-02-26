@@ -37,6 +37,30 @@ const BOTTOM_PANEL_HEIGHT = 120; // Space reserved for the NPC info panel
 // Position map directly below header
 const MAP_TOP = HEADER_HEIGHT;
 
+// Skill icons mapping
+const SKILL_ICONS: Record<string, string> = {
+  'communication': 'chatbubbles',
+  'leadership': 'people',
+  'resilience': 'shield-checkmark',
+  'influence': 'megaphone',
+  'organisation': 'calendar',
+  'relationnel': 'heart',
+  'analyse': 'analytics',
+  'adaptabilite': 'sync',
+};
+
+// Skill labels in French
+const SKILL_LABELS: Record<string, string> = {
+  'communication': 'Communication',
+  'leadership': 'Leadership',
+  'resilience': 'Résilience',
+  'influence': 'Influence',
+  'organisation': 'Organisation',
+  'relationnel': 'Relationnel',
+  'analyse': 'Analyse',
+  'adaptabilite': 'Adaptabilité',
+};
+
 // NPC sprite mapping
 const NPC_SPRITES: Record<string, any> = {
   'NPC_THOMAS_CEO': require('../assets/images/npcs/thomas_ceo.png'),

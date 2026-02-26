@@ -50,6 +50,27 @@ promotion_score =
 - Career section in profile with progression bar
 - **NEW: Redesigned profile page with prominent key skills display**
 
+## Quest Screen (Redesigned - Feb 26, 2025)
+### Visual Novel Style Interface
+- **Dark theme** background (#1a1a2e)
+- **Header HUD:**
+  - Back button, quest title centered
+  - Stress indicator (pulse icon + value)
+- **Chat History** (top, scrollable):
+  - Player messages: yellow bubble, right-aligned
+  - NPC messages: dark bubble with small avatar, left-aligned
+  - Shows speaker name for NPCs
+- **NPC Face Avatar** (center, large):
+  - Full-size character portrait during dialogue
+  - Uses new compressed face images (600x800, ~400KB each)
+- **Dialogue Box** (bottom):
+  - Speaker name in yellow
+  - Dialogue text in white
+  - "Toucher pour continuer" prompt
+- **NPC Face Assets:**
+  - Located: `/app/frontend/assets/images/npc_faces/`
+  - Characters: Marc, Sarah, Julien, Amina, Thomas, Clara, Hugo, Lea, Antoine, Sofia, Lucas, Emma
+
 ## Game HUD (Redesigned - Feb 26, 2025)
 ### Simplified Header with Career Progress
 - **Dark theme** (#1a1a1a background) with yellow border accent

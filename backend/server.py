@@ -1791,8 +1791,11 @@ async def fail_challenge(challenge_id: str, current_user: dict = Depends(get_cur
     penalties = challenge.get("penalties", {})
     stats_penalty = penalties.get("stats", {})
     
+    # PROGRESSION MECHANIC: -2 promotion points for failed challenge
+    promotion_points_loss = -2
+    
     # Build update
-    update = {"$inc": {}, "$set": {}}
+    update = {"$inc": {"promotion_score": promotion_points_loss}, "$set": {}}
     
     for stat, value in stats_penalty.items():
         update["$inc"][f"stats.{stat}"] = value
@@ -1814,16 +1817,17 @@ async def fail_challenge(challenge_id: str, current_user: dict = Depends(get_cur
             "messages_sent": 0
         }
     
-    if not update["$inc"]:
-        del update["$inc"]
     if not update["$set"]:
         del update["$set"]
     
     await db.players.update_one({"user_id": current_user["_id"]}, update)
     
+    logger.info(f"Challenge failed: {challenge_id}, {promotion_points_loss} promotion points")
+    
     return {
         "message": "Défi échoué",
-        "stats_lost": stats_penalty
+        "stats_lost": stats_penalty,
+        "promotion_points_lost": abs(promotion_points_loss)
     }
 
 @api_router.post("/challenges/{challenge_id}/message")

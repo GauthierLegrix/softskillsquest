@@ -1326,6 +1326,52 @@ export default function GameScreen() {
           </TouchableOpacity>
         )}
 
+      {/* Welcome Back Modal */}
+      <Modal
+        visible={showWelcomeBack}
+        animationType="fade"
+        transparent={true}
+        onRequestClose={() => setShowWelcomeBack(false)}
+      >
+        <View style={styles.welcomeBackOverlay}>
+          <View style={styles.welcomeBackCard}>
+            <View style={styles.welcomeBackIconContainer}>
+              <Ionicons name="gift" size={48} color={COLORS.primary} />
+            </View>
+            
+            <Text style={styles.welcomeBackTitle}>Bon retour !</Text>
+            <Text style={styles.welcomeBackSubtitle}>Vous nous avez manqué</Text>
+            
+            <View style={styles.welcomeBackGift}>
+              <View style={styles.giftBadge}>
+                <Ionicons name="sparkles" size={20} color="#FFD700" />
+                <Text style={styles.giftText}>CADEAU</Text>
+              </View>
+              <View style={styles.giftDetail}>
+                <Text style={styles.giftAmount}>+5</Text>
+                <Text style={styles.giftLabel}>Résilience</Text>
+              </View>
+            </View>
+            
+            {welcomeBackData?.hours_away && (
+              <Text style={styles.welcomeBackInfo}>
+                Absent depuis {Math.round(welcomeBackData.hours_away)}h
+              </Text>
+            )}
+            
+            <TouchableOpacity
+              style={styles.welcomeBackButton}
+              onPress={() => {
+                setShowWelcomeBack(false);
+                showToast(5, 'stat', 'Résilience');
+              }}
+            >
+              <Text style={styles.welcomeBackButtonText}>Merci !</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
+
       {/* NPC Info Modal */}
       <Modal
         visible={showNPCModal}

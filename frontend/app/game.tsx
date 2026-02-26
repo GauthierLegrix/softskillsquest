@@ -787,7 +787,7 @@ export default function GameScreen() {
           <TouchableOpacity style={styles.hudPlayerSection} onPress={() => router.push('/profile')}>
             {/* Avatar with Level Badge */}
             <View style={styles.hudAvatarContainer}>
-              {player.selected_avatar && PLAYER_AVATARS[player.selected_avatar] ? (
+              {player?.selected_avatar && PLAYER_AVATARS[player.selected_avatar] ? (
                 <Image
                   source={PLAYER_AVATARS[player.selected_avatar]}
                   style={styles.hudAvatar}
@@ -798,7 +798,7 @@ export default function GameScreen() {
                 </View>
               )}
               <View style={styles.hudLevelBadge}>
-                <Text style={styles.hudLevelText}>{player.level}</Text>
+                <Text style={styles.hudLevelText}>{player?.level || 1}</Text>
               </View>
             </View>
             
@@ -808,11 +808,11 @@ export default function GameScreen() {
                 <View 
                   style={[
                     styles.hudXpBarFill, 
-                    { width: `${Math.min(100, (player.xp % 100))}%` }
+                    { width: `${Math.min(100, ((player?.xp || 0) % 100))}%` }
                   ]} 
                 />
               </View>
-              <Text style={styles.hudXpText}>{player.xp} XP</Text>
+              <Text style={styles.hudXpText}>{player?.xp || 0} XP</Text>
             </View>
           </TouchableOpacity>
           

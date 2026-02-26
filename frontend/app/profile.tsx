@@ -304,56 +304,67 @@ export default function ProfileScreen() {
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
-        {/* Hero Card - Avatar + Career Title */}
-        <View style={styles.heroCard}>
+        {/* Hero Section - Compact */}
+        <View style={styles.heroSection}>
           <TouchableOpacity onPress={() => setShowAvatarModal(true)} style={styles.avatarContainer}>
             {avatarUri ? (
               <Image source={{ uri: avatarUri }} style={styles.avatarImage} />
             ) : (
-              <TopDownAvatar color={COLORS.primary} size={90} isPlayer />
+              <TopDownAvatar color={COLORS.primary} size={70} isPlayer />
             )}
             <View style={styles.avatarEditBadge}>
-              <Ionicons name="camera" size={14} color={COLORS.background} />
+              <Ionicons name="camera" size={12} color={COLORS.background} />
             </View>
           </TouchableOpacity>
-          <Text style={styles.playerName}>{player.avatar_name}</Text>
-          {careerInfo && (
-            <View style={styles.careerBadge}>
-              <Ionicons name="briefcase" size={14} color={COLORS.dark} />
-              <Text style={styles.careerBadgeText}>{careerInfo.current_level.title}</Text>
+          <View style={styles.heroInfo}>
+            <Text style={styles.playerName}>{player.avatar_name}</Text>
+            {careerInfo && (
+              <View style={styles.careerBadge}>
+                <Ionicons name="briefcase" size={12} color={COLORS.dark} />
+                <Text style={styles.careerBadgeText}>{careerInfo.current_level.title}</Text>
+              </View>
+            )}
+            <View style={styles.levelXpRow}>
+              <View style={styles.levelBadge}>
+                <Text style={styles.levelText}>Niv. {player.level}</Text>
+              </View>
+              <Text style={styles.xpText}>{player.xp} XP</Text>
             </View>
-          )}
-          <Text style={styles.levelText}>Niveau {player.level}</Text>
+          </View>
         </View>
 
-        {/* 3 Key Skills - PROMINENT */}
-        {careerInfo && (
-          <View style={styles.keySkillsSection}>
-            <Text style={styles.keySkillsTitle}>Compétences clés</Text>
+        {/* KEY SKILLS - PROMINENT SECTION */}
+        {careerInfo && careerInfo.current_level?.key_skills && (
+          <View style={styles.keySkillsCard}>
+            <View style={styles.keySkillsHeader}>
+              <Ionicons name="star" size={18} color={COLORS.primary} />
+              <Text style={styles.keySkillsTitle}>Compétences clés pour {careerInfo.current_level.title}</Text>
+            </View>
             <View style={styles.keySkillsGrid}>
               {careerInfo.current_level.key_skills.map((skill: string) => {
                 const skillValue = player.stats[skill] || 0;
                 const skillColor = statColors[skill] || COLORS.primary;
+                const skillIcon = statIcons[skill] || 'star';
                 return (
-                  <View key={skill} style={styles.keySkillCard}>
-                    <View style={[styles.keySkillIconBg, { backgroundColor: `${skillColor}20` }]}>
-                      <Ionicons 
-                        name={statIcons[skill] || 'star'} 
-                        size={24} 
-                        color={skillColor} 
-                      />
+                  <View key={skill} style={styles.keySkillItem}>
+                    <View style={[styles.keySkillIconCircle, { backgroundColor: `${skillColor}15` }]}>
+                      <Ionicons name={skillIcon as any} size={20} color={skillColor} />
                     </View>
-                    <Text style={styles.keySkillName}>
-                      {skill.charAt(0).toUpperCase() + skill.slice(1)}
-                    </Text>
-                    <Text style={[styles.keySkillValue, { color: skillColor }]}>{skillValue}</Text>
-                    <View style={styles.keySkillBarBg}>
-                      <View 
-                        style={[
-                          styles.keySkillBarFill, 
-                          { width: `${skillValue}%`, backgroundColor: skillColor }
-                        ]} 
-                      />
+                    <View style={styles.keySkillInfo}>
+                      <View style={styles.keySkillNameRow}>
+                        <Text style={styles.keySkillName}>
+                          {skill.charAt(0).toUpperCase() + skill.slice(1)}
+                        </Text>
+                        <Text style={[styles.keySkillValue, { color: skillColor }]}>{skillValue}</Text>
+                      </View>
+                      <View style={styles.keySkillBarBg}>
+                        <View 
+                          style={[
+                            styles.keySkillBarFill, 
+                            { width: `${Math.min(100, skillValue)}%`, backgroundColor: skillColor }
+                          ]} 
+                        />
+                      </View>
                     </View>
                   </View>
                 );
@@ -362,35 +373,66 @@ export default function ProfileScreen() {
           </View>
         )}
 
-        {/* Stress Meter - Compact */}
-        <View style={styles.stressCard}>
-          <View style={styles.stressHeader}>
-            <Ionicons name="pulse" size={20} color={player.stress > 70 ? COLORS.error : player.stress > 40 ? COLORS.warning : COLORS.success} />
-            <Text style={styles.stressLabel}>Stress</Text>
+        {/* Quick Stats Row - Stress & Progress */}
+        <View style={styles.quickStatsRow}>
+          {/* Stress */}
+          <View style={styles.quickStatCard}>
+            <View style={styles.quickStatHeader}>
+              <Ionicons 
+                name="pulse" 
+                size={16} 
+                color={player.stress > 70 ? COLORS.error : player.stress > 40 ? COLORS.warning : COLORS.success} 
+              />
+              <Text style={styles.quickStatLabel}>Stress</Text>
+            </View>
             <Text style={[
-              styles.stressValue,
+              styles.quickStatValue,
               { color: player.stress > 70 ? COLORS.error : player.stress > 40 ? COLORS.warning : COLORS.success }
             ]}>{player.stress}%</Text>
+            <View style={styles.quickStatBarBg}>
+              <View 
+                style={[
+                  styles.quickStatBarFill, 
+                  { 
+                    width: `${player.stress}%`, 
+                    backgroundColor: player.stress > 70 ? COLORS.error : player.stress > 40 ? COLORS.warning : COLORS.success 
+                  }
+                ]} 
+              />
+            </View>
           </View>
-          <View style={styles.stressBarBg}>
-            <View 
-              style={[
-                styles.stressBarFill, 
-                { 
-                  width: `${player.stress}%`, 
-                  backgroundColor: player.stress > 70 ? COLORS.error : player.stress > 40 ? COLORS.warning : COLORS.success 
-                }
-              ]} 
-            />
+
+          {/* Reputation */}
+          <View style={styles.quickStatCard}>
+            <View style={styles.quickStatHeader}>
+              <Ionicons name="people" size={16} color={COLORS.info} />
+              <Text style={styles.quickStatLabel}>Réputation</Text>
+            </View>
+            <Text style={[styles.quickStatValue, { color: COLORS.info }]}>
+              {player.reputation?.interne || 0}
+            </Text>
+            <View style={styles.quickStatBarBg}>
+              <View 
+                style={[
+                  styles.quickStatBarFill, 
+                  { width: `${Math.min(100, player.reputation?.interne || 0)}%`, backgroundColor: COLORS.info }
+                ]} 
+              />
+            </View>
           </View>
         </View>
 
-        {/* Career Progression - Compact */}
+        {/* Career Progression */}
         {careerInfo && careerInfo.promotion && careerInfo.next_level && (
           <View style={styles.progressionCard}>
             <View style={styles.progressionHeader}>
-              <Text style={styles.progressionTitle}>Progression</Text>
-              <Text style={styles.progressionNextLevel}>→ {careerInfo.next_level.title}</Text>
+              <View style={styles.progressionTitleRow}>
+                <Ionicons name="trending-up" size={16} color={COLORS.primary} />
+                <Text style={styles.progressionTitle}>Prochaine promotion</Text>
+              </View>
+              <View style={styles.progressionNextBadge}>
+                <Text style={styles.progressionNextText}>{careerInfo.next_level.title}</Text>
+              </View>
             </View>
             <View style={styles.progressionBarBg}>
               <View 
@@ -403,41 +445,68 @@ export default function ProfileScreen() {
                 ]} 
               />
             </View>
-            <Text style={styles.progressionScore}>
-              {careerInfo.promotion.score.toFixed(0)} / {careerInfo.promotion.threshold} points
-            </Text>
-            {careerInfo.promotion.eligible && (
-              <TouchableOpacity style={styles.promotionBtn} onPress={checkPromotion}>
-                <Ionicons name="trending-up" size={18} color={COLORS.dark} />
-                <Text style={styles.promotionBtnText}>Promotion disponible !</Text>
-              </TouchableOpacity>
-            )}
+            <View style={styles.progressionScoreRow}>
+              <Text style={styles.progressionScore}>
+                {careerInfo.promotion.score.toFixed(0)} / {careerInfo.promotion.threshold} pts
+              </Text>
+              {careerInfo.promotion.eligible && (
+                <TouchableOpacity style={styles.promotionBtn} onPress={checkPromotion}>
+                  <Text style={styles.promotionBtnText}>Postuler</Text>
+                  <Ionicons name="arrow-forward" size={14} color={COLORS.dark} />
+                </TouchableOpacity>
+              )}
+            </View>
           </View>
         )}
 
-        {/* Tabs - Stats / Relations / Inventaire */}
+        {/* Other Stats - Collapsible */}
+        <TouchableOpacity 
+          style={styles.otherStatsToggle}
+          onPress={() => setShowAllStats(!showAllStats)}
+        >
+          <Text style={styles.otherStatsToggleText}>
+            {showAllStats ? 'Masquer' : 'Voir'} toutes les compétences
+          </Text>
+          <Ionicons 
+            name={showAllStats ? 'chevron-up' : 'chevron-down'} 
+            size={18} 
+            color={COLORS.textSecondary} 
+          />
+        </TouchableOpacity>
+
+        {showAllStats && (
+          <View style={styles.allStatsCard}>
+            {Object.entries(player.stats).map(([stat, value]) => {
+              const isKeySkill = careerInfo?.current_level?.key_skills?.includes(stat);
+              if (isKeySkill) return null; // Already shown above
+              return (
+                <View key={stat} style={styles.miniStatRow}>
+                  <View style={[styles.miniStatIcon, { backgroundColor: `${statColors[stat]}15` }]}>
+                    <Ionicons name={statIcons[stat] as any} size={14} color={statColors[stat]} />
+                  </View>
+                  <Text style={styles.miniStatName}>{stat.charAt(0).toUpperCase() + stat.slice(1)}</Text>
+                  <View style={styles.miniStatBarBg}>
+                    <View 
+                      style={[styles.miniStatBarFill, { width: `${value}%`, backgroundColor: statColors[stat] }]} 
+                    />
+                  </View>
+                  <Text style={[styles.miniStatValue, { color: statColors[stat] }]}>{value}</Text>
+                </View>
+              );
+            })}
+          </View>
+        )}
+
+        {/* Tabs - Relations / Inventaire */}
         <View style={styles.tabs}>
-          <TouchableOpacity
-            style={[styles.tab, activeTab === 'stats' && styles.tabActive]}
-            onPress={() => setActiveTab('stats')}
-          >
-            <Ionicons 
-              name="stats-chart" 
-              size={20} 
-              color={activeTab === 'stats' ? '#4CAF50' : '#888'} 
-            />
-            <Text style={[styles.tabText, activeTab === 'stats' && styles.tabTextActive]}>
-              Stats
-            </Text>
-          </TouchableOpacity>
           <TouchableOpacity
             style={[styles.tab, activeTab === 'relations' && styles.tabActive]}
             onPress={() => setActiveTab('relations')}
           >
             <Ionicons 
               name="people" 
-              size={20} 
-              color={activeTab === 'relations' ? '#4CAF50' : '#888'} 
+              size={18} 
+              color={activeTab === 'relations' ? COLORS.primary : '#888'} 
             />
             <Text style={[styles.tabText, activeTab === 'relations' && styles.tabTextActive]}>
               Relations
@@ -449,8 +518,8 @@ export default function ProfileScreen() {
           >
             <Ionicons 
               name="cube" 
-              size={20} 
-              color={activeTab === 'inventory' ? '#4CAF50' : '#888'} 
+              size={18} 
+              color={activeTab === 'inventory' ? COLORS.primary : '#888'} 
             />
             <Text style={[styles.tabText, activeTab === 'inventory' && styles.tabTextActive]}>
               Inventaire
@@ -459,28 +528,6 @@ export default function ProfileScreen() {
         </View>
 
         {/* Tab Content */}
-        {activeTab === 'stats' && (
-          <View style={styles.tabContent}>
-            {Object.entries(player.stats).map(([stat, value]) => (
-              <View key={stat} style={styles.statRow}>
-                <View style={[styles.statIcon, { backgroundColor: `${statColors[stat]}20` }]}>
-                  <Ionicons 
-                    name={statIcons[stat] as any} 
-                    size={20} 
-                    color={statColors[stat]} 
-                  />
-                </View>
-                <View style={styles.statBarContainer}>
-                  <StatsBar
-                    label={stat.charAt(0).toUpperCase() + stat.slice(1)}
-                    value={value}
-                    color={statColors[stat]}
-                  />
-                </View>
-              </View>
-            ))}
-          </View>
-        )}
 
         {activeTab === 'relations' && (
           <View style={styles.tabContent}>

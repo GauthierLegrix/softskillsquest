@@ -780,6 +780,148 @@ export default function GameScreen() {
     checkNearbyNPCsRef.current(px, py);
   }, []);
 
+  // Check if player is in a zone (for quest objectives)
+  const isPlayerInZone = useCallback((zone: { x_min: number; x_max: number; y_min: number; y_max: number }) => {
+    return playerPos.x >= zone.x_min && playerPos.x <= zone.x_max &&
+           playerPos.y >= zone.y_min && playerPos.y <= zone.y_max;
+  }, [playerPos]);
+
+  // Check if player is near a marker
+  const isPlayerNearMarker = useCallback((marker: { x: number; y: number }) => {
+    const distance = Math.sqrt(
+      Math.pow(playerPos.x - marker.x, 2) + 
+      Math.pow(playerPos.y - marker.y, 2)
+    );
+    return distance < 0.08; // ~8% of map size proximity
+  }, [playerPos]);
+
+  // Handle objective validation
+  const validateCurrentObjective = useCallback(() => {
+    if (!activeQuestData?.objectives) return;
+    
+    const objective = activeQuestData.objectives[currentObjectiveIndex];
+    if (!objective) return;
+
+    // Check objective type and validate
+    switch (objective.type) {
+      case 'GO_TO_ZONE':
+        if (objective.zone && isPlayerInZone(objective.zone)) {
+          // Objective completed!
+          setCurrentObjectiveIndex(prev => prev + 1);
+          showToast(0, 'xp', 'Objectif validé!');
+        }
+        break;
+      case 'LEAVE_ZONE':
+        if (objective.zone && !isPlayerInZone(objective.zone)) {
+          // Player left the zone - quest complete!
+          setCurrentObjectiveIndex(prev => prev + 1);
+          // Complete the quest
+          completeInteractiveQuest();
+        }
+        break;
+      case 'INTERACT_MARKER':
+        // This is handled by the marker interaction
+        if (objective.marker && isPlayerNearMarker(objective.marker)) {
+          setShowMarkerBubble(true);
+        } else {
+          setShowMarkerBubble(false);
+        }
+        break;
+    }
+  }, [activeQuestData, currentObjectiveIndex, isPlayerInZone, isPlayerNearMarker]);
+
+  // Handle marker interaction (launch presentation)
+  const handleMarkerInteraction = useCallback(() => {
+    if (!activeQuestData?.objectives) return;
+    
+    const objective = activeQuestData.objectives[currentObjectiveIndex];
+    if (objective?.type === 'INTERACT_MARKER') {
+      setShowMarkerBubble(false);
+      setCurrentObjectiveIndex(prev => prev + 1);
+      
+      // Start the countdown for dialogue
+      const nextObj = activeQuestData.objectives[currentObjectiveIndex + 1];
+      if (nextObj?.type === 'DIALOGUE_CHOICE' && nextObj.wait_seconds) {
+        setWaitingForDialogue(true);
+        setDialogueCountdown(nextObj.wait_seconds);
+        
+        // Start countdown timer
+        const countdownInterval = setInterval(() => {
+          setDialogueCountdown(prev => {
+            if (prev <= 1) {
+              clearInterval(countdownInterval);
+              setWaitingForDialogue(false);
+              // Open the quest dialogue page
+              router.push(`/quest?questId=${activeQuestData.quest_id}`);
+              return 0;
+            }
+            return prev - 1;
+          });
+        }, 1000);
+      }
+    }
+  }, [activeQuestData, currentObjectiveIndex, router]);
+
+  // Complete interactive quest
+  const completeInteractiveQuest = useCallback(async () => {
+    if (!activeQuestData) return;
+    
+    try {
+      await api.post(`/quests/${activeQuestData.quest_id}/complete`, { stress_level: player?.stress || 20 });
+      loadPlayer();
+      setActiveQuestData(null);
+      setCurrentObjectiveIndex(0);
+      setShowObjectiveTracker(false);
+      
+      // Show completion toast
+      showToast(activeQuestData.state_machine?.states?.find((s: any) => s.type === 'RESOLUTION')?.rewards?.xp || 100, 'xp', 'Quête terminée!');
+      
+      Alert.alert('Quête terminée!', 'Félicitations, tu as complété la quête avec succès!');
+    } catch (error) {
+      console.error('Error completing quest:', error);
+    }
+  }, [activeQuestData, player, loadPlayer]);
+
+  // Start an interactive quest
+  const startInteractiveQuest = useCallback(async (quest: any) => {
+    try {
+      await api.post(`/quests/${quest.quest_id}/start`);
+      setActiveQuestData(quest);
+      setCurrentObjectiveIndex(0);
+      setShowObjectiveTracker(true);
+      loadPlayer();
+    } catch (error) {
+      console.error('Error starting quest:', error);
+    }
+  }, [loadPlayer]);
+
+  // Check objectives when player moves
+  useEffect(() => {
+    if (activeQuestData && currentObjectiveIndex < (activeQuestData.objectives?.length || 0)) {
+      validateCurrentObjective();
+    }
+  }, [playerPos, activeQuestData, currentObjectiveIndex, validateCurrentObjective]);
+
+  // Marker pulse animation
+  useEffect(() => {
+    const pulseAnimation = Animated.loop(
+      Animated.sequence([
+        Animated.timing(markerPulseAnim, {
+          toValue: 1.3,
+          duration: 800,
+          useNativeDriver: true,
+        }),
+        Animated.timing(markerPulseAnim, {
+          toValue: 1,
+          duration: 800,
+          useNativeDriver: true,
+        }),
+      ])
+    );
+    pulseAnimation.start();
+    return () => pulseAnimation.stop();
+  }, [markerPulseAnim]);
+
   // Player drag responder
   const playerPanResponder = useRef(
     PanResponder.create({

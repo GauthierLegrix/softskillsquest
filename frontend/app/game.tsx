@@ -778,94 +778,107 @@ export default function GameScreen() {
 
         {/* Bottom hint area - Quest bubble, Challenge bubble, or default hint */}
         <View style={styles.bottomBubblesArea}>
-          {/* Quest Bubble */}
-          {currentQuestInfo && !showQuestBubble && (
-            <TouchableOpacity 
-              style={styles.bubbleIconButton}
-              onPress={() => setShowQuestBubble(true)}
-            >
-              <Ionicons name="flag" size={20} color={COLORS.white} />
-            </TouchableOpacity>
-          )}
-          
-          {currentQuestInfo && showQuestBubble && (
-            <View style={[styles.hintPanel, styles.hintPanelQuest]}>
+          {/* Left side - Quest Icon (when collapsed) */}
+          <View style={styles.bottomLeftIcon}>
+            {currentQuestInfo && !showQuestBubble && (
+              <TouchableOpacity 
+                style={styles.bubbleIconButton}
+                onPress={() => setShowQuestBubble(true)}
+              >
+                <Ionicons name="flag" size={20} color={COLORS.dark} />
+              </TouchableOpacity>
+            )}
+          </View>
+
+          {/* Right side - Challenge Icon (when collapsed) */}
+          <View style={styles.bottomRightIcon}>
+            {challengeStatus === 'active' && activeChallenge && !showChallengeBubble && (
+              <TouchableOpacity 
+                style={styles.bubbleIconButton}
+                onPress={() => setShowChallengeBubble(true)}
+              >
+                <Ionicons 
+                  name={activeChallenge.type === 'timer' ? 'timer' : 'trophy'} 
+                  size={20} 
+                  color={COLORS.dark} 
+                />
+                {activeChallenge.type === 'timer' && challengeTimer !== null && (
+                  <View style={styles.miniTimerBadge}>
+                    <Text style={styles.miniTimerText}>{challengeTimer}</Text>
+                  </View>
+                )}
+              </TouchableOpacity>
+            )}
+          </View>
+        </View>
+
+        {/* Expanded Quest Bubble - Centered at bottom */}
+        {currentQuestInfo && showQuestBubble && (
+          <View style={styles.expandedBubbleContainer}>
+            <View style={styles.expandedBubble}>
               <TouchableOpacity 
                 style={styles.bubbleCloseButton}
                 onPress={() => setShowQuestBubble(false)}
               >
-                <Ionicons name="close" size={16} color="#999" />
+                <Ionicons name="close" size={16} color="#666" />
               </TouchableOpacity>
-              <View style={styles.questHintIcon}>
-                <Ionicons name="flag" size={18} color={COLORS.white} />
-              </View>
-              <View style={styles.challengeHintContent}>
-                <Text style={styles.questHintTitle}>{currentQuestInfo.title}</Text>
-                <Text style={styles.questHintText}>{currentQuestInfo.instruction}</Text>
-              </View>
-            </View>
-          )}
-
-          {/* Challenge Bubble */}
-          {challengeStatus === 'active' && activeChallenge && !showChallengeBubble && (
-            <TouchableOpacity 
-              style={[styles.bubbleIconButton, styles.bubbleIconChallenge]}
-              onPress={() => setShowChallengeBubble(true)}
-            >
-              <Ionicons 
-                name={activeChallenge.type === 'timer' ? 'timer' : 'trophy'} 
-                size={20} 
-                color={COLORS.white} 
-              />
-              {activeChallenge.type === 'timer' && challengeTimer !== null && (
-                <View style={styles.miniTimerBadge}>
-                  <Text style={styles.miniTimerText}>{challengeTimer}</Text>
+              <View style={styles.bubbleHeader}>
+                <View style={styles.bubbleIconInline}>
+                  <Ionicons name="flag" size={16} color={COLORS.dark} />
                 </View>
-              )}
-            </TouchableOpacity>
-          )}
+                <Text style={styles.bubbleLabel}>QUÊTE</Text>
+              </View>
+              <Text style={styles.bubbleTitle}>{currentQuestInfo.title}</Text>
+              <Text style={styles.bubbleInstruction}>{currentQuestInfo.instruction}</Text>
+            </View>
+          </View>
+        )}
 
-          {challengeStatus === 'active' && activeChallenge && showChallengeBubble && (
-            <View style={[styles.hintPanel, styles.hintPanelChallenge]}>
+        {/* Expanded Challenge Bubble - Centered at bottom */}
+        {challengeStatus === 'active' && activeChallenge && showChallengeBubble && (
+          <View style={styles.expandedBubbleContainer}>
+            <View style={styles.expandedBubble}>
               <TouchableOpacity 
                 style={styles.bubbleCloseButton}
                 onPress={() => setShowChallengeBubble(false)}
               >
-                <Ionicons name="close" size={16} color="#aaa" />
+                <Ionicons name="close" size={16} color="#666" />
               </TouchableOpacity>
-              <View style={styles.challengeHintIcon}>
-                <Ionicons 
-                  name={activeChallenge.type === 'timer' ? 'timer' : 'trophy'} 
-                  size={18} 
-                  color={COLORS.white} 
-                />
-              </View>
-              <View style={styles.challengeHintContent}>
-                <Text style={styles.challengeHintTitle}>{activeChallenge.title}</Text>
-                {nearbyNPC && nearbyNPC.npc_id === activeChallenge.target_npc_id ? (
-                  <Text style={[styles.challengeHintText, { color: COLORS.success }]}>
-                    C'est lui ! Parle-lui !
-                  </Text>
-                ) : activeChallenge.type === 'timer' ? (
-                  <Text style={styles.challengeHintText}>
-                    Va voir {activeChallenge.target_name} !
-                  </Text>
-                ) : (
-                  <Text style={styles.challengeHintText}>
-                    Convaincs {activeChallenge.target_name}
-                  </Text>
+              <View style={styles.bubbleHeader}>
+                <View style={styles.bubbleIconInline}>
+                  <Ionicons 
+                    name={activeChallenge.type === 'timer' ? 'timer' : 'trophy'} 
+                    size={16} 
+                    color={COLORS.dark} 
+                  />
+                </View>
+                <Text style={styles.bubbleLabel}>DÉFI</Text>
+                {activeChallenge.type === 'timer' && challengeTimer !== null && (
+                  <View style={[
+                    styles.timerInline,
+                    challengeTimer <= 3 && styles.timerInlineUrgent
+                  ]}>
+                    <Text style={styles.timerInlineText}>{challengeTimer}s</Text>
+                  </View>
                 )}
               </View>
-              {activeChallenge.type === 'timer' && challengeTimer !== null && (
-                <View style={[
-                  styles.timerBubble,
-                  challengeTimer <= 3 && styles.timerBubbleUrgent
-                ]}>
-                  <Text style={styles.timerBubbleText}>{challengeTimer}s</Text>
-                </View>
+              <Text style={styles.bubbleTitle}>{activeChallenge.title}</Text>
+              {nearbyNPC && nearbyNPC.npc_id === activeChallenge.target_npc_id ? (
+                <Text style={[styles.bubbleInstruction, { color: COLORS.success }]}>
+                  C'est lui ! Parle-lui !
+                </Text>
+              ) : activeChallenge.type === 'timer' ? (
+                <Text style={styles.bubbleInstruction}>
+                  Va voir {activeChallenge.target_name} !
+                </Text>
+              ) : (
+                <Text style={styles.bubbleInstruction}>
+                  Convaincs {activeChallenge.target_name}
+                </Text>
               )}
             </View>
-          )}
+          </View>
+        )}
 
           {/* Default hint - only when no quest and no challenge */}
           {!currentQuestInfo && challengeStatus !== 'active' && !nearbyNPC && (

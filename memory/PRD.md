@@ -15,6 +15,7 @@ Web-compatible mobile RPG game to teach soft skills in a corporate environment. 
 - PDF resources viewer with sharing
 - Badge system
 - **Career progression system** (7 levels)
+- **Interactive Quest System** (map-based objectives)
 
 ## Career System
 ### Levels
@@ -37,17 +38,25 @@ promotion_score =
   (Stress_penalty × stress_average_last_5_quests)
 ```
 
-### Collaborateur → Chef de projet weights
-- XP: 0.20, Reputation: 0.25, Skills: 0.25, Relationships: 0.20, Stress penalty: 0.10
-- Threshold: 65
-
-### Progression Points System (NEW - Feb 26, 2025)
+### Progression Points System
 Points de progression accumulés via les actions du joueur:
 - **Défi réussi** : +5 points de promotion
 - **Défi échoué** : -2 points de promotion  
 - **Chat avec PNJ** : +1 point tous les 3 messages échangés
 
-Ces points sont stockés dans `promotion_score` et consultables via `/api/player/career-status`
+## Interactive Quest System (NEW)
+### Quest #1 - La réunion tendue (4 Objectives)
+1. **GO_TO_ZONE** - Aller dans la salle de réunion
+2. **INTERACT_MARKER** - Lancer la présentation (marqueur sur la carte)
+3. **DIALOGUE_CHOICE** - Répondre à l'interruption de Marc (timer 5s avant dialogue)
+4. **LEAVE_ZONE** - Terminer la réunion (quitter la zone)
+
+### Flow Technique
+```
+quests.tsx → /game (startInteractiveQuest) → game.tsx gère objectifs 1-2 
+→ /quest (fromInteractive=true) → quest.tsx dialogue objectif 3 
+→ /game (continueInteractiveQuest) → game.tsx objectif 4 → completeInteractiveQuest()
+```
 
 ## UI/UX
 - White background theme with new logo
@@ -56,74 +65,8 @@ Ces points sont stockés dans `promotion_score` et consultables via `/api/player
 - Contextual NPC buttons: "Quête" / "Défi" (yellow) vs "Discuter" (black)
 - Auto-navigation when entering target rooms
 - Career section in profile with progression bar
-- **NEW: Redesigned profile page with prominent key skills display**
-
-## Quest Screen (Redesigned - Feb 26, 2025)
-### Visual Novel Style Interface
-- **Dark theme** background (#1a1a2e)
-- **Header HUD:**
-  - Back button, quest title centered
-  - Stress indicator (pulse icon + value)
-- **Chat History** (top, scrollable):
-  - Player messages: yellow bubble, right-aligned
-  - NPC messages: dark bubble with small avatar, left-aligned
-  - Shows speaker name for NPCs
-- **NPC Face Avatar** (center, large):
-  - Full-size character portrait during dialogue
-  - Uses new compressed face images (600x800, ~400KB each)
-- **Dialogue Box** (bottom):
-  - Speaker name in yellow
-  - Dialogue text in white
-  - "Toucher pour continuer" prompt
-- **NPC Face Assets:**
-  - Located: `/app/frontend/assets/images/npc_faces/`
-  - Characters: Marc, Sarah, Julien, Amina, Thomas, Clara, Hugo, Lea, Antoine, Sofia, Lucas, Emma
-
-## Game HUD (Redesigned - Feb 26, 2025)
-### Simplified Header with Career Progress
-- **Dark theme** (#1a1a1a background) with yellow border accent
-- **Single row layout:**
-  - Player avatar with level badge (clickable → profile)
-  - Current career title (e.g., "Collaborateur")
-  - Next promotion target (e.g., "→ Chef de projet") in yellow
-  - Career progression bar
-  - Points progress (e.g., "22 / 65 pts")
-- **Removed:** Action buttons (quests, challenges, settings icons) - already accessible from home
-- **Removed:** Stats row (stress, communication, organisation, résilience) - too small/cluttered
-- **Result:** Cleaner header, map moved up automatically
-
-## Profile Page (Redesigned - Feb 26, 2025)
-### Layout Structure
-1. **Hero Section** (dark card, compact)
-   - Avatar with edit badge
-   - Player name, career title badge
-   - Level & XP display
-   
-2. **Key Skills Card** (prominent, yellow border) **WITH ANIMATIONS**
-   - Displays 3 key skills for current career role
-   - Each skill shows: icon, name, value, progress bar
-   - Visual emphasis with star icon in header
-   - **Animations:**
-     - Staggered entrance (slide-in from right)
-     - Progress bar fill animation
-     - Subtle pulse on skill icons
-   
-3. **Quick Stats Row** (2 columns)
-   - Stress meter with colored indicator
-   - Reputation score
-   
-4. **Career Progression Card** (dark)
-   - Progress bar to next promotion
-   - Points display
-   - "Postuler" button when eligible
-   
-5. **Collapsible Other Stats** (toggle)
-   - Shows non-key skills in compact format
-   
-6. **Tabs** (Relations / Inventaire)
-   - Light background pills style
-   - Relations with NPC avatars
-   - Inventory with resources & badges
+- **Key skills display with icons and progress bars in HUD**
+- **Objective tracker for interactive quests**
 
 ## Room Zones (for auto-navigation)
 - salle_reunion: x: 0.60-0.95, y: 0.30-0.55
@@ -134,59 +77,38 @@ Ces points sont stockés dans `promotion_score` et consultables via `/api/player
 
 ## API Endpoints
 - Auth: `/api/auth/register`, `/api/auth/login`, `/api/auth/me`
-- Player: `/api/player`, `/api/player/avatar-selection`, `/api/player/career-status` (NEW)
+- Player: `/api/player`, `/api/player/avatar-selection`, `/api/player/career-status`
 - NPCs: `/api/npcs`, `/api/npc/chat`
 - Quests: `/api/quests`, `/api/quests/{id}/start`, `/api/quests/{id}/complete`
 - Challenges: `/api/challenges`, `/api/challenges/{id}/start`, `/api/challenges/{id}/complete`, `/api/challenges/{id}/fail`
-- **Career**: `/api/career`, `/api/career/check-promotion`
+- Career: `/api/career`, `/api/career/check-promotion`
+- Welcome Back: `/api/player/welcome-back`
 
 ---
 
 ## Changelog
+
+### December 2025 (Current Session)
+- **Fixed Interactive Quest Completion Bug (P0)**:
+  - Added `isInteractiveMode` local state in quest.tsx for reliable tracking
+  - Modified handleCompleteQuest/handleCloseDebrief to check both state and URL params
+  - Changed button text to "Retourner dans la salle" in interactive mode
+  - Added setShowObjectiveTracker(true) on return from dialogue in game.tsx
+  - Added debug logging throughout the interactive quest flow
 
 ### February 26, 2025 (Session 4)
 - **Implemented Progression Mechanics** (Backend):
   - +5 promotion points for successful challenge completion
   - -2 promotion points for failed challenges  
   - +1 promotion point every 3 messages exchanged with NPCs
-  - New fields: `promotion_score`, `total_npc_messages` in player profile
-  - New endpoint: `/api/player/career-status` for HUD display
-- **Tests**: 49 backend tests passing (new test file: `test_progression_api.py`)
 - **Added Visual Feedback** (Frontend):
   - New `PointsToast` component with smooth animations
-  - Toast notifications for all point gains/losses (challenges & chat)
-  - HUD now displays accumulated `promotion_score`
-  - Career info reloads automatically after point changes
+  - Toast notifications for all point gains/losses
 
 ### February 26, 2025 (Session 3)
-- **Redesigned "Mon profil" page** with modern UI:
-  - New compact hero section with horizontal layout
-  - **Prominent key skills card** (yellow border) showing 3 role-specific skills
-  - Quick stats row (Stress + Reputation) in compact format
-  - Career progression card with progress bar
-  - Collapsible toggle for non-key skills
-  - Simplified tabs (Relations/Inventaire only)
-  - Cleaned up code: removed duplicate styles, unused career styles
-
-### February 26, 2025 (Session 2)
-- Added career progression system (7 levels)
-- Implemented promotion score calculation with multi-criteria
-- Added career section to profile page with:
-  - Current role title and key skills
-  - Objectives per role
-  - Progression bar toward next level
-  - Conditions status (quests, conflicts, skills)
-- Made Quest/Challenge bubbles clickable to details page
-- Added first objective text in quest bubble
-- Moved editor button to map (top left)
-
-### February 26, 2025 (Session 1)
-- Fixed Quest hint bubble not appearing
-- Fixed NPC interaction bugs
-- Redesigned Quest/Challenge bubbles UI
-- Implemented contextual NPC buttons
-- Implemented auto-navigation by room zones
-- Enhanced conversation challenge system
+- **Redesigned "Mon profil" page** with modern UI
+- **Added Interactive Quest System** for Quest #1
+- **Added Quest #4 and #5** (Client furieux, Priorités conflictuelles)
 
 ---
 
@@ -197,23 +119,37 @@ Ces points sont stockés dans `promotion_score` et consultables via `/api/player
 - [x] Contextual NPC buttons
 - [x] Auto-navigation by zones
 - [x] Redesign profile page with key skills focus
-- [x] **Progression mechanics** (+5/-2 for challenges, +1/3 messages for chat)
+- [x] Progression mechanics (+5/-2 for challenges, +1/3 messages for chat)
+- [x] Interactive quest system for Quest #1
+- [x] **Fix interactive quest completion bug**
 
 ### P1 (Next)
-- [ ] Fix Editor Mode (`SyntaxError` in game.tsx)
-- [ ] Define weights for all promotion levels (currently only Collaborateur → Chef de projet)
-- [ ] Add promotion celebration modal
-- [ ] Track global_xp in quests/challenges
-- [ ] Boss Quest system (promotion requirement)
+- [ ] Fix Editor Mode (`SyntaxError` in game.tsx) - RECURRING ISSUE
+- [ ] Clarify initial player stats logic (user decision pending)
+- [ ] Integrate full NPC data (backstories, fragilités from PDF)
+- [ ] Define weights for all promotion levels
 
 ### P2 (Tech Debt)
 - [ ] Migrate hardcoded data to MongoDB
-- [ ] Refactor game.tsx into smaller components
+- [ ] Refactor game.tsx into smaller components (>3000 lines)
 - [ ] Fix TypeScript type errors across the codebase
 
 ### Backlog
+- [ ] Convert more quests to interactive mode
 - [ ] New rooms/NPCs unlocked by promotion
 - [ ] Level-specific quests
 - [ ] Tutorial system
 - [ ] Relationship system implementation
 - [ ] Cloud synchronization
+
+---
+
+## Known Issues
+1. **Editor Mode SyntaxError** - Blocks content creation, needs fix
+2. **Initial Player Stats Confusion** - User decision pending on starting values
+3. **TypeScript Errors** - Non-blocking but should be addressed
+
+## Testing Notes
+- **CRITICAL**: Create NEW user accounts for testing quest changes
+- Old accounts may have corrupted/stale quest data
+- Expo cache may be stale after frontend changes (restart expo if needed)

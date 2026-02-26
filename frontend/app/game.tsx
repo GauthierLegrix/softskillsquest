@@ -30,10 +30,10 @@ const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 const MAP_ASPECT_RATIO = 947 / 1850; // ~0.51
 const MAP_WIDTH = SCREEN_WIDTH;
 const MAP_HEIGHT = MAP_WIDTH / MAP_ASPECT_RATIO;
-const HEADER_HEIGHT = 90; // Height of the top overlay - simplified HUD (paddingTop 48 + content ~34 + paddingBottom 8)
+const HEADER_HEIGHT = 96; // Height of the HUD header (paddingTop 48 + avatar 38 + paddingBottom 8 + border 2)
 const BOTTOM_PANEL_HEIGHT = 120; // Space reserved for the NPC info panel
 
-// Position map just below header
+// Position map directly below header
 const MAP_TOP = HEADER_HEIGHT;
 
 // NPC sprite mapping

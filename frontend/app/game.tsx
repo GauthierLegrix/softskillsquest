@@ -15,6 +15,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
+  Animated,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -24,6 +25,7 @@ import { COLORS, SPACING, FONTS } from '../src/theme/colors';
 import { NPC } from '../src/types/game';
 import api from '../src/services/api';
 import { PointsToast } from '../src/components/PointsToast';
+import { QuestObjectiveTracker } from '../src/components/QuestObjectiveTracker';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 

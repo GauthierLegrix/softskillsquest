@@ -1,114 +1,94 @@
-# Soft Skills Quest - Product Requirements Document
+# Soft Skills Quest - PRD
 
-## Overview
-**Soft Skills Quest** est un RPG corporatif web/mobile conçu pour enseigner les compétences relationnelles (soft skills) dans un environnement de bureau simulé.
+## Original Problem Statement
+Web-compatible mobile RPG game to teach soft skills in a corporate environment. Players navigate an office, interact with NPCs, and complete quests.
 
-## What's Been Implemented
+## Core Features (Implemented)
+- JWT Authentication (login/register)
+- Free-roam movement on office map
+- Quest system with branching dialogues
+- NPC chat powered by OpenAI GPT-4
+- Avatar selection system (8 avatars)
+- Comic-style dialogue boxes
+- Dynamic NPC positioning per quest
+- Challenge system (timer & conversation-based)
+- PDF resources viewer with sharing
+- Badge system
 
-### Backend (100% fonctionnel)
-- [x] Authentication JWT (register, login) avec création automatique du profil joueur
-- [x] 12 NPCs avec données complètes
-- [x] 3 Quêtes complètes avec système de complétion enrichi
-- [x] Chat NPC avec OpenAI GPT-4o - `/api/npc/chat`
-- [x] Endpoint avatar - `/api/player/avatar`
-- [x] Système de joueur complet avec relationships
-
-### Frontend - Session actuelle
-
-#### UI/UX Améliorations
-- [x] **Fond blanc** sur toutes les pages (welcome, auth, profile, quests)
-- [x] **Nouveau logo** intégré
-- [x] **Blocs noirs (#202020)** pour les cartes dans profil et quêtes
-- [x] **Contrastes améliorés** - texte blanc/gris sur fond noir, texte noir sur fond blanc
-- [x] **Police Montserrat** sur tous les écrans
-
-#### Page Mon Profil
-- [x] **Bouton déconnexion** ajouté
-- [x] **Avatars NPC réels** dans l'onglet Relations (remplace TopDownAvatar)
-- [x] **Section Ressources** cliquable avec visionneuse PDF intégrée (WebView + Google Docs Viewer)
-- [x] **Partage PDF** depuis la visionneuse (téléchargement + menu partage natif iOS)
-- [x] **Section Badges** cliquable avec modal détails
-- [x] **Modal détails badge** avec XP, quête, compétences
-
-#### Page Quêtes
-- [x] **Modal résultat quête terminée** - XP, level up, compétences, feedback, tips, items, badges
-- [x] **Quêtes terminées cliquables** pour revoir le résultat
-
-#### Page Quest (détails)
-- [x] **Avatars NPC réels** pour quest giver et participants
-- [x] **DialogueBox** avec avatars NPC réels
-- [x] **DebriefModal refait** - fond blanc, couleurs lisibles (vert, violet, orange)
-
-#### Page Bureaux (Game)
-- [x] **Nouvelle carte** (947x1850px) intégrée
-- [x] **Header blanc** avec icônes simples (liste, profil)
-- [x] **Logo retiré** du header
-- [x] **Panneau NPC** fond blanc avec bordure
-- [x] **Fix interaction NPC** - utilise npcsRef pour PanResponder
-
-## Tâches à venir (Priorité)
-
-### P2 - Système de carrière Backend
-- [ ] Créer collections MongoDB pour Rôles et Parcours
-- [ ] Modèle de données basé sur les 4 PDFs utilisateur
-- [ ] Endpoint pour récupérer le rôle du joueur
-- [ ] Endpoint pour progression de carrière
-
-### P3 - Système de carrière Frontend
-- [ ] Afficher le rôle actuel sur l'écran profil
-- [ ] Afficher 3 soft skills dominantes du rôle
-- [ ] UI de progression de carrière
-
-### P4 - Tutoriels in-game
-- [ ] Overlay explicatif pour le déplacement (premier lancement)
-- [ ] Indices contextuels pendant les quêtes
-
-## Backlog / Futur
-- [ ] **Remplacer les fichiers ressources PDF** par les bons documents
-- [ ] Migrer données hardcodées (NPCs, Quêtes) vers MongoDB
-- [ ] Système de relations joueur/NPC
-- [ ] Synchronisation cloud du progrès
-- [ ] Repositionner les NPCs sur la nouvelle carte des bureaux
-
-## API Endpoints
-
-### Authentication
-- `POST /api/auth/register` - Inscription (crée automatiquement le profil joueur)
-- `POST /api/auth/login` - Connexion
-
-### Game
-- `GET /api/quests` - Liste des quêtes
-- `GET /api/npcs` - Liste des NPCs  
-- `GET /api/player` - Données joueur
-- `POST /api/npc/chat` - Chat avec NPC (LLM)
-- `PUT /api/player/avatar` - Mise à jour avatar
-- `POST /api/quests/{quest_id}/complete` - Compléter une quête
-
-## 3rd Party Integrations
-- **OpenAI GPT-4o** - Chat NPC intelligent
-- **expo-image-picker** - Upload avatar
-- **expo-sharing** - Partage de documents PDF
-- **expo-file-system** - Téléchargement fichiers
-- **@expo-google-fonts/montserrat** - Police personnalisée
+## UI/UX
+- White background theme with new logo
+- Comic-book style speech bubbles
+- Unified Quest/Challenge bubbles (dark style, yellow border)
+- Separated icons: Quest (left), Challenge (right)
 
 ## Architecture
-
 ```
 /app
 ├── backend/
-│   ├── .env              # MONGO_URL, DB_NAME, OPENAI_API_KEY, JWT_SECRET
-│   └── server.py         # FastAPI app
+│   └── server.py       # FastAPI, JWT, OpenAI integration
 └── frontend/
-    ├── app/              # Screens (Expo Router)
-    ├── src/
-    │   ├── components/   # DialogueBox, DebriefModal, TopDownAvatar, etc.
-    │   ├── theme/        # colors.ts avec COLORS, SPACING, FONTS
-    │   └── store/        # Zustand store
-    └── assets/
-        ├── images/       # Logo, carte bureaux
-        │   └── npcs/     # 12 sprites NPC
-        └── resources/    # PDFs ressources
+    ├── app/
+    │   ├── game.tsx        # Main game screen
+    │   ├── quest.tsx       # Quest dialogue screen
+    │   ├── quests.tsx      # Quest list
+    │   ├── challenges.tsx  # Challenge list
+    │   ├── profile.tsx     # Player profile + PDF viewer
+    │   └── settings.tsx    # Avatar selection
+    └── components/
+        └── DialogueBox.tsx # Comic-style dialogues
 ```
 
-## Date de mise à jour
-Décembre 2025
+## Data Models
+- **Player**: stats, reputation, relationships, quest_progress, challenge_progress, selected_avatar
+- **NPC**: personality traits, skills, coefficients
+- **Quest**: state machine with choices and effects
+- **Challenge**: timer or conversation type, rewards/penalties
+
+## API Endpoints
+- Auth: `/api/auth/register`, `/api/auth/login`, `/api/auth/me`
+- Player: `/api/player`, `/api/player/avatar-selection`
+- NPCs: `/api/npcs`, `/api/npc/chat`
+- Quests: `/api/quests`, `/api/quests/{id}/start`, `/api/quests/{id}/complete`
+- Challenges: `/api/challenges`, `/api/challenges/{id}/start`, `/api/challenges/{id}/complete`
+
+---
+
+## Changelog
+
+### December 2024
+- Fixed Quest hint bubble not appearing (CSS positioning conflict)
+- Fixed NPC interaction bugs (improved nearest-NPC detection)
+- Redesigned Quest/Challenge bubbles UI:
+  - Separated icons (Quest left, Challenge right)
+  - Yellow background with black icons
+  - Unified dark bubble style with labels "QUÊTE" / "DÉFI"
+  - Inline timer for timed challenges
+
+### Previous Session
+- Implemented avatar selection in Settings page
+- Added comic-book style dialogue boxes
+- Created Challenge system (backend + frontend)
+- Dynamic NPC positioning per quest
+- PDF viewer with sharing capability
+
+---
+
+## Roadmap
+
+### P0 (High Priority)
+- [ ] Test Challenge system thoroughly (timer + conversation validation)
+- [ ] Use Editor Mode to finalize NPC positions
+
+### P1 (Medium Priority)
+- [ ] Implement Career progression system (based on 4 PDFs)
+- [ ] Add in-game tutorial system
+
+### P2 (Tech Debt)
+- [ ] Migrate hardcoded data (NPCs, Quests, Challenges) to MongoDB
+- [ ] Refactor game.tsx into smaller components/hooks
+- [ ] Replace placeholder PDF files with final documents
+
+### Backlog
+- [ ] Relationship system enhancement
+- [ ] Cloud synchronization for player progress
+- [ ] Additional quests (Chapter 2+)

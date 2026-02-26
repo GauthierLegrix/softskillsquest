@@ -624,6 +624,27 @@ export default function GameScreen() {
       
       setChatMessages(prev => [...prev, { role: 'assistant', content: response.data.response }]);
       
+      // Check if challenge was completed (NPC validated)
+      if (response.data.challenge_completed && activeChallenge) {
+        console.log('Challenge completed via keyword!');
+        // Auto-complete the challenge
+        try {
+          await api.post(`/challenges/${activeChallenge.challenge_id}/complete`);
+          setChallengeStatus('completed');
+          setActiveChallenge(null);
+          setChallengeTimer(null);
+          // Reload player data
+          loadPlayer();
+          // Show success message
+          setChatMessages(prev => [...prev, { 
+            role: 'system', 
+            content: "🎉 Défi réussi ! Tu as obtenu la validation." 
+          }]);
+        } catch (completeError) {
+          console.error('Error completing challenge:', completeError);
+        }
+      }
+      
       // Scroll to bottom
       setTimeout(() => {
         chatScrollRef.current?.scrollToEnd({ animated: true });

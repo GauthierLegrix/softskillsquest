@@ -64,6 +64,22 @@ const NPC_SPRITES: { [key: string]: any } = {
   NPC_EMMA_BIENETRE: require('../assets/images/npcs/emma_bienetre.png'),
 };
 
+// NPC Face avatars (front view for relations)
+const NPC_FACES: { [key: string]: any } = {
+  NPC_THOMAS_CEO: require('../assets/images/npc_faces/Thomas.png'),
+  NPC_SARAH_MANAGER: require('../assets/images/npc_faces/Sarah.png'),
+  NPC_MARC_SENIOR: require('../assets/images/npc_faces/Marc.png'),
+  NPC_AMINA_RH: require('../assets/images/npc_faces/Amina.png'),
+  NPC_JULIEN_JUNIOR: require('../assets/images/npc_faces/Julien.png'),
+  NPC_CLARA_COMM: require('../assets/images/npc_faces/Clara.png'),
+  NPC_HUGO_IT: require('../assets/images/npc_faces/Hugo.png'),
+  NPC_LEA_COMMERCIAL: require('../assets/images/npc_faces/Lea.png'),
+  NPC_ANTOINE_FINANCE: require('../assets/images/npc_faces/Antoine.png'),
+  NPC_SOFIA_CONSULTANT: require('../assets/images/npc_faces/Sofia.png'),
+  NPC_LUCAS_DISCRET: require('../assets/images/npc_faces/Lucas.png'),
+  NPC_EMMA_BIENETRE: require('../assets/images/npc_faces/Emma.png'),
+};
+
 export default function ProfileScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();

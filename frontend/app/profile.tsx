@@ -1422,4 +1422,150 @@ const styles = StyleSheet.create({
     color: COLORS.dark,
     marginLeft: SPACING.sm,
   },
+  // Career Section Styles
+  careerSection: {
+    backgroundColor: COLORS.backgroundCard,
+    borderRadius: 16,
+    padding: SPACING.md,
+    marginBottom: SPACING.md,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 214, 0, 0.3)',
+  },
+  careerHeader: {
+    marginBottom: SPACING.sm,
+  },
+  careerTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  careerTitleText: {
+    marginLeft: SPACING.sm,
+  },
+  careerTitle: {
+    fontFamily: 'Montserrat_700Bold',
+    fontSize: FONTS.sizes.lg,
+    color: COLORS.primary,
+  },
+  careerSubtitle: {
+    fontFamily: 'Montserrat_400Regular',
+    fontSize: FONTS.sizes.xs,
+    color: COLORS.textSecondary,
+  },
+  careerSkills: {
+    marginTop: SPACING.sm,
+    marginBottom: SPACING.sm,
+  },
+  careerSkillsLabel: {
+    fontFamily: 'Montserrat_600SemiBold',
+    fontSize: FONTS.sizes.sm,
+    color: COLORS.textSecondary,
+    marginBottom: SPACING.xs,
+  },
+  careerSkillsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: SPACING.xs,
+  },
+  careerSkillBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    paddingHorizontal: SPACING.sm,
+    paddingVertical: 4,
+    borderRadius: 12,
+    gap: 4,
+  },
+  careerSkillText: {
+    fontFamily: 'Montserrat_500Medium',
+    fontSize: FONTS.sizes.xs,
+    color: COLORS.text,
+  },
+  careerObjectives: {
+    marginTop: SPACING.sm,
+  },
+  careerObjectivesLabel: {
+    fontFamily: 'Montserrat_600SemiBold',
+    fontSize: FONTS.sizes.sm,
+    color: COLORS.textSecondary,
+    marginBottom: SPACING.xs,
+  },
+  careerObjectiveItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 4,
+    gap: SPACING.xs,
+  },
+  careerObjectiveText: {
+    fontFamily: 'Montserrat_400Regular',
+    fontSize: FONTS.sizes.sm,
+    color: COLORS.text,
+  },
+  promotionSection: {
+    marginTop: SPACING.md,
+    paddingTop: SPACING.md,
+    borderTopWidth: 1,
+    borderTopColor: 'rgba(255, 255, 255, 0.1)',
+  },
+  promotionTitle: {
+    fontFamily: 'Montserrat_600SemiBold',
+    fontSize: FONTS.sizes.sm,
+    color: COLORS.text,
+    marginBottom: SPACING.sm,
+  },
+  promotionBarContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.sm,
+  },
+  promotionBarBg: {
+    flex: 1,
+    height: 8,
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    borderRadius: 4,
+    overflow: 'hidden',
+  },
+  promotionBarFill: {
+    height: '100%',
+    borderRadius: 4,
+  },
+  promotionScoreText: {
+    fontFamily: 'Montserrat_600SemiBold',
+    fontSize: FONTS.sizes.xs,
+    color: COLORS.textSecondary,
+    minWidth: 50,
+    textAlign: 'right',
+  },
+  promotionConditions: {
+    marginTop: SPACING.sm,
+  },
+  conditionItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 4,
+    gap: SPACING.xs,
+  },
+  conditionText: {
+    fontFamily: 'Montserrat_400Regular',
+    fontSize: FONTS.sizes.xs,
+    color: COLORS.textSecondary,
+  },
+  conditionMet: {
+    color: COLORS.success,
+  },
+  promotionButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: COLORS.primary,
+    paddingVertical: SPACING.sm,
+    paddingHorizontal: SPACING.md,
+    borderRadius: 12,
+    marginTop: SPACING.md,
+    gap: SPACING.xs,
+  },
+  promotionButtonText: {
+    fontFamily: 'Montserrat_600SemiBold',
+    fontSize: FONTS.sizes.sm,
+    color: COLORS.dark,
+  },
 });

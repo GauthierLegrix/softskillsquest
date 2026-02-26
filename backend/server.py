@@ -1933,8 +1933,23 @@ CONTEXTE ACTUEL:
         challenge_completed = False
         if active_challenge:
             success_keyword = active_challenge["requirements"].get("success_keyword", "je valide")
-            if success_keyword.lower() in response.lower():
-                challenge_completed = True
+            response_lower = response.lower()
+            # Check for exact keyword or common validation phrases
+            validation_phrases = [
+                success_keyword.lower(),
+                "je valide",
+                "je donne mon accord",
+                "c'est validé",
+                "c'est ok",
+                "je t'approuve",
+                "j'approuve",
+                "tu as mon feu vert",
+                "feu vert"
+            ]
+            for phrase in validation_phrases:
+                if phrase in response_lower:
+                    challenge_completed = True
+                    break
         
         return {
             "response": response, 

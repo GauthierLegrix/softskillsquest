@@ -236,6 +236,19 @@ export default function QuestScreen() {
   };
 
   const handleCompleteQuest = async () => {
+    // If coming from interactive mode, don't complete the quest here
+    // Just go back to the game screen for objective 4 (leave the room)
+    if (fromInteractive === 'true') {
+      router.replace({
+        pathname: '/game',
+        params: { 
+          continueInteractiveQuest: 'true',
+          objectiveCompleted: '3'
+        }
+      });
+      return;
+    }
+    
     setIsLoading(true);
     try {
       await completeQuest();
@@ -247,6 +260,18 @@ export default function QuestScreen() {
   };
 
   const handleCloseDebrief = () => {
+    // If coming from interactive mode, go back to game for final objective
+    if (fromInteractive === 'true') {
+      router.replace({
+        pathname: '/game',
+        params: { 
+          continueInteractiveQuest: 'true',
+          objectiveCompleted: '3'
+        }
+      });
+      return;
+    }
+    
     closeDebrief();
     router.replace('/quests');
   };

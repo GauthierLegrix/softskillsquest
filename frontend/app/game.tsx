@@ -844,8 +844,16 @@ export default function GameScreen() {
         setWaitingForDialogue(false);
         setDialogueCountdown(0);
         // Navigate to quest dialogue after countdown finishes
+        // Pass startState to force starting at the dialogue state
         if (activeQuestData) {
-          router.push(`/quest?questId=${activeQuestData.quest_id}`);
+          router.push({
+            pathname: '/quest',
+            params: { 
+              questId: activeQuestData.quest_id,
+              startState: 'S1_INTRO',
+              fromInteractive: 'true'
+            }
+          });
         }
       } else {
         setDialogueCountdown(prev => prev - 1);

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { waitForAppReady, generateUniqueEmail, generateUniqueUsername } from '../fixtures/helpers';
 
-const BASE_URL = 'https://skills-quest.preview.emergentagent.com';
+const BASE_URL = 'https://office-quest-game.preview.emergentagent.com';
 
 test.describe('Soft Skills Quest - Core Flows', () => {
   test.beforeEach(async ({ page }) => {

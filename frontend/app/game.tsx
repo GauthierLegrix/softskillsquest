@@ -1603,45 +1603,24 @@ export default function GameScreen() {
               </View>
               <Text style={styles.bubbleTitle}>{currentQuestInfo.title}</Text>
               
-              {/* Show all objectives with progress if interactive quest is active */}
+              {/* Show only current objective if interactive quest is active */}
               {activeQuestData?.objectives ? (
                 <View style={styles.objectivesListInBubble}>
-                  {activeQuestData.objectives.map((obj: any, index: number) => {
-                    const isCompleted = index < currentObjectiveIndex;
-                    const isCurrent = index === currentObjectiveIndex;
-                    return (
-                      <View 
-                        key={obj.id} 
-                        style={[
-                          styles.objectiveRowInBubble,
-                          isCurrent && styles.objectiveRowCurrent
-                        ]}
-                      >
-                        {isCompleted ? (
-                          <Ionicons name="checkmark-circle" size={18} color={COLORS.success} />
-                        ) : isCurrent ? (
-                          <View style={styles.objectiveNumberSmall}>
-                            <Text style={styles.objectiveNumberSmallText}>{index + 1}</Text>
-                          </View>
-                        ) : (
-                          <Ionicons name="ellipse-outline" size={18} color="#ccc" />
-                        )}
-                        <Text 
-                          style={[
-                            styles.objectiveTextInBubble,
-                            isCompleted && styles.objectiveTextCompleted,
-                            isCurrent && styles.objectiveTextCurrent
-                          ]}
-                        >
-                          {obj.text}
-                        </Text>
+                  {/* Only show the current objective */}
+                  {activeQuestData.objectives[currentObjectiveIndex] && (
+                    <View style={[styles.objectiveRowInBubble, styles.objectiveRowCurrent]}>
+                      <View style={styles.objectiveNumberSmall}>
+                        <Text style={styles.objectiveNumberSmallText}>{currentObjectiveIndex + 1}</Text>
                       </View>
-                    );
-                  })}
+                      <Text style={[styles.objectiveTextInBubble, styles.objectiveTextCurrent]}>
+                        {activeQuestData.objectives[currentObjectiveIndex].text}
+                      </Text>
+                    </View>
+                  )}
                 </View>
               ) : (
                 <>
-                  <Text style={styles.bubbleInstruction}>{currentQuestInfo.instruction}</Text>
+                  {/* Before quest activation - just show the action button, no objective text */}
                   <TouchableOpacity
                     style={styles.bubbleActionButton}
                     onPress={async () => {

@@ -3351,6 +3351,52 @@ const styles = StyleSheet.create({
     color: COLORS.dark,
     flex: 1,
   },
+  // Objectives list in bubble
+  objectivesListInBubble: {
+    marginTop: SPACING.sm,
+  },
+  objectiveRowInBubble: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 6,
+    paddingHorizontal: 8,
+    borderRadius: 8,
+    marginBottom: 4,
+  },
+  objectiveRowCurrent: {
+    backgroundColor: '#FFF9E6',
+  },
+  objectiveTextInBubble: {
+    fontFamily: 'Montserrat_500Medium',
+    fontSize: 12,
+    color: '#666',
+    marginLeft: 8,
+    flex: 1,
+  },
+  objectiveTextCompleted: {
+    color: COLORS.success,
+    textDecorationLine: 'line-through',
+  },
+  objectiveTextCurrent: {
+    color: COLORS.dark,
+    fontFamily: 'Montserrat_600SemiBold',
+  },
+  bubbleActionButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: COLORS.primary,
+    borderRadius: 8,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    marginTop: SPACING.sm,
+  },
+  bubbleActionButtonText: {
+    fontFamily: 'Montserrat_600SemiBold',
+    fontSize: 12,
+    color: COLORS.dark,
+    marginRight: 4,
+  },
   // Objective Tracker Overlay
   objectiveTrackerOverlay: {
     position: 'absolute',

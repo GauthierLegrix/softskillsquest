@@ -48,7 +48,8 @@ export default function RegisterScreen() {
 
     try {
       await register(email, password, username);
-      router.replace('/game');
+      // Redirect to quiz after registration
+      router.replace('/quiz');
     } catch (err: any) {
       const message = err.response?.data?.detail || 'Erreur lors de l\'inscription';
       setError(message);

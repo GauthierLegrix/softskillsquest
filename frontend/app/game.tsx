@@ -787,7 +787,7 @@ export default function GameScreen() {
           <TouchableOpacity style={styles.hudPlayerSection} onPress={() => router.push('/profile')}>
             {/* Avatar with Level Badge */}
             <View style={styles.hudAvatarContainer}>
-              {player?.selected_avatar && PLAYER_AVATARS[player.selected_avatar] ? (
+              {player?.selected_avatar && PLAYER_AVATARS[player?.selected_avatar] ? (
                 <Image
                   source={PLAYER_AVATARS[player.selected_avatar]}
                   style={styles.hudAvatar}

@@ -1,0 +1,66 @@
+{
+  "summary": "Progression mechanics testing completed. All 5 features verified: +5 points for challenge success, -2 for failure, +1 every 3 NPC messages, career-status endpoint, player profile fields.",
+  "mode": "generate",
+  "baseline_commit": "2e73a405c0deec9ee3aab707b5bd1f2552a7151a",
+  "head_commit": "7a3766ad496357dd2aef2b36c176e932aae83ce6",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "regression_results": {
+    "total_specs": 49,
+    "passed": 49,
+    "failed": 0,
+    "skipped": 0
+  },
+  "specs_created": [
+    "/app/backend/tests/test_progression_api.py"
+  ],
+  "specs_updated": [
+    "/app/backend/tests/test_player_api.py"
+  ],
+  "quarantined_tests": [],
+  "test_report_links": [
+    "/app/test_reports/pytest/pytest_results.xml",
+    "/app/backend/tests/test_progression_api.py"
+  ],
+  "action_items": [],
+  "updated_files": [
+    "/app/backend/tests/test_progression_api.py",
+    "/app/backend/tests/test_player_api.py"
+  ],
+  "success_rate": {
+    "backend": "100% (49/49 tests)",
+    "frontend": "N/A (backend-only test run)"
+  },
+  "seed_data_creation": "No seed data - tests use unique identifiers (TEST_* prefix)",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "All progression mechanics working correctly. New test file test_progression_api.py covers: challenge complete (+5 points), challenge fail (-2 points), NPC chat (+1 point every 3 messages), career-status endpoint, player profile progression fields. Updated test_player_api.py to account for auto-created player on registration.",
+  "features_tested": [
+    "Challenge completion awards +5 promotion points (POST /api/challenges/{id}/complete)",
+    "Challenge failure deducts 2 promotion points (POST /api/challenges/{id}/fail)",
+    "Chat with NPC awards +1 promotion point every 3 messages (POST /api/npc/chat)",
+    "Career status endpoint returns promotion_score and total_npc_messages (GET /api/player/career-status)",
+    "Player profile includes promotion_score and total_npc_messages fields (GET /api/player)"
+  ],
+  "test_breakdown": {
+    "test_auth_api": 6,
+    "test_npcs_api": 6,
+    "test_player_api": 10,
+    "test_progression_api": 20,
+    "test_quests_api": 8
+  },
+  "progression_mechanics_verified": {
+    "challenge_complete_5_points": "VERIFIED - completing challenge adds +5 to promotion_score",
+    "challenge_fail_minus_2_points": "VERIFIED - failing challenge deducts 2 from promotion_score",
+    "npc_chat_1_point_per_3_messages": "VERIFIED - every 3 messages awards +1 promotion_score, counter tracked in total_npc_messages",
+    "career_status_endpoint": "VERIFIED - returns promotion_score, total_npc_messages, messages_until_next_point, current/next titles",
+    "player_profile_fields": "VERIFIED - includes promotion_score (starts at 0) and total_npc_messages (starts at 0)"
+  }
+}

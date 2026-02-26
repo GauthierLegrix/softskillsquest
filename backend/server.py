@@ -1844,20 +1844,28 @@ async def chat_with_npc(request: NPCChatRequest, current_user: dict = Depends(ge
                 current_msgs = cp.get("messages_sent", 0) + 1  # +1 for current message
                 break
         
-        challenge_context = f"""
+        # After enough messages, NPC should be ready to validate
+        if current_msgs >= min_messages:
+            challenge_context = f"""
 
-IMPORTANT - DÉFI DE NÉGOCIATION EN COURS:
-Le joueur essaie de te convaincre d'approuver un projet PLV/marketing.
+⚠️ DÉFI DE NÉGOCIATION - LE JOUEUR A FAIT ASSEZ D'EFFORTS ⚠️
+Le joueur t'a convaincu avec {current_msgs} messages sur le projet PLV.
+C'est le moment de lui donner une réponse positive !
 
-RÈGLES DU DÉFI:
-1. Au début, sois réticent (c'est un investissement)
-2. Le joueur doit envoyer au moins {min_messages} messages pour te convaincre
-3. Messages actuels du joueur: {current_msgs}/{min_messages}
-4. Quand le joueur te demande explicitement si tu valides/approuves/es d'accord ET qu'il a fait au moins {min_messages} messages:
-   - Tu DOIS inclure exactement les mots "{success_keyword}" dans ta réponse
-   - Exemple: "Bon d'accord, je valide ton projet." ou "OK, je valide le budget."
-5. Si le joueur n'a pas encore fait {min_messages} messages, reste réticent
-6. NE DIS JAMAIS "feu vert" ou "d'accord" sans inclure "{success_keyword}" quand tu acceptes"""
+INSTRUCTIONS IMPÉRATIVES:
+- Tu DOIS maintenant accepter sa proposition
+- Ta réponse DOIT contenir EXACTEMENT les mots "{success_keyword}"
+- Exemple de réponse: "D'accord, je valide ton projet. Envoie-moi les documents."
+- Ou: "Bon, tu m'as convaincu. Je valide le budget PLV."
+
+Reste dans ton personnage de contrôleur financier prudent mais donne ton accord."""
+        else:
+            challenge_context = f"""
+
+DÉFI DE NÉGOCIATION EN COURS (Messages: {current_msgs}/{min_messages}):
+Le joueur essaie de te convaincre pour un projet PLV/marketing.
+Tu dois être réticent et demander plus de détails.
+NE valide PAS encore, il n'a pas fait assez d'efforts."""
     
     # Get relationship data
     relationship = None

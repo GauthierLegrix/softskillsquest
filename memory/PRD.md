@@ -152,6 +152,11 @@ Ces points sont stockés dans `promotion_score` et consultables via `/api/player
   - New fields: `promotion_score`, `total_npc_messages` in player profile
   - New endpoint: `/api/player/career-status` for HUD display
 - **Tests**: 49 backend tests passing (new test file: `test_progression_api.py`)
+- **Added Visual Feedback** (Frontend):
+  - New `PointsToast` component with smooth animations
+  - Toast notifications for all point gains/losses (challenges & chat)
+  - HUD now displays accumulated `promotion_score`
+  - Career info reloads automatically after point changes
 
 ### February 26, 2025 (Session 3)
 - **Redesigned "Mon profil" page** with modern UI:

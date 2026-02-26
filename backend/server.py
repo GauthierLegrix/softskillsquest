@@ -1032,31 +1032,39 @@ QUEST_004 = {
     "tags": ["client", "pressure", "communication", "reputation"],
     "recommended_stats": {"COMMUNICATION": 6, "RESILIENCE": 5},
     "state_machine": {
-        "start_state": "S0_BRIEF",
+        "start_state": "S0_TRIGGER",
         "states": [
             {
-                "id": "S0_BRIEF",
-                "type": "DIALOGUE_SCENE",
-                "dialogue": [
-                    {"speaker": "NPC_LEA_COMMERCIAL", "text": "Le client est furieux. Il parle de rupture de contrat. Il faut l'appeler maintenant."},
-                    {"speaker": "NPC_SARAH_MANAGER", "text": "Tu prends l'appel. Montre-moi que tu sais gérer la pression."}
-                ],
-                "on_enter": [
-                    {"action": "SET_ACTIVE_OBJECTIVE", "params": {"objective_id": "OBJ_3"}},
-                    {"action": "STRESS_DELTA", "params": {"delta": 5}}
-                ],
-                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S1_CLIENT_CALL"}]
+                "id": "S0_TRIGGER",
+                "type": "TRIGGER",
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S1_BRIEF"}]
             },
             {
-                "id": "S1_CLIENT_CALL",
+                "id": "S1_BRIEF",
                 "type": "DIALOGUE_SCENE",
-                "dialogue": [
-                    {"speaker": "CLIENT", "text": "C'est inadmissible. Vous aviez promis vendredi. On a perdu du temps et de l'argent."}
+                "participants": [
+                    {"npc_id": "NPC_LEA_COMMERCIAL", "role": "informer"},
+                    {"npc_id": "NPC_SARAH_MANAGER", "role": "manager"}
                 ],
-                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S2_PLAYER_CHOICE"}]
+                "dialogue": [
+                    {"speaker": "NPC_LEA_COMMERCIAL", "text": "Le client est furieux. Il parle de rupture de contrat. Il faut l'appeler maintenant.", "emote": "worried"},
+                    {"speaker": "NPC_SARAH_MANAGER", "text": "Tu prends l'appel. Montre-moi que tu sais gérer la pression.", "emote": "serious"}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S2_CLIENT_CALL"}]
             },
             {
-                "id": "S2_PLAYER_CHOICE",
+                "id": "S2_CLIENT_CALL",
+                "type": "DIALOGUE_SCENE",
+                "participants": [
+                    {"npc_id": "CLIENT", "role": "client"}
+                ],
+                "dialogue": [
+                    {"speaker": "CLIENT", "text": "C'est inadmissible. Vous aviez promis vendredi. On a perdu du temps et de l'argent.", "emote": "angry"}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S3_PLAYER_CHOICE"}]
+            },
+            {
+                "id": "S3_PLAYER_CHOICE",
                 "type": "CHOICE",
                 "prompt": "Comment réponds-tu au client ?",
                 "choices": [
@@ -1071,7 +1079,7 @@ QUEST_004 = {
                             {"type": "STRESS_DELTA", "delta": 4},
                             {"type": "RELATION_DELTA", "npc_id": "NPC_LEA_COMMERCIAL", "delta": -2}
                         ],
-                        "next_state": "S3_OUTCOME_NEGATIVE",
+                        "next_state": "S4_OUTCOME_NEGATIVE",
                         "feedback": "Se justifier d'emblée met le client sur la défensive."
                     },
                     {
@@ -1086,34 +1094,50 @@ QUEST_004 = {
                             {"type": "STRESS_DELTA", "delta": -3},
                             {"type": "RELATION_DELTA", "npc_id": "NPC_LEA_COMMERCIAL", "delta": 3}
                         ],
-                        "next_state": "S3_OUTCOME_POSITIVE",
+                        "next_state": "S4_OUTCOME_POSITIVE",
                         "feedback": "Reconnaître l'impact avant d'expliquer est une excellente approche."
                     }
                 ]
             },
             {
-                "id": "S3_OUTCOME_NEGATIVE",
+                "id": "S4_OUTCOME_NEGATIVE",
                 "type": "DIALOGUE_SCENE",
-                "dialogue": [
-                    {"speaker": "CLIENT", "text": "Je ne veux pas d'excuses. Je veux des résultats."},
-                    {"speaker": "NPC_SARAH_MANAGER", "text": "Tu aurais dû reconnaître l'impact avant de te justifier."}
+                "participants": [
+                    {"npc_id": "CLIENT", "role": "client"},
+                    {"npc_id": "NPC_SARAH_MANAGER", "role": "manager"}
                 ],
-                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S4_RESOLUTION"}]
+                "dialogue": [
+                    {"speaker": "CLIENT", "text": "Je ne veux pas d'excuses. Je veux des résultats.", "emote": "angry"},
+                    {"speaker": "NPC_SARAH_MANAGER", "text": "Tu aurais dû reconnaître l'impact avant de te justifier.", "emote": "disappointed"}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S5_RESOLUTION"}]
             },
             {
-                "id": "S3_OUTCOME_POSITIVE",
+                "id": "S4_OUTCOME_POSITIVE",
                 "type": "DIALOGUE_SCENE",
-                "dialogue": [
-                    {"speaker": "CLIENT", "text": "Très bien. Tenez-moi informé avant 16h."},
-                    {"speaker": "NPC_SARAH_MANAGER", "text": "Bonne gestion. Tu as gardé le client."}
+                "participants": [
+                    {"npc_id": "CLIENT", "role": "client"},
+                    {"npc_id": "NPC_SARAH_MANAGER", "role": "manager"}
                 ],
-                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S4_RESOLUTION"}]
+                "dialogue": [
+                    {"speaker": "CLIENT", "text": "Très bien. Tenez-moi informé avant 16h.", "emote": "neutral"},
+                    {"speaker": "NPC_SARAH_MANAGER", "text": "Bonne gestion. Tu as gardé le client.", "emote": "pleased"}
+                ],
+                "transitions": [{"condition": {"type": "ALWAYS"}, "to": "S5_RESOLUTION"}]
             },
             {
-                "id": "S4_RESOLUTION",
+                "id": "S5_RESOLUTION",
                 "type": "RESOLUTION",
                 "rewards": {
                     "xp": 150,
+                    "items": [
+                        {
+                            "item_id": "ITEM_CLIENT_GUIDE",
+                            "qty": 1,
+                            "name": "Guide relation client",
+                            "description": "Un aide-mémoire pour gérer les clients difficiles."
+                        }
+                    ],
                     "badges": [
                         {
                             "badge_id": "BADGE_CLIENT_PRESSURE",

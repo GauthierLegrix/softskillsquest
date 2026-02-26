@@ -726,7 +726,7 @@ export default function GameScreen() {
           </View>
         )}
 
-        {/* Show challenge hint even when near NPC during active challenge */}
+        {/* Challenge hint - always visible when challenge active, even near NPC */}
         {nearbyNPC && challengeStatus === 'active' && activeChallenge && (
           <View style={[styles.hintPanel, styles.hintPanelChallenge]}>
             <View style={styles.challengeHintIcon}>
@@ -740,11 +740,11 @@ export default function GameScreen() {
               <Text style={styles.challengeHintTitle}>{activeChallenge.title}</Text>
               {nearbyNPC.npc_id === activeChallenge.target_npc_id ? (
                 <Text style={[styles.challengeHintText, { color: COLORS.success }]}>
-                  Tu y es ! Parle-lui !
+                  C'est lui ! Parle-lui !
                 </Text>
               ) : (
                 <Text style={styles.challengeHintText}>
-                  Ce n'est pas {activeChallenge.target_name}
+                  Trouve {activeChallenge.target_name}
                 </Text>
               )}
             </View>

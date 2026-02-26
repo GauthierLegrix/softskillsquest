@@ -2326,6 +2326,36 @@ async def check_and_apply_promotion(current_user: dict = Depends(get_current_use
         "score": promotion_result["score"]
     }
 
+@api_router.get("/player/career-status")
+async def get_player_career_status(current_user: dict = Depends(get_current_user)):
+    """Get simplified career status for game HUD - includes promotion points"""
+    player = await db.players.find_one({"user_id": current_user["_id"]})
+    if not player:
+        raise HTTPException(status_code=404, detail="Joueur non trouvé")
+    
+    current_level = player.get("career_level", "COLLABORATEUR")
+    level_info = CAREER_LEVELS.get(current_level, CAREER_LEVELS["COLLABORATEUR"])
+    next_level_id = level_info.get("next_level")
+    next_level_info = CAREER_LEVELS.get(next_level_id) if next_level_id else None
+    
+    # Get the threshold for next promotion
+    threshold = 65  # Default threshold
+    if next_level_info and next_level_info.get("promotion_weights"):
+        threshold = next_level_info["promotion_weights"].get("threshold", 65)
+    
+    # Get player's promotion points
+    promotion_score = player.get("promotion_score", 0)
+    total_npc_messages = player.get("total_npc_messages", 0)
+    
+    return {
+        "current_title": level_info["title"],
+        "next_title": next_level_info["title"] if next_level_info else None,
+        "promotion_score": promotion_score,
+        "threshold": threshold,
+        "total_npc_messages": total_npc_messages,
+        "messages_until_next_point": 3 - (total_npc_messages % 3) if total_npc_messages % 3 != 0 else 3
+    }
+
 # ==================== END CAREER SYSTEM ====================
 
 @api_router.get("/health")

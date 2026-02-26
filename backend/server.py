@@ -1815,6 +1815,46 @@ async def chat_with_npc(request: NPCChatRequest, current_user: dict = Depends(ge
     player = await db.players.find_one({"user_id": current_user["_id"]})
     player_name = player.get("avatar_name", "le joueur") if player else "le joueur"
     
+    # Check if there's an active conversation challenge with this NPC
+    active_challenge = None
+    challenge_context = ""
+    if player and "challenge_progress" in player:
+        for cp in player["challenge_progress"]:
+            if cp.get("status") == "active":
+                challenge = get_challenge_by_id(cp["challenge_id"])
+                if challenge and challenge.get("type") == "conversation":
+                    if challenge["requirements"].get("target_npc_id") == request.npc_id:
+                        active_challenge = challenge
+                        # Increment message count
+                        await db.players.update_one(
+                            {"user_id": current_user["_id"], "challenge_progress.challenge_id": cp["challenge_id"]},
+                            {"$inc": {"challenge_progress.$.messages_sent": 1}}
+                        )
+                        break
+    
+    # If there's an active challenge, add context for the NPC
+    if active_challenge:
+        min_messages = active_challenge["requirements"].get("min_messages", 3)
+        success_keyword = active_challenge["requirements"].get("success_keyword", "je valide")
+        
+        # Get current message count
+        current_msgs = 0
+        for cp in player.get("challenge_progress", []):
+            if cp["challenge_id"] == active_challenge["challenge_id"]:
+                current_msgs = cp.get("messages_sent", 0) + 1  # +1 for current message
+                break
+        
+        challenge_context = f"""
+
+CONTEXTE DÉFI EN COURS:
+- Le joueur essaie de te convaincre pour un projet (PLV/marketing)
+- Tu es réticent au début car ça implique un budget
+- Si le joueur fait au moins {min_messages} messages pertinents ET te pose une question du type "Est-ce que tu valides ?", "Tu es d'accord ?", "On fait comme ça ?", tu peux répondre favorablement
+- Messages actuels du joueur: {current_msgs}/{min_messages}
+- Si tu acceptes la proposition après suffisamment d'échanges, inclus EXACTEMENT les mots "{success_keyword}" dans ta réponse
+- Exemples de validation: "Bon, d'accord, je valide le budget.", "Ok je valide, mais surveille les dépenses.", "Allez, je valide ton projet."
+- Ne valide PAS trop facilement, fais-le travailler un peu !"""
+    
     # Get relationship data
     relationship = None
     if player and "relationships" in player:
@@ -1860,7 +1900,7 @@ CONSIGNES DE JEU DE RÔLE:
 
 CONTEXTE ACTUEL:
 - C'est un jour de travail normal chez NOVA Corp
-- Tu es occupé mais disponible pour une conversation brève"""
+- Tu es occupé mais disponible pour une conversation brève{challenge_context}"""
 
     try:
         # Get OpenAI API key
@@ -1885,7 +1925,18 @@ CONTEXTE ACTUEL:
         user_message = UserMessage(text=request.message)
         response = await chat.send_message(user_message)
         
-        return {"response": response, "npc_id": request.npc_id}
+        # Check if challenge was completed (NPC said the keyword)
+        challenge_completed = False
+        if active_challenge:
+            success_keyword = active_challenge["requirements"].get("success_keyword", "je valide")
+            if success_keyword.lower() in response.lower():
+                challenge_completed = True
+        
+        return {
+            "response": response, 
+            "npc_id": request.npc_id,
+            "challenge_completed": challenge_completed
+        }
         
     except Exception as e:
         logger.error(f"Chat error: {str(e)}")

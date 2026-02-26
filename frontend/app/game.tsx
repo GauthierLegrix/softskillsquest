@@ -845,13 +845,50 @@ export default function GameScreen() {
                 <Ionicons name="close" size={14} color="#999" />
               </TouchableOpacity>
               <Text style={styles.npcBubbleName}>{nearbyNPC.name.split(' ')[0]}</Text>
-              <TouchableOpacity 
-                style={styles.npcBubbleButton}
-                onPress={() => handleStartChat(nearbyNPC)}
-              >
-                <Ionicons name="chatbubbles" size={16} color={COLORS.white} />
-                <Text style={styles.npcBubbleButtonText}>Discuter</Text>
-              </TouchableOpacity>
+              
+              {/* Quest button - if NPC is quest-related */}
+              {isNpcQuestRelated && currentQuestInfo && (
+                <TouchableOpacity 
+                  style={styles.npcBubbleButtonQuest}
+                  onPress={() => {
+                    setHideNpcBubble(true);
+                    if (currentQuestInfo.status === 'in_progress') {
+                      router.push(`/quest?questId=${currentQuestInfo.questId}`);
+                    } else {
+                      router.push('/quests');
+                    }
+                  }}
+                >
+                  <Ionicons name="flag" size={16} color={COLORS.dark} />
+                  <Text style={styles.npcBubbleButtonTextDark}>Quête</Text>
+                </TouchableOpacity>
+              )}
+              
+              {/* Challenge button - if NPC is challenge-related (priority over quest) */}
+              {isNpcChallengeRelated && activeChallenge && (
+                <TouchableOpacity 
+                  style={styles.npcBubbleButtonQuest}
+                  onPress={() => handleStartChat(nearbyNPC)}
+                >
+                  <Ionicons 
+                    name={activeChallenge.type === 'timer' ? 'timer' : 'trophy'} 
+                    size={16} 
+                    color={COLORS.dark} 
+                  />
+                  <Text style={styles.npcBubbleButtonTextDark}>Défi</Text>
+                </TouchableOpacity>
+              )}
+              
+              {/* Regular chat button - if NPC is not quest or challenge related */}
+              {!isNpcQuestRelated && !isNpcChallengeRelated && (
+                <TouchableOpacity 
+                  style={styles.npcBubbleButton}
+                  onPress={() => handleStartChat(nearbyNPC)}
+                >
+                  <Ionicons name="chatbubbles" size={16} color={COLORS.white} />
+                  <Text style={styles.npcBubbleButtonText}>Discuter</Text>
+                </TouchableOpacity>
+              )}
             </View>
             <View style={styles.npcBubbleTail} />
           </View>

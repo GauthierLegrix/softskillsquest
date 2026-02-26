@@ -1253,6 +1253,7 @@ async def create_player(player_data: PlayerCreate, current_user: dict = Depends(
         "level": 1,
         "xp": 0,
         "xp_to_next_level": 100,
+        "global_xp": 0,
         "stats": {
             "communication": 5,
             "leadership": 5,
@@ -1269,6 +1270,8 @@ async def create_player(player_data: PlayerCreate, current_user: dict = Depends(
             "trust_social": 50
         },
         "stress": 20,
+        "stress_history": [],
+        "career_level": "COLLABORATEUR",
         "talents": [],
         "inventory": [],
         "badges": [],

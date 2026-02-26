@@ -1254,6 +1254,8 @@ async def create_player(player_data: PlayerCreate, current_user: dict = Depends(
         "xp": 0,
         "xp_to_next_level": 100,
         "global_xp": 0,
+        "promotion_score": 0,  # Career progression points
+        "total_npc_messages": 0,  # For chat progression tracking
         "stats": {
             "communication": 5,
             "leadership": 5,

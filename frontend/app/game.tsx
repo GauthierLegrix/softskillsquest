@@ -410,6 +410,8 @@ export default function GameScreen() {
       // Challenge 1 has been removed - skip directly to Challenge 2
       
       // Challenge 2: Quest 2 completed -> Negotiate with Finance
+      // DISABLED - Only activate after Q002 is completed
+      /*
       if (completedQuests.includes('Q002_DEADLINE_IMPOSSIBLE')) {
         const ch2Progress = challengeProgress.find((cp: any) => cp.challenge_id === 'CH002_NEGOCIATION_PLV');
         if (!ch2Progress || (ch2Progress.status !== 'completed' && ch2Progress.status !== 'failed')) {
@@ -434,6 +436,7 @@ export default function GameScreen() {
           return;
         }
       }
+      */
     };
     
     checkAndStartChallenge();

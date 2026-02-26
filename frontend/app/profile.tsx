@@ -70,7 +70,6 @@ export default function ProfileScreen() {
   const { player, npcs, loadPlayer, saveGame } = useGameStore();
   const [activeTab, setActiveTab] = useState<'stats' | 'relations' | 'inventory'>('stats');
   const [isSaving, setIsSaving] = useState(false);
-  const [avatarUri, setAvatarUri] = useState<string | null>(null);
   const [showAvatarModal, setShowAvatarModal] = useState(false);
   const [showBadgeModal, setShowBadgeModal] = useState(false);
   const [selectedBadge, setSelectedBadge] = useState<any>(null);
@@ -82,6 +81,12 @@ export default function ProfileScreen() {
   const [showPromotionModal, setShowPromotionModal] = useState(false);
   const [promotionResult, setPromotionResult] = useState<any>(null);
   const [showAllStats, setShowAllStats] = useState(false);
+  
+  // Avatar selection state
+  const currentAvatarIndex = PLAYER_AVATARS.findIndex(a => a.id === player?.selected_avatar) || 0;
+  const [selectedAvatarIndex, setSelectedAvatarIndex] = useState(currentAvatarIndex >= 0 ? currentAvatarIndex : 0);
+  const [isSavingAvatar, setIsSavingAvatar] = useState(false);
+  const flatListRef = useRef<FlatList>(null);
 
   useEffect(() => {
     loadPlayer();

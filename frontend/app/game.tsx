@@ -23,6 +23,7 @@ import { useGameStore } from '../src/store/gameStore';
 import { COLORS, SPACING, FONTS } from '../src/theme/colors';
 import { NPC } from '../src/types/game';
 import api from '../src/services/api';
+import { PointsToast } from '../src/components/PointsToast';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 

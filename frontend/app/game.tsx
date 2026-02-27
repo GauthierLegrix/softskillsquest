@@ -912,7 +912,17 @@ export default function GameScreen() {
         if (objective.marker && isPlayerNearMarker(objective.marker)) {
           console.log('GO_TO_MARKER: Player reached marker! Advancing...');
           const nextIndex = currentObjectiveIndex + 1;
-          if (nextIndex >= activeQuestData.objectives.length) {
+          
+          // Check if this marker has a trigger_countdown
+          if (objective.trigger_countdown && objective.trigger_countdown > 0) {
+            console.log(`GO_TO_MARKER: Starting countdown of ${objective.trigger_countdown}s`);
+            setCurrentObjectiveIndex(nextIndex);
+            showToast(0, 'xp', 'Objectif validé!');
+            
+            // Start countdown for next dialogue
+            setWaitingForDialogue(true);
+            setDialogueCountdown(objective.trigger_countdown);
+          } else if (nextIndex >= activeQuestData.objectives.length) {
             console.log('GO_TO_MARKER: Last objective - completing quest');
             completeInteractiveQuest();
           } else {

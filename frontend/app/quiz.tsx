@@ -224,6 +224,61 @@ export default function QuizScreen() {
     router.replace('/game');
   };
   
+  // Intro screen
+  if (showIntro) {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.introContainer}>
+          <View style={styles.introIconContainer}>
+            <Ionicons name="analytics" size={80} color={COLORS.primary} />
+          </View>
+          
+          <Text style={styles.introTitle}>Soft Skills Scan</Text>
+          
+          <Text style={styles.introDescription}>
+            Avant de commencer ton aventure, faisons un rapide scan de tes compétences comportementales actuelles.
+          </Text>
+          
+          <View style={styles.introFeatures}>
+            <View style={styles.introFeatureRow}>
+              <View style={styles.introFeatureIcon}>
+                <Ionicons name="help-circle" size={24} color={COLORS.primary} />
+              </View>
+              <Text style={styles.introFeatureText}>10 questions rapides</Text>
+            </View>
+            
+            <View style={styles.introFeatureRow}>
+              <View style={styles.introFeatureIcon}>
+                <Ionicons name="time" size={24} color={COLORS.primary} />
+              </View>
+              <Text style={styles.introFeatureText}>Environ 2 minutes</Text>
+            </View>
+            
+            <View style={styles.introFeatureRow}>
+              <View style={styles.introFeatureIcon}>
+                <Ionicons name="bar-chart" size={24} color={COLORS.primary} />
+              </View>
+              <Text style={styles.introFeatureText}>Découvre ton profil personnalisé</Text>
+            </View>
+          </View>
+          
+          <Text style={styles.introNote}>
+            Ce scan nous permettra de personnaliser ton expérience et de suivre ta progression tout au long du jeu.
+          </Text>
+          
+          <TouchableOpacity style={styles.introStartButton} onPress={handleStartQuiz}>
+            <Text style={styles.introStartButtonText}>Commencer le scan</Text>
+            <Ionicons name="arrow-forward" size={20} color={COLORS.white} />
+          </TouchableOpacity>
+          
+          <TouchableOpacity style={styles.introSkipButton} onPress={handleSkip}>
+            <Text style={styles.introSkipButtonText}>Passer cette étape</Text>
+          </TouchableOpacity>
+        </View>
+      </SafeAreaView>
+    );
+  }
+  
   if (isLoading) {
     return (
       <SafeAreaView style={styles.container}>

@@ -801,10 +801,37 @@ QUEST_002 = {
         }
     },
     "objectives": [
-        {"id": "OBJ_1", "type": "GO_TO", "target": "ROOM_MANAGER_OFFICE", "text": "Va voir Sarah dans son bureau."},
-        {"id": "OBJ_2", "type": "DIALOGUE", "target": "NPC_SARAH_MANAGER", "text": "Écoute la demande de Sarah."},
-        {"id": "OBJ_3", "type": "CHOICE", "target": "NPC_SARAH_MANAGER", "text": "Réponds à la demande de deadline."},
-        {"id": "OBJ_4", "type": "RESOLVE", "target": "SCENE_END", "text": "Conclure la discussion."}
+        {
+            "id": "OBJ_1", 
+            "type": "GO_TO_ZONE", 
+            "zone_id": "bureau_manager",
+            "text": "Va voir Sarah dans son bureau."
+        },
+        {
+            "id": "OBJ_2", 
+            "type": "DIALOGUE_CHOICE", 
+            "target_npc": "NPC_SARAH_MANAGER", 
+            "text": "Écoute Sarah et réponds à sa demande.",
+            "button_label": "Écouter",
+            "button_icon": "ear"
+        },
+        {
+            "id": "OBJ_3", 
+            "type": "LEAVE_ZONE", 
+            "zone_id": "bureau_manager",
+            "text": "Sors du bureau de Sarah."
+        },
+        {
+            "id": "OBJ_4", 
+            "type": "GO_TO_MARKER", 
+            "marker": {
+                "x": 0.25,
+                "y": 0.33,
+                "label": "Ton bureau",
+                "color": "orange"
+            },
+            "text": "Retourne à ton bureau."
+        }
     ],
     "tags": ["deadline", "negotiation", "stress", "time_management"],
     "recommended_stats": {"ORGANISATION": 5, "RESILIENCE": 4, "COMMUNICATION": 4},

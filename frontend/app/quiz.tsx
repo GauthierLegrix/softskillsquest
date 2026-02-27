@@ -30,13 +30,13 @@ interface QuizResult {
   emoji: string;
 }
 
-// Radar Chart Component
+// Radar Chart Component - Spider Web style
 const RadarChart = ({ data, size = 280 }: { data: Record<string, { score: number }>; size?: number }) => {
   const skills = Object.keys(data);
   const numSkills = skills.length;
   const centerX = size / 2;
   const centerY = size / 2;
-  const maxRadius = size / 2 - 40;
+  const maxRadius = size / 2 - 50;
   
   // Calculate points for each skill
   const getPoint = (index: number, value: number, maxValue: number = 20) => {
@@ -54,24 +54,24 @@ const RadarChart = ({ data, size = 280 }: { data: Record<string, { score: number
     return `${point.x},${point.y}`;
   }).join(' ');
   
-  // Create background grid circles
-  const gridLevels = [5, 10, 15, 20];
+  // Create background grid levels (spider web rings)
+  const gridLevels = [4, 8, 12, 16, 20];
   
-  // Skill labels
+  // Skill labels with shorter names
   const skillLabels: Record<string, string> = {
-    communication: 'Communication',
-    leadership: 'Leadership',
-    resilience: 'Résilience',
-    influence: 'Influence',
-    organisation: 'Organisation',
-    relationnel: 'Relationnel',
+    communication: 'Comm.',
+    leadership: 'Leader.',
+    resilience: 'Résil.',
+    influence: 'Influ.',
+    organisation: 'Orga.',
+    relationnel: 'Relat.',
     analyse: 'Analyse',
-    adaptabilite: 'Adaptabilité'
+    adaptabilite: 'Adapt.'
   };
   
   return (
     <Svg width={size} height={size}>
-      {/* Background grid */}
+      {/* Spider web background - concentric polygons */}
       {gridLevels.map((level) => {
         const points = skills.map((_, i) => {
           const point = getPoint(i, level);
@@ -82,14 +82,13 @@ const RadarChart = ({ data, size = 280 }: { data: Record<string, { score: number
             key={level}
             points={points}
             fill="none"
-            stroke="#333"
+            stroke="#555"
             strokeWidth={1}
-            strokeOpacity={0.3}
           />
         );
       })}
       
-      {/* Axis lines */}
+      {/* Spider web spokes - axis lines from center to each vertex */}
       {skills.map((_, i) => {
         const point = getPoint(i, 20);
         return (
@@ -99,23 +98,22 @@ const RadarChart = ({ data, size = 280 }: { data: Record<string, { score: number
             y1={centerY}
             x2={point.x}
             y2={point.y}
-            stroke="#333"
+            stroke="#555"
             strokeWidth={1}
-            strokeOpacity={0.3}
           />
         );
       })}
       
-      {/* Data polygon */}
+      {/* Data polygon - orange fill */}
       <Polygon
         points={dataPoints}
-        fill={COLORS.primary}
-        fillOpacity={0.3}
-        stroke={COLORS.primary}
-        strokeWidth={2}
+        fill="#FF6B00"
+        fillOpacity={0.35}
+        stroke="#FF6B00"
+        strokeWidth={2.5}
       />
       
-      {/* Data points */}
+      {/* Data points - orange circles */}
       {skills.map((skill, i) => {
         const point = getPoint(i, data[skill].score);
         return (
@@ -124,7 +122,7 @@ const RadarChart = ({ data, size = 280 }: { data: Record<string, { score: number
             cx={point.x}
             cy={point.y}
             r={5}
-            fill={COLORS.primary}
+            fill="#FF6B00"
           />
         );
       })}

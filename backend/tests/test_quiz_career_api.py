@@ -261,11 +261,15 @@ class TestPlayerCareerStatus:
         data = response.json()
         
         # Verify fields needed for HUD
-        assert "current_level" in data
-        assert "next_level" in data
+        assert "current_title" in data
+        assert "next_title" in data
         assert "promotion_score" in data
         assert "threshold" in data
         
         # Promotion score should be numeric
         assert isinstance(data["promotion_score"], (int, float))
         assert isinstance(data["threshold"], (int, float))
+        
+        # For new player, default title should be Collaborateur
+        assert data["current_title"] == "Collaborateur"
+        assert data["next_title"] == "Chef de projet"

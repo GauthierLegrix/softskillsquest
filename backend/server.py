@@ -1722,6 +1722,7 @@ async def register(user_data: UserCreate):
             id=user_id,
             email=user_data.email,
             username=user_data.username,
+            role=role,
             created_at=user["created_at"]
         )
     )
@@ -1740,6 +1741,7 @@ async def login(credentials: UserLogin):
             id=user["_id"],
             email=user["email"],
             username=user["username"],
+            role=user.get("role", "collaborateur"),
             created_at=user["created_at"]
         )
     )
@@ -1750,6 +1752,7 @@ async def get_me(current_user: dict = Depends(get_current_user)):
         id=current_user["_id"],
         email=current_user["email"],
         username=current_user["username"],
+        role=current_user.get("role", "collaborateur"),
         created_at=current_user["created_at"]
     )
 

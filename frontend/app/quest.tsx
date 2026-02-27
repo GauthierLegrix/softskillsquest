@@ -253,15 +253,16 @@ export default function QuestScreen() {
 
   const handleCompleteQuest = async () => {
     // If coming from interactive mode, don't complete the quest here
-    // Just go back to the game screen for objective 4 (leave the room)
+    // Just go back to the game screen for next objective
     console.log('handleCompleteQuest called, isInteractiveMode:', isInteractiveMode);
     if (isInteractiveMode) {
-      console.log('Interactive mode detected - navigating back to game for final objective');
+      console.log('Interactive mode detected - navigating back to game for next objective');
       router.replace({
         pathname: '/game',
         params: { 
           continueInteractiveQuest: 'true',
-          objectiveCompleted: '3'
+          questId: questId,
+          advanceToNextObjective: 'true'
         }
       });
       return;
@@ -278,15 +279,16 @@ export default function QuestScreen() {
   };
 
   const handleCloseDebrief = () => {
-    // If coming from interactive mode, go back to game for final objective
+    // If coming from interactive mode, go back to game for next objective
     console.log('handleCloseDebrief called, isInteractiveMode:', isInteractiveMode);
     if (isInteractiveMode) {
-      console.log('Interactive mode detected - navigating back to game for final objective');
+      console.log('Interactive mode detected - navigating back to game for next objective');
       router.replace({
         pathname: '/game',
         params: { 
           continueInteractiveQuest: 'true',
-          objectiveCompleted: '3'
+          questId: questId,
+          advanceToNextObjective: 'true'
         }
       });
       return;

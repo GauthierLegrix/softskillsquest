@@ -80,10 +80,10 @@ export const useGameStore = create<GameState>((set, get) => ({
     }
   },
   
-  register: async (email: string, password: string, username: string, selectedAvatar?: string) => {
+  register: async (email: string, password: string, username: string, role?: string, selectedAvatar?: string) => {
     set({ isLoading: true });
     try {
-      const data = await authAPI.register(email, password, username, selectedAvatar);
+      const data = await authAPI.register(email, password, username, role, selectedAvatar);
       set({ user: data.user, isAuthenticated: true, isLoading: false });
     } catch (error) {
       set({ isLoading: false });

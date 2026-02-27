@@ -3158,7 +3158,7 @@ async def get_rh_dashboard(current_user: dict = Depends(require_rh_role)):
         
         # Get career info
         career_level = player.get("career_level", "COLLABORATEUR")
-        career_title = CAREER_SYSTEM.get(career_level, {}).get("title", career_level)
+        career_title = CAREER_LEVELS.get(career_level, {}).get("title", career_level)
         
         # Calculate average skill score
         stats = player.get("stats", {})

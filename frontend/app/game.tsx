@@ -808,23 +808,68 @@ export default function GameScreen() {
     const objective = activeQuestData.objectives[currentObjectiveIndex];
     if (!objective) return;
 
+    console.log(`validateCurrentObjective: Checking objective ${objective.type} at index ${currentObjectiveIndex}`);
+    console.log('Player position:', JSON.stringify(playerPos));
+
     // Check objective type and validate
     switch (objective.type) {
       case 'GO_TO_ZONE':
-        if (objective.zone && isPlayerInZone(objective.zone)) {
-          // Objective completed!
+        // Get zone from objective or from ROOM_ZONES
+        let zone = objective.zone;
+        if (!zone && objective.zone_id) {
+          const roomZone = ROOM_ZONES[objective.zone_id];
+          if (roomZone) {
+            zone = { x_min: roomZone.minX, x_max: roomZone.maxX, y_min: roomZone.minY, y_max: roomZone.maxY };
+          }
+        }
+        console.log('GO_TO_ZONE: Final zone =', JSON.stringify(zone));
+        if (zone && isPlayerInZone(zone)) {
+          console.log('GO_TO_ZONE: Player in zone! Advancing to next objective');
           setCurrentObjectiveIndex(prev => prev + 1);
           showToast(0, 'xp', 'Objectif validé!');
         }
         break;
+        
       case 'LEAVE_ZONE':
-        if (objective.zone && !isPlayerInZone(objective.zone)) {
-          // Player left the zone - quest complete!
-          setCurrentObjectiveIndex(prev => prev + 1);
-          // Complete the quest
-          completeInteractiveQuest();
+        // Get zone from objective or from ROOM_ZONES
+        let leaveZone = objective.zone;
+        if (!leaveZone && objective.zone_id) {
+          const roomZone = ROOM_ZONES[objective.zone_id];
+          if (roomZone) {
+            leaveZone = { x_min: roomZone.minX, x_max: roomZone.maxX, y_min: roomZone.minY, y_max: roomZone.maxY };
+          }
+        }
+        console.log('LEAVE_ZONE: Zone =', JSON.stringify(leaveZone));
+        if (leaveZone && !isPlayerInZone(leaveZone)) {
+          console.log('LEAVE_ZONE: Player left zone! Advancing...');
+          const nextIndex = currentObjectiveIndex + 1;
+          // Check if this is the last objective
+          if (nextIndex >= activeQuestData.objectives.length) {
+            console.log('LEAVE_ZONE: Last objective - completing quest');
+            completeInteractiveQuest();
+          } else {
+            console.log('LEAVE_ZONE: More objectives remaining - advancing');
+            setCurrentObjectiveIndex(nextIndex);
+            showToast(0, 'xp', 'Objectif validé!');
+          }
         }
         break;
+        
+      case 'GO_TO_MARKER':
+        // Player needs to go to a specific marker
+        if (objective.marker && isPlayerNearMarker(objective.marker)) {
+          console.log('GO_TO_MARKER: Player reached marker! Advancing...');
+          const nextIndex = currentObjectiveIndex + 1;
+          if (nextIndex >= activeQuestData.objectives.length) {
+            console.log('GO_TO_MARKER: Last objective - completing quest');
+            completeInteractiveQuest();
+          } else {
+            setCurrentObjectiveIndex(nextIndex);
+            showToast(0, 'xp', 'Objectif validé!');
+          }
+        }
+        break;
+        
       case 'INTERACT_MARKER':
         // This is handled by the marker interaction
         if (objective.marker && isPlayerNearMarker(objective.marker)) {
@@ -834,7 +879,7 @@ export default function GameScreen() {
         }
         break;
     }
-  }, [activeQuestData, currentObjectiveIndex, isPlayerInZone, isPlayerNearMarker]);
+  }, [activeQuestData, currentObjectiveIndex, isPlayerInZone, isPlayerNearMarker, playerPos, completeInteractiveQuest]);
 
   // Handle marker interaction (launch presentation)
   const handleMarkerInteraction = useCallback(() => {

@@ -26,6 +26,7 @@ export default function RegisterScreen() {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
+  const [selectedRole, setSelectedRole] = useState<'collaborateur' | 'rh'>('collaborateur');
 
   const handleRegister = async () => {
     if (!email || !username || !password || !confirmPassword) {
@@ -47,9 +48,13 @@ export default function RegisterScreen() {
     setError('');
 
     try {
-      await register(email, password, username);
-      // Redirect to quiz after registration
-      router.replace('/quiz');
+      await register(email, password, username, selectedRole);
+      // Redirect based on role
+      if (selectedRole === 'rh') {
+        router.replace('/rh-dashboard');
+      } else {
+        router.replace('/quiz');
+      }
     } catch (err: any) {
       const message = err.response?.data?.detail || 'Erreur lors de l\'inscription';
       setError(message);
@@ -77,6 +82,56 @@ export default function RegisterScreen() {
             />
             <Text style={styles.title}>Inscription</Text>
             <Text style={styles.subtitle}>Crée ton compte et commence l'aventure</Text>
+          </View>
+
+          {/* Role Selection */}
+          <View style={styles.roleSection}>
+            <Text style={styles.roleLabel}>Je suis :</Text>
+            <View style={styles.roleButtons}>
+              <TouchableOpacity
+                style={[
+                  styles.roleButton,
+                  selectedRole === 'collaborateur' && styles.roleButtonActive
+                ]}
+                onPress={() => setSelectedRole('collaborateur')}
+              >
+                <Ionicons 
+                  name="person" 
+                  size={24} 
+                  color={selectedRole === 'collaborateur' ? COLORS.white : COLORS.dark} 
+                />
+                <Text style={[
+                  styles.roleButtonText,
+                  selectedRole === 'collaborateur' && styles.roleButtonTextActive
+                ]}>Collaborateur</Text>
+                <Text style={[
+                  styles.roleDescription,
+                  selectedRole === 'collaborateur' && styles.roleDescriptionActive
+                ]}>Jouer et progresser</Text>
+              </TouchableOpacity>
+              
+              <TouchableOpacity
+                style={[
+                  styles.roleButton,
+                  selectedRole === 'rh' && styles.roleButtonActive
+                ]}
+                onPress={() => setSelectedRole('rh')}
+              >
+                <Ionicons 
+                  name="briefcase" 
+                  size={24} 
+                  color={selectedRole === 'rh' ? COLORS.white : COLORS.dark} 
+                />
+                <Text style={[
+                  styles.roleButtonText,
+                  selectedRole === 'rh' && styles.roleButtonTextActive
+                ]}>Responsable RH</Text>
+                <Text style={[
+                  styles.roleDescription,
+                  selectedRole === 'rh' && styles.roleDescriptionActive
+                ]}>Suivre mes équipes</Text>
+              </TouchableOpacity>
+            </View>
           </View>
 
           {/* Register Form */}

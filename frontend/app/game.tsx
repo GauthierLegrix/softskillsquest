@@ -1523,13 +1523,15 @@ export default function GameScreen() {
                       style={styles.npcBubbleButtonQuest}
                       onPress={() => {
                         setHideNpcBubble(true);
-                        // Navigate to quest dialogue
+                        // Navigate to quest dialogue with player position
                         router.push({
                           pathname: '/quest',
                           params: { 
                             questId: activeQuestData.quest_id,
                             startState: 'S1_INTRO',
-                            fromInteractive: 'true'
+                            fromInteractive: 'true',
+                            playerPosX: String(playerPosRef.current.x),
+                            playerPosY: String(playerPosRef.current.y)
                           }
                         });
                       }}

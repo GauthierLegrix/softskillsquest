@@ -111,11 +111,12 @@ const PLAYER_AVATARS: Record<string, any> = {
 // Room zones on the map (relative 0-1 coordinates)
 // Based on NPC positions in each area
 const ROOM_ZONES: Record<string, { minX: number; maxX: number; minY: number; maxY: number }> = {
-  'salle_reunion': { minX: 0.60, maxX: 0.95, minY: 0.30, maxY: 0.55 }, // Meeting room (middle right) - Sarah, Marc, Léa, Clara, Julien
-  'salle_repos': { minX: 0.05, maxX: 0.35, minY: 0.50, maxY: 0.80 }, // Break room (bottom left)
-  'open_space': { minX: 0.05, maxX: 0.45, minY: 0.05, maxY: 0.45 }, // Open space (top left)
-  'bureau_rh': { minX: 0.55, maxX: 0.85, minY: 0.15, maxY: 0.30 }, // HR office (top right)
-  'bureau_direction': { minX: 0.60, maxX: 0.95, minY: 0.60, maxY: 0.85 }, // Direction office (bottom right)
+  'salle_reunion': { minX: 0.63, maxX: 0.96, minY: 0.30, maxY: 0.60 }, // Salle de réunion
+  'bureau_entree': { minX: 0.61, maxX: 0.96, minY: 0.62, maxY: 0.73 }, // Bureau de l'entrée
+  'bureau_rh': { minX: 0.63, maxX: 0.96, minY: 0.17, maxY: 0.28 }, // Bureau RH
+  'bureau_manager': { minX: 0.63, maxX: 0.96, minY: 0.03, maxY: 0.15 }, // Bureau manager
+  'open_space': { minX: 0.01, maxX: 0.41, minY: 0.01, maxY: 0.41 }, // Open space
+  'salle_repos': { minX: 0.01, maxX: 0.46, minY: 0.43, maxY: 0.73 }, // Salle de repos
 };
 
 // NPC positions per quest (relative 0-1)

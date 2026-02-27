@@ -1362,9 +1362,9 @@ const styles = StyleSheet.create({
   },
   miniStatName: {
     fontFamily: 'Montserrat_500Medium',
-    fontSize: 12,
+    fontSize: 11,
     color: COLORS.dark,
-    width: 80,
+    width: 85,
   },
   miniStatBarBg: {
     flex: 1,

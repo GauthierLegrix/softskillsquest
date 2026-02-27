@@ -1017,31 +1017,6 @@ export default function GameScreen() {
     return () => clearTimeout(timer);
   }, [waitingForDialogue, dialogueCountdown, activeQuestData, router]);
 
-  // Complete interactive quest
-  const completeInteractiveQuest = useCallback(async () => {
-    if (!activeQuestData) return;
-    
-    try {
-      const response = await api.post(`/quests/${activeQuestData.quest_id}/complete`, { stress_level: player?.stress || 20 });
-      const result = response.data;
-      
-      // Clear interactive quest state
-      setActiveQuestData(null);
-      setCurrentObjectiveIndex(0);
-      setShowObjectiveTracker(false);
-      
-      // Show the result modal with all rewards
-      setQuestResult(result);
-      setShowQuestResultModal(true);
-      
-      // Reload player data
-      loadPlayer();
-    } catch (error) {
-      console.error('Error completing quest:', error);
-      Alert.alert('Erreur', 'Impossible de terminer la quête.');
-    }
-  }, [activeQuestData, player, loadPlayer]);
-
   // Start an interactive quest
   const startInteractiveQuest = useCallback(async (quest: any) => {
     try {

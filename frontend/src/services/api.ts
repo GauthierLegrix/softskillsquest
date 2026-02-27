@@ -47,8 +47,8 @@ api.interceptors.request.use(async (config) => {
 
 // Auth API
 export const authAPI = {
-  register: async (email: string, password: string, username: string, selectedAvatar: string = 'homme_1') => {
-    const response = await api.post('/auth/register', { email, password, username, selected_avatar: selectedAvatar });
+  register: async (email: string, password: string, username: string, role: string = 'collaborateur', selectedAvatar: string = 'homme_1') => {
+    const response = await api.post('/auth/register', { email, password, username, role, selected_avatar: selectedAvatar });
     await setToken(response.data.access_token);
     return response.data;
   },

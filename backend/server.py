@@ -3270,13 +3270,15 @@ async def get_collaborator_details(player_id: str, current_user: dict = Depends(
     for qp in player.get("quest_progress", []):
         quest_data = next((q for q in ALL_QUESTS if q["quest_id"] == qp["quest_id"]), None)
         if quest_data:
+            started_at = qp.get("started_at")
+            completed_at = qp.get("completed_at")
             quest_details.append({
                 "quest_id": qp["quest_id"],
                 "title": quest_data.get("title", qp["quest_id"]),
                 "status": qp.get("status", "not_started"),
                 "choices_made": qp.get("choices_made", []),
-                "started_at": qp.get("started_at").isoformat() if qp.get("started_at") else None,
-                "completed_at": qp.get("completed_at").isoformat() if qp.get("completed_at") else None,
+                "started_at": started_at.isoformat() if hasattr(started_at, 'isoformat') else started_at,
+                "completed_at": completed_at.isoformat() if hasattr(completed_at, 'isoformat') else completed_at,
                 "completion_result": qp.get("completion_result", {})
             })
     
@@ -3285,12 +3287,14 @@ async def get_collaborator_details(player_id: str, current_user: dict = Depends(
     for cp in player.get("challenge_progress", []):
         challenge_data = next((c for c in CHALLENGES_DATA if c["challenge_id"] == cp["challenge_id"]), None)
         if challenge_data:
+            started_at = cp.get("started_at")
+            completed_at = cp.get("completed_at")
             challenge_details.append({
                 "challenge_id": cp["challenge_id"],
                 "title": challenge_data.get("title", cp["challenge_id"]),
                 "status": cp.get("status", "not_started"),
-                "started_at": cp.get("started_at").isoformat() if cp.get("started_at") else None,
-                "completed_at": cp.get("completed_at").isoformat() if cp.get("completed_at") else None,
+                "started_at": started_at.isoformat() if hasattr(started_at, 'isoformat') else started_at,
+                "completed_at": completed_at.isoformat() if hasattr(completed_at, 'isoformat') else completed_at,
                 "messages_used": cp.get("messages_used", 0)
             })
     

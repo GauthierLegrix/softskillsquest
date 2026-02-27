@@ -258,6 +258,10 @@ export default function GameScreen() {
   const [waitingForDialogue, setWaitingForDialogue] = useState(false);
   const [dialogueCountdown, setDialogueCountdown] = useState(0);
   const markerPulseAnim = useRef(new Animated.Value(1)).current;
+  
+  // Chat with NPC objective tracking (for CHAT_WITH_NPC type)
+  const [chatMessageCount, setChatMessageCount] = useState(0);
+  const chatMessageCountRef = useRef(0);
 
   // Points Toast state
   const [showPointsToast, setShowPointsToast] = useState(false);

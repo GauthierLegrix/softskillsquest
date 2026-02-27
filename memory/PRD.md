@@ -51,6 +51,18 @@ Points de progression accumulés via les actions du joueur:
 3. **DIALOGUE_CHOICE** - Répondre à l'interruption de Marc (timer 5s avant dialogue)
 4. **LEAVE_ZONE** - Terminer la réunion (quitter la zone)
 
+### Quest #2 - Le deadline impossible (4 Objectives)
+1. **GO_TO_ZONE** - Aller dans le bureau manager
+2. **GO_TO_MARKER** - Se positionner devant Sarah
+3. **DIALOGUE_CHOICE** - Écouter l'annonce du deadline
+4. **LEAVE_ZONE** - Quitter le bureau manager
+
+### Quest #3 - Le conflit d'équipe (4 Objectives)
+1. **CHAT_WITH_NPC** - Discuter avec Emma (minimum 3 messages)
+2. **GO_TO_MARKER** - Aller à la machine à café (icône ☕, trigger_countdown: 5s)
+3. **DIALOGUE_CHOICE** - Lucas t'interpelle (auto_trigger: true)
+4. **LEAVE_ZONE** - Sortir de la salle de repos
+
 ### Flow Technique
 ```
 quests.tsx → /game (startInteractiveQuest) → game.tsx gère objectifs 1-2 

@@ -2244,25 +2244,33 @@ async def complete_quest(quest_id: str, current_user: dict = Depends(get_current
     
     level_up = new_level > old_level
     
-    # Update inventory and badges
+    # Update inventory and badges (avoid duplicates)
     inventory = player.get("inventory", [])
     player_badges = player.get("badges", [])
     
-    for item in items:
-        inventory.append(item)
+    # Get existing item IDs and badge IDs
+    existing_item_ids = {item.get("item_id") for item in inventory}
+    existing_badge_ids = {badge.get("badge_id") for badge in player_badges}
     
-    # Enrich badges with quest information
+    for item in items:
+        if item.get("item_id") not in existing_item_ids:
+            inventory.append(item)
+            existing_item_ids.add(item.get("item_id"))
+    
+    # Enrich badges with quest information (avoid duplicates)
     for badge in badges:
-        enriched_badge = {
-            **badge,
-            "quest_id": quest_id,
-            "quest_title": quest.get("title", ""),
-            "xp_earned": xp_gain,
-            "skills_touched": quest.get("skills_touched", []),
-            "obtained_at": datetime.utcnow().isoformat(),
-            "next_tip": resolution_state.get("debrief_tips", [None])[0] if resolution_state.get("debrief_tips") else None
-        }
-        player_badges.append(enriched_badge)
+        if badge.get("badge_id") not in existing_badge_ids:
+            enriched_badge = {
+                **badge,
+                "quest_id": quest_id,
+                "quest_title": quest.get("title", ""),
+                "xp_earned": xp_gain,
+                "skills_touched": quest.get("skills_touched", []),
+                "obtained_at": datetime.utcnow().isoformat(),
+                "next_tip": resolution_state.get("debrief_tips", [None])[0] if resolution_state.get("debrief_tips") else None
+            }
+            player_badges.append(enriched_badge)
+            existing_badge_ids.add(badge.get("badge_id"))
     
     # Update quest progress with completion result
     quest_progress = player.get("quest_progress", [])

@@ -27,7 +27,7 @@ interface GameState {
   
   // Actions
   login: (email: string, password: string) => Promise<void>;
-  register: (email: string, password: string, username: string, selectedAvatar?: string) => Promise<void>;
+  register: (email: string, password: string, username: string, role?: string, selectedAvatar?: string) => Promise<void>;
   logout: () => Promise<void>;
   checkAuth: () => Promise<boolean>;
   

@@ -1426,7 +1426,7 @@ export default function GameScreen() {
                 const isQuest1Active = quest1Progress?.status === 'in_progress' || activeQuestData?.quest_id === 'Q001_REUNION_TENDUE';
                 
                 // NPCs to disable during Quest 1
-                const disabledNpcsDuringQuest1 = ['NPC_CLARA_COMM', 'NPC_JULIEN_JUNIOR', 'NPC_MARC_SENIOR', 'NPC_SARAH_MANAGER'];
+                const disabledNpcsDuringQuest1 = ['NPC_CLARA_COMM', 'NPC_JULIEN_JUNIOR', 'NPC_MARC_SENIOR', 'NPC_SARAH_MANAGER', 'NPC_LEA_COMMERCIAL'];
                 const isNpcDisabled = isQuest1Active && disabledNpcsDuringQuest1.includes(nearbyNPC.npc_id);
                 
                 if (isNpcDisabled) {

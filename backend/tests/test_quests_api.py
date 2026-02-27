@@ -17,8 +17,8 @@ BASE_URL = BASE_URL.rstrip('/')
 class TestQuestsEndpoint:
     """Test GET /api/quests endpoint"""
     
-    def test_get_quests_returns_3_quests(self, authenticated_client, registered_user):
-        """Test that GET /api/quests returns exactly 3 quests"""
+    def test_get_quests_returns_5_quests(self, authenticated_client, registered_user):
+        """Test that GET /api/quests returns exactly 5 quests"""
         response = authenticated_client.get(f"{BASE_URL}/api/quests")
         
         # First need to create a player for this user
@@ -34,7 +34,7 @@ class TestQuestsEndpoint:
         
         quests = response.json()
         assert isinstance(quests, list), "Response should be a list"
-        assert len(quests) == 3, f"Expected 3 quests, got {len(quests)}"
+        assert len(quests) == 5, f"Expected 5 quests, got {len(quests)}"
 
     def test_quests_have_french_utf8_text(self, authenticated_client, registered_user):
         """Test that quests contain valid French UTF-8 text with accents"""
@@ -96,7 +96,7 @@ class TestQuestsEndpoint:
         quests = response.json()
         quest_ids = [q["quest_id"] for q in quests]
         
-        expected_ids = ["Q001_REUNION_TENDUE", "Q002_DEADLINE_IMPOSSIBLE", "Q003_CONFLIT_EQUIPE"]
+        expected_ids = ["Q001_REUNION_TENDUE", "Q002_DEADLINE_IMPOSSIBLE", "Q003_CONFLIT_EQUIPE", "Q004_CLIENT_FURIEUX", "Q005_PROMOTION_EN_VUE"]
         
         for expected_id in expected_ids:
             assert expected_id in quest_ids, f"Expected quest {expected_id} not found. Found: {quest_ids}"

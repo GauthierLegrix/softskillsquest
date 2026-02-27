@@ -1351,44 +1351,58 @@ export default function GameScreen() {
           <View style={styles.playerRing} />
         </View>
 
-        {/* Interactive Quest Marker (Presentation) */}
-        {activeQuestData && currentObjectiveIndex === 1 && (
-          (() => {
-            const objective = activeQuestData.objectives?.[currentObjectiveIndex];
-            if (objective?.type === 'INTERACT_MARKER' && objective.marker) {
-              const marker = objective.marker;
-              return (
-                <TouchableOpacity
-                  style={[
-                    styles.questMarkerContainer,
-                    {
-                      left: marker.x * MAP_WIDTH - 25,
-                      top: MAP_TOP + marker.y * MAP_HEIGHT - 25,
-                    },
-                  ]}
-                  onPress={() => {
-                    if (isPlayerNearMarker(marker)) {
+        {/* Interactive Quest Marker (INTERACT_MARKER or GO_TO_MARKER) */}
+        {activeQuestData && (() => {
+          const objective = activeQuestData.objectives?.[currentObjectiveIndex];
+          if (!objective?.marker) return null;
+          
+          const marker = objective.marker;
+          const isGoToMarker = objective.type === 'GO_TO_MARKER';
+          const isInteractMarker = objective.type === 'INTERACT_MARKER';
+          const markerColor = marker.color === 'orange' ? '#FF6B00' : COLORS.primary;
+          
+          if (isGoToMarker || isInteractMarker) {
+            return (
+              <TouchableOpacity
+                style={[
+                  styles.questMarkerContainer,
+                  {
+                    left: marker.x * MAP_WIDTH - 25,
+                    top: MAP_TOP + marker.y * MAP_HEIGHT - 25,
+                  },
+                ]}
+                onPress={() => {
+                  if (isPlayerNearMarker(marker)) {
+                    if (isInteractMarker) {
                       setShowMarkerBubble(true);
-                    } else {
-                      Alert.alert('Trop loin', 'Rapproche-toi du marker pour interagir.');
                     }
-                  }}
-                >
-                  <Animated.View 
-                    style={[
-                      styles.questMarkerHalo,
-                      { transform: [{ scale: markerPulseAnim }] }
-                    ]}
+                    // GO_TO_MARKER auto-validates via validateCurrentObjective
+                  } else {
+                    Alert.alert('Trop loin', 'Rapproche-toi du marqueur.');
+                  }
+                }}
+              >
+                <Animated.View 
+                  style={[
+                    styles.questMarkerHalo,
+                    { 
+                      transform: [{ scale: markerPulseAnim }],
+                      backgroundColor: markerColor,
+                    }
+                  ]}
+                />
+                <View style={[styles.questMarkerIcon, { backgroundColor: markerColor }]}>
+                  <Ionicons 
+                    name={isGoToMarker ? "location" : "easel"} 
+                    size={22} 
+                    color={marker.color === 'orange' ? '#fff' : COLORS.dark} 
                   />
-                  <View style={styles.questMarkerIcon}>
-                    <Ionicons name="easel" size={22} color={COLORS.dark} />
-                  </View>
-                </TouchableOpacity>
-              );
-            }
-            return null;
-          })()
-        )}
+                </View>
+              </TouchableOpacity>
+            );
+          }
+          return null;
+        })()}
 
         {/* Marker Interaction Bubble */}
         {showMarkerBubble && activeQuestData && (

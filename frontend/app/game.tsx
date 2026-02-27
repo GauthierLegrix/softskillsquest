@@ -1192,22 +1192,17 @@ export default function GameScreen() {
           if (newCount >= (currentObj.min_messages || 3)) {
             console.log('CHAT_WITH_NPC: Objective complete! Advancing...');
             
-            // Show completion message
+            // Show completion message in chat
             setChatMessages(prev => [...prev, { 
               role: 'system', 
-              content: `✅ Objectif terminé ! Tu as bien discuté avec ${selectedNPC.name.split(' ')[0]}.` 
+              content: `✅ Objectif terminé ! Tu as bien discuté avec ${selectedNPC.name.split(' ')[0]}. Tu peux continuer la conversation ou fermer le chat.` 
             }]);
             
-            // Close chat and advance to next objective
-            setTimeout(() => {
-              setShowChatModal(false);
-              setChatMessageCount(0);
-              chatMessageCountRef.current = 0;
-              setChatMessages([]);
-              setSelectedNPC(null);
-              setCurrentObjectiveIndex(prev => prev + 1);
-              showToast(0, 'xp', 'Objectif validé!');
-            }, 1500);
+            // Advance to next objective but keep chat open
+            setChatMessageCount(0);
+            chatMessageCountRef.current = 0;
+            setCurrentObjectiveIndex(prev => prev + 1);
+            showToast(0, 'xp', 'Objectif validé!');
           }
         }
       }

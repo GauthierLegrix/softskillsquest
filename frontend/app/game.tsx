@@ -1479,7 +1479,7 @@ export default function GameScreen() {
                 />
                 <View style={styles.questMarkerIcon}>
                   <Ionicons 
-                    name={isGoToMarker ? "location" : "easel"} 
+                    name={marker.icon === 'cafe' ? "cafe" : (isGoToMarker ? "location" : "easel")} 
                     size={22} 
                     color={COLORS.dark} 
                   />

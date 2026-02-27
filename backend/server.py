@@ -988,8 +988,8 @@ QUEST_003 = {
     "title": "Le conflit d'équipe",
     "chapter": 1,
     "summary": "Une tension éclate entre Marc et Julien à la cafétéria. Tu dois intervenir ou observer sans prendre parti.",
-    "quest_giver_npc_id": "NPC_LUCAS_DISCRET",
-    "primary_npc_ids": ["NPC_MARC_SENIOR", "NPC_JULIEN_JUNIOR", "NPC_LUCAS_DISCRET"],
+    "quest_giver_npc_id": "NPC_EMMA_BIENETRE",
+    "primary_npc_ids": ["NPC_EMMA_BIENETRE", "NPC_LUCAS_DISCRET"],
     "location": {
         "map_id": "NOVA_FLOOR_01",
         "required_room_id": "ROOM_CAFETERIA",
@@ -1005,10 +1005,40 @@ QUEST_003 = {
         }
     },
     "objectives": [
-        {"id": "OBJ_1", "type": "GO_TO", "target": "ROOM_CAFETERIA", "text": "Va prendre un café."},
-        {"id": "OBJ_2", "type": "DIALOGUE", "target": "NPC_LUCAS_DISCRET", "text": "Lucas t'interpelle discrètement."},
-        {"id": "OBJ_3", "type": "CHOICE", "target": "NPC_MARC_SENIOR", "text": "Décide comment intervenir dans le conflit."},
-        {"id": "OBJ_4", "type": "RESOLVE", "target": "SCENE_END", "text": "Résoudre ou quitter la situation."}
+        {
+            "id": "OBJ_1", 
+            "type": "CHAT_WITH_NPC", 
+            "target_npc": "NPC_EMMA_BIENETRE", 
+            "min_messages": 3,
+            "text": "Discute avec Emma.",
+            "button_label": "Discuter",
+            "button_style": "yellow"
+        },
+        {
+            "id": "OBJ_2", 
+            "type": "GO_TO_MARKER", 
+            "marker": {
+                "x": 0.09,
+                "y": 0.68,
+                "label": "Machine à café",
+                "icon": "cafe"
+            },
+            "text": "Va prendre un café.",
+            "trigger_countdown": 5
+        },
+        {
+            "id": "OBJ_3", 
+            "type": "DIALOGUE_CHOICE", 
+            "target_npc": "NPC_LUCAS_DISCRET", 
+            "text": "Lucas t'interpelle.",
+            "auto_trigger": true
+        },
+        {
+            "id": "OBJ_4", 
+            "type": "LEAVE_ZONE", 
+            "zone_id": "salle_repos",
+            "text": "Sors de la salle de repos."
+        }
     ],
     "tags": ["conflict", "mediation", "team", "emotional_intelligence"],
     "recommended_stats": {"RELATIONNEL": 5, "COMMUNICATION": 4, "RESILIENCE": 4},

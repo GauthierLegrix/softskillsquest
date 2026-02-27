@@ -229,7 +229,7 @@ export default function GameScreen() {
   const [challengeTimer, setChallengeTimer] = useState<number | null>(null);
   const [challengeStatus, setChallengeStatus] = useState<'idle' | 'active' | 'success' | 'failed'>('idle');
   const challengeTimerRef = useRef<NodeJS.Timeout | null>(null);
-  const [showChallengeBubble, setShowChallengeBubble] = useState(true);
+  const [showChallengeBubble, setShowChallengeBubble] = useState(false);
 
   // Quest bubble state
   const [showQuestBubble, setShowQuestBubble] = useState(true);

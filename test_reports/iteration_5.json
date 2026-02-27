@@ -1,0 +1,67 @@
+{
+  "summary": "Bug fix testing complete. Both bugs verified fixed: 1) Quiz skills are correctly added to player stats after submission (verified via backend tests), 2) HUD career progress bar now uses promotion.score for progress calculation (verified via code review and screenshot). Also fixed a runtime error (completeInteractiveQuest before initialization) caused by useCallback declaration order.",
+  "mode": "generate",
+  "baseline_commit": "7d50bc1c979475015d2d838585d494f01c0867bf",
+  "head_commit": "0e33bc45b4028ac1f2515fa11f0d7eed9de632e0",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "regression_results": {
+    "total_specs": 77,
+    "passed": 77,
+    "failed": 0,
+    "skipped": 0
+  },
+  "specs_created": [
+    "/app/backend/tests/test_quiz_career_api.py"
+  ],
+  "specs_updated": [],
+  "quarantined_tests": [],
+  "test_report_links": [
+    "/app/test_reports/pytest/pytest_results.xml",
+    "/app/backend/tests/test_quiz_career_api.py"
+  ],
+  "action_items": [],
+  "updated_files": [
+    "/app/backend/tests/test_quiz_career_api.py",
+    "/app/frontend/app/game.tsx"
+  ],
+  "success_rate": {
+    "backend": "100% (77/77 tests)",
+    "frontend": "Verified via screenshot - HUD career progress bar working correctly"
+  },
+  "seed_data_creation": "No seed data - tests use unique test users",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Quiz and career API tests created in test_quiz_career_api.py covering: quiz questions retrieval, quiz submission adds skills to player stats, quiz skip, career API returns promotion.score field, career level structure. All 77 backend tests pass.",
+  "features_tested": [
+    "Quiz GET endpoint returns questions with choices",
+    "Quiz submission adds skill scores to existing player stats (Bug Fix #1)",
+    "Quiz skip marks player as quiz_skipped",
+    "Career API returns promotion object with score field (Bug Fix #2)",
+    "Career API returns promotion_score (accumulated points) separately",
+    "Career level structure with current/next level",
+    "Quiz completion affects career score calculation",
+    "Player career-status endpoint returns correct format for HUD"
+  ],
+  "bug_fixes_verified": {
+    "bug_1_quiz_skills": "VERIFIED - test_quiz_submit_adds_skills_to_player_stats confirms skills are added to player stats after quiz submission",
+    "bug_2_hud_progress_bar": "VERIFIED - game.tsx uses careerInfo.promotion?.score for progress bar calculation. Screenshot shows working progress bar (22/65 pts)",
+    "additional_fix": "Fixed completeInteractiveQuest before initialization error by reordering useCallback declarations in game.tsx"
+  },
+  "test_breakdown": {
+    "test_auth_api": 6,
+    "test_npcs_api": 6,
+    "test_player_api": 10,
+    "test_progression_api": 20,
+    "test_quest3_objectives": 19,
+    "test_quests_api": 8,
+    "test_quiz_career_api": 9
+  }
+}

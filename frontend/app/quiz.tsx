@@ -641,8 +641,8 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.sm,
   },
   skillName: {
-    width: 100,
-    fontSize: FONTS.sizes.sm,
+    width: 85,
+    fontSize: FONTS.sizes.xs,
     color: '#ccc',
   },
   skillBarContainer: {
@@ -650,11 +650,11 @@ const styles = StyleSheet.create({
     height: 8,
     backgroundColor: '#2a2a2a',
     borderRadius: 4,
-    marginHorizontal: SPACING.sm,
+    marginHorizontal: SPACING.xs,
   },
   skillBar: {
     height: '100%',
-    backgroundColor: COLORS.primary,
+    backgroundColor: '#FF6B00',
     borderRadius: 4,
   },
   skillEmoji: {

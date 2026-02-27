@@ -96,7 +96,7 @@ class TestQuestsEndpoint:
         quests = response.json()
         quest_ids = [q["quest_id"] for q in quests]
         
-        expected_ids = ["Q001_REUNION_TENDUE", "Q002_DEADLINE_IMPOSSIBLE", "Q003_CONFLIT_EQUIPE", "Q004_CLIENT_FURIEUX", "Q005_PROMOTION_EN_VUE"]
+        expected_ids = ["Q001_REUNION_TENDUE", "Q002_DEADLINE_IMPOSSIBLE", "Q003_CONFLIT_EQUIPE", "Q004_CLIENT_FURIEUX", "Q005_PRIORITES_CONFLICTUELLES"]
         
         for expected_id in expected_ids:
             assert expected_id in quest_ids, f"Expected quest {expected_id} not found. Found: {quest_ids}"

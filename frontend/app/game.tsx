@@ -1404,43 +1404,6 @@ export default function GameScreen() {
               </TouchableOpacity>
               <Text style={styles.npcBubbleName}>{nearbyNPC.name.split(' ')[0]}</Text>
               
-              {/* Quest button - if NPC is quest-related */}
-              {isNpcQuestRelated && currentQuestInfo && (
-                <TouchableOpacity 
-                  style={styles.npcBubbleButtonQuest}
-                  onPress={async () => {
-                    setHideNpcBubble(true);
-                    // If interactive quest is active, show objective tracker instead
-                    if (activeQuestData) {
-                      setShowObjectiveTracker(true);
-                    } else if (currentQuestInfo.status === 'in_progress') {
-                      // Check if this quest has interactive objectives
-                      try {
-                        const response = await api.get('/quests');
-                        const quest = response.data.find((q: any) => q.quest_id === currentQuestInfo.questId);
-                        const hasInteractiveObjectives = quest?.objectives?.some(
-                          (obj: any) => ['GO_TO_ZONE', 'INTERACT_MARKER', 'DIALOGUE_CHOICE', 'LEAVE_ZONE'].includes(obj.type)
-                        );
-                        if (hasInteractiveObjectives && quest) {
-                          // Start interactive mode
-                          setActiveQuestData(quest);
-                          setShowObjectiveTracker(true);
-                        } else {
-                          router.push(`/quest?questId=${currentQuestInfo.questId}`);
-                        }
-                      } catch (e) {
-                        router.push(`/quest?questId=${currentQuestInfo.questId}`);
-                      }
-                    } else {
-                      router.push('/quests');
-                    }
-                  }}
-                >
-                  <Ionicons name="flag" size={16} color={COLORS.dark} />
-                  <Text style={styles.npcBubbleButtonTextDark}>Quête</Text>
-                </TouchableOpacity>
-              )}
-              
               {/* Challenge button - if NPC is challenge-related */}
               {isNpcChallengeRelated && activeChallenge && (
                 <TouchableOpacity 
@@ -1456,16 +1419,35 @@ export default function GameScreen() {
                 </TouchableOpacity>
               )}
               
-              {/* Regular chat button - if NPC is not quest or challenge related */}
-              {!isNpcQuestRelated && !isNpcChallengeRelated && (
-                <TouchableOpacity 
-                  style={styles.npcBubbleButton}
-                  onPress={() => handleStartChat(nearbyNPC)}
-                >
-                  <Ionicons name="chatbubbles" size={16} color={COLORS.white} />
-                  <Text style={styles.npcBubbleButtonText}>Discuter</Text>
-                </TouchableOpacity>
-              )}
+              {/* Regular chat button - disabled for specific NPCs during Quest 1 */}
+              {!isNpcChallengeRelated && (() => {
+                // Check if Quest 1 is active (in_progress)
+                const quest1Progress = player?.quest_progress?.find((qp: any) => qp.quest_id === 'Q001_REUNION_TENDUE');
+                const isQuest1Active = quest1Progress?.status === 'in_progress' || activeQuestData?.quest_id === 'Q001_REUNION_TENDUE';
+                
+                // NPCs to disable during Quest 1
+                const disabledNpcsDuringQuest1 = ['NPC_CLARA_COMM', 'NPC_JULIEN_JUNIOR', 'NPC_MARC_SENIOR', 'NPC_SARAH_MANAGER'];
+                const isNpcDisabled = isQuest1Active && disabledNpcsDuringQuest1.includes(nearbyNPC.npc_id);
+                
+                if (isNpcDisabled) {
+                  return (
+                    <View style={[styles.npcBubbleButton, styles.npcBubbleButtonDisabled]}>
+                      <Ionicons name="chatbubbles" size={16} color="#666" />
+                      <Text style={[styles.npcBubbleButtonText, { color: '#666' }]}>En réunion</Text>
+                    </View>
+                  );
+                }
+                
+                return (
+                  <TouchableOpacity 
+                    style={styles.npcBubbleButton}
+                    onPress={() => handleStartChat(nearbyNPC)}
+                  >
+                    <Ionicons name="chatbubbles" size={16} color={COLORS.white} />
+                    <Text style={styles.npcBubbleButtonText}>Discuter</Text>
+                  </TouchableOpacity>
+                );
+              })()}
             </View>
             <View style={styles.npcBubbleTail} />
           </View>

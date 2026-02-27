@@ -14,6 +14,7 @@ import { Ionicons } from '@expo/vector-icons';
 import Svg, { Polygon, Circle, Line, Text as SvgText, G } from 'react-native-svg';
 import api from '../src/services/api';
 import { COLORS, FONTS, SPACING } from '../src/theme/colors';
+import { useGameStore } from '../src/store/gameStore';
 
 const { width } = Dimensions.get('window');
 

@@ -2313,6 +2313,10 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 14,
   },
+  npcBubbleButtonDisabled: {
+    backgroundColor: '#333',
+    opacity: 0.7,
+  },
   npcBubbleButtonQuest: {
     flexDirection: 'row',
     alignItems: 'center',

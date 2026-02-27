@@ -1916,6 +1916,37 @@ async def get_player(current_user: dict = Depends(get_current_user)):
     if not player:
         raise HTTPException(status_code=404, detail="Aucun personnage trouvé")
     
+    # Clean up duplicate items and badges
+    inventory = player.get("inventory", [])
+    badges = player.get("badges", [])
+    
+    # Deduplicate inventory by item_id
+    seen_items = set()
+    unique_inventory = []
+    for item in inventory:
+        item_id = item.get("item_id")
+        if item_id and item_id not in seen_items:
+            unique_inventory.append(item)
+            seen_items.add(item_id)
+    
+    # Deduplicate badges by badge_id
+    seen_badges = set()
+    unique_badges = []
+    for badge in badges:
+        badge_id = badge.get("badge_id")
+        if badge_id and badge_id not in seen_badges:
+            unique_badges.append(badge)
+            seen_badges.add(badge_id)
+    
+    # Update if duplicates were found
+    if len(unique_inventory) != len(inventory) or len(unique_badges) != len(badges):
+        await db.players.update_one(
+            {"_id": player["_id"]},
+            {"$set": {"inventory": unique_inventory, "badges": unique_badges}}
+        )
+        player["inventory"] = unique_inventory
+        player["badges"] = unique_badges
+    
     # Convert _id to id and ensure JSON serializable
     player["id"] = str(player.pop("_id"))
     

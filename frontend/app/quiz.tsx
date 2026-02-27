@@ -156,6 +156,7 @@ const RadarChart = ({ data, size = 280 }: { data: Record<string, { score: number
 
 export default function QuizScreen() {
   const router = useRouter();
+  const { loadPlayer } = useGameStore();
   const [questions, setQuestions] = useState<Question[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});

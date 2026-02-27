@@ -390,7 +390,7 @@ export default function QuizScreen() {
               <ActivityIndicator size="small" color={COLORS.dark} />
             ) : (
               <>
-                <Text style={styles.submitButtonText}>Voir mes résultats</Text>
+                <Text style={styles.submitButtonText}>Résultats</Text>
                 <Ionicons name="analytics" size={20} color={COLORS.dark} />
               </>
             )}

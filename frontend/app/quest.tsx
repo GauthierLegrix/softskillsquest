@@ -262,12 +262,15 @@ export default function QuestScreen() {
     console.log('handleCompleteQuest called, isInteractiveMode:', isInteractiveMode);
     if (isInteractiveMode) {
       console.log('Interactive mode detected - navigating back to game for next objective');
+      console.log('Restoring player position:', playerPosX, playerPosY);
       router.replace({
         pathname: '/game',
         params: { 
           continueInteractiveQuest: 'true',
           questId: questId,
-          advanceToNextObjective: 'true'
+          advanceToNextObjective: 'true',
+          restorePosX: playerPosX || '',
+          restorePosY: playerPosY || ''
         }
       });
       return;
@@ -288,12 +291,15 @@ export default function QuestScreen() {
     console.log('handleCloseDebrief called, isInteractiveMode:', isInteractiveMode);
     if (isInteractiveMode) {
       console.log('Interactive mode detected - navigating back to game for next objective');
+      console.log('Restoring player position:', playerPosX, playerPosY);
       router.replace({
         pathname: '/game',
         params: { 
           continueInteractiveQuest: 'true',
           questId: questId,
-          advanceToNextObjective: 'true'
+          advanceToNextObjective: 'true',
+          restorePosX: playerPosX || '',
+          restorePosY: playerPosY || ''
         }
       });
       return;

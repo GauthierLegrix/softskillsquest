@@ -442,7 +442,7 @@ export default function GameScreen() {
       };
       loadQuestData();
     }
-  }, [params.continueInteractiveQuest, params.advanceToNextObjective, params.questId, params.objectiveCompleted]);
+  }, [params.continueInteractiveQuest, params.advanceToNextObjective, params.questId, params.objectiveCompleted, params.restorePosX, params.restorePosY]);
 
   // Challenge detection - Check if a challenge should start when quests are completed
   useEffect(() => {

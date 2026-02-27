@@ -853,6 +853,31 @@ export default function GameScreen() {
     return distance < 0.08; // ~8% of map size proximity
   }, [playerPos]);
 
+  // Complete interactive quest - MUST be declared before validateCurrentObjective
+  const completeInteractiveQuest = useCallback(async () => {
+    if (!activeQuestData) return;
+    
+    try {
+      const response = await api.post(`/quests/${activeQuestData.quest_id}/complete`, { stress_level: player?.stress || 20 });
+      const result = response.data;
+      
+      // Clear interactive quest state
+      setActiveQuestData(null);
+      setCurrentObjectiveIndex(0);
+      setShowObjectiveTracker(false);
+      
+      // Show the result modal with all rewards
+      setQuestResult(result);
+      setShowQuestResultModal(true);
+      
+      // Reload player data
+      loadPlayer();
+    } catch (error) {
+      console.error('Error completing quest:', error);
+      Alert.alert('Erreur', 'Impossible de terminer la quête.');
+    }
+  }, [activeQuestData, player, loadPlayer]);
+
   // Handle objective validation
   const validateCurrentObjective = useCallback(() => {
     if (!activeQuestData?.objectives) return;

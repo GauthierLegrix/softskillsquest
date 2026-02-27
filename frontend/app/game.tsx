@@ -1534,9 +1534,11 @@ export default function GameScreen() {
         {waitingForDialogue && (
           <View style={styles.countdownOverlay}>
             <View style={styles.countdownBox}>
-              <Ionicons name="time" size={32} color={COLORS.primary} />
+              <Ionicons name={activeQuestData?.quest_id === 'Q003_CONFLIT_EQUIPE' ? "cafe" : "time"} size={32} color={COLORS.primary} />
               <Text style={styles.countdownText}>{dialogueCountdown}</Text>
-              <Text style={styles.countdownLabel}>Présentation en cours...</Text>
+              <Text style={styles.countdownLabel}>
+                {activeQuestData?.quest_id === 'Q003_CONFLIT_EQUIPE' ? 'Pause café...' : 'Présentation en cours...'}
+              </Text>
             </View>
           </View>
         )}

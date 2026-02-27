@@ -1167,6 +1167,41 @@ export default function GameScreen() {
         }]);
       }
       
+      // Check if this chat is part of a CHAT_WITH_NPC objective (Quest 3)
+      if (activeQuestData?.quest_id === 'Q003_CONFLIT_EQUIPE') {
+        const currentObj = activeQuestData.objectives?.[currentObjectiveIndex];
+        if (currentObj?.type === 'CHAT_WITH_NPC' && currentObj.target_npc === selectedNPC.npc_id) {
+          // Increment message count (count user messages only)
+          const newCount = chatMessageCountRef.current + 1;
+          chatMessageCountRef.current = newCount;
+          setChatMessageCount(newCount);
+          
+          console.log(`CHAT_WITH_NPC: Message ${newCount}/${currentObj.min_messages} sent to ${selectedNPC.npc_id}`);
+          
+          // Check if objective is complete
+          if (newCount >= (currentObj.min_messages || 3)) {
+            console.log('CHAT_WITH_NPC: Objective complete! Advancing...');
+            
+            // Show completion message
+            setChatMessages(prev => [...prev, { 
+              role: 'system', 
+              content: `✅ Objectif terminé ! Tu as bien discuté avec ${selectedNPC.name.split(' ')[0]}.` 
+            }]);
+            
+            // Close chat and advance to next objective
+            setTimeout(() => {
+              setShowChatModal(false);
+              setChatMessageCount(0);
+              chatMessageCountRef.current = 0;
+              setChatMessages([]);
+              setSelectedNPC(null);
+              setCurrentObjectiveIndex(prev => prev + 1);
+              showToast(0, 'xp', 'Objectif validé!');
+            }, 1500);
+          }
+        }
+      }
+      
       // Scroll to bottom
       setTimeout(() => {
         chatScrollRef.current?.scrollToEnd({ animated: true });

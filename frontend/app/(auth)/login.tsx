@@ -18,7 +18,7 @@ import { COLORS, SPACING, FONTS } from '../../src/theme/colors';
 
 export default function LoginScreen() {
   const router = useRouter();
-  const { login } = useGameStore();
+  const { login, user } = useGameStore();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -36,7 +36,13 @@ export default function LoginScreen() {
 
     try {
       await login(email, password);
-      router.replace('/game');
+      // Get user role from store and redirect accordingly
+      const { user: loggedInUser } = useGameStore.getState();
+      if (loggedInUser?.role === 'rh') {
+        router.replace('/rh-dashboard');
+      } else {
+        router.replace('/game');
+      }
     } catch (err: any) {
       const message = err.response?.data?.detail || 'Erreur de connexion';
       setError(message);

@@ -134,6 +134,8 @@ quests.tsx → /game (startInteractiveQuest) → game.tsx gère objectifs 1-2
 - [x] Progression mechanics (+5/-2 for challenges, +1/3 messages for chat)
 - [x] Interactive quest system for Quest #1
 - [x] **Fix interactive quest completion bug**
+- [x] **Interactive Quest #2** (Le deadline impossible)
+- [x] **Interactive Quest #3** (Le conflit d'équipe) - NEW objectives: CHAT_WITH_NPC, GO_TO_MARKER with trigger_countdown
 
 ### P1 (Next)
 - [ ] Fix Editor Mode (`SyntaxError` in game.tsx) - RECURRING ISSUE

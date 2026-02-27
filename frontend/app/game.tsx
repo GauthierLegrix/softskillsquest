@@ -391,20 +391,8 @@ export default function GameScreen() {
               const nextObjective = quest.objectives?.[nextIndex];
               if (nextObjective) {
                 console.log('Next objective type:', nextObjective.type);
-                
-                // If next is LEAVE_ZONE, teleport player inside the zone
-                if (nextObjective.type === 'LEAVE_ZONE' && nextObjective.zone_id) {
-                  const zone = ROOM_ZONES[nextObjective.zone_id];
-                  if (zone) {
-                    const insidePosition = { 
-                      x: (zone.minX + zone.maxX) / 2, 
-                      y: (zone.minY + zone.maxY) / 2 
-                    };
-                    setPlayerPos(insidePosition);
-                    playerPosRef.current = insidePosition;
-                    console.log('Teleported player inside zone for LEAVE_ZONE objective:', insidePosition);
-                  }
-                }
+                // Player stays at current position - no teleportation needed
+                // They need to move themselves to complete the next objective
               }
             }
             
@@ -418,16 +406,13 @@ export default function GameScreen() {
       
       loadAndContinueQuest();
     }
-    // Legacy support for old params
+    // Legacy support for old params - also no teleportation
     else if (params.continueInteractiveQuest === 'true' && params.objectiveCompleted === '3') {
       console.log('Legacy: Continuing Quest 1 after dialogue - objective 3 completed');
       setCurrentObjectiveIndex(3);
       setShowQuestBubble(true);
       setShowObjectiveTracker(true);
-      
-      const insideRoomPosition = { x: 0.75, y: 0.42 };
-      setPlayerPos(insideRoomPosition);
-      playerPosRef.current = insideRoomPosition;
+      // Player stays at current position - no teleportation
       
       const loadQuestData = async () => {
         try {

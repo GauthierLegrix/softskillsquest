@@ -365,27 +365,75 @@ export default function GameScreen() {
 
   // Continue interactive quest after returning from dialogue
   useEffect(() => {
-    if (params.continueInteractiveQuest === 'true' && params.objectiveCompleted === '3') {
-      console.log('Continuing interactive quest after dialogue - objective 3 completed');
-      // Advance to objective 4 (leave the room)
+    if (params.continueInteractiveQuest === 'true' && params.advanceToNextObjective === 'true') {
+      console.log('Continuing interactive quest after dialogue');
+      
+      const loadAndContinueQuest = async () => {
+        try {
+          // Get the questId from params or default to active quest
+          const targetQuestId = params.questId as string;
+          
+          const response = await api.get('/quests');
+          const quest = response.data.find((q: any) => q.quest_id === targetQuestId);
+          
+          if (quest) {
+            console.log('Quest data restored:', quest.quest_id);
+            setActiveQuestData(quest);
+            
+            // Find current objective index based on DIALOGUE_CHOICE
+            const dialogueIndex = quest.objectives?.findIndex((obj: any) => obj.type === 'DIALOGUE_CHOICE');
+            if (dialogueIndex !== undefined && dialogueIndex >= 0) {
+              const nextIndex = dialogueIndex + 1;
+              console.log('Advancing to objective index:', nextIndex);
+              setCurrentObjectiveIndex(nextIndex);
+              
+              // Check next objective type
+              const nextObjective = quest.objectives?.[nextIndex];
+              if (nextObjective) {
+                console.log('Next objective type:', nextObjective.type);
+                
+                // If next is LEAVE_ZONE, teleport player inside the zone
+                if (nextObjective.type === 'LEAVE_ZONE' && nextObjective.zone_id) {
+                  const zone = ROOM_ZONES[nextObjective.zone_id];
+                  if (zone) {
+                    const insidePosition = { 
+                      x: (zone.minX + zone.maxX) / 2, 
+                      y: (zone.minY + zone.maxY) / 2 
+                    };
+                    setPlayerPos(insidePosition);
+                    playerPosRef.current = insidePosition;
+                    console.log('Teleported player inside zone for LEAVE_ZONE objective:', insidePosition);
+                  }
+                }
+              }
+            }
+            
+            setShowQuestBubble(true);
+            setShowObjectiveTracker(true);
+          }
+        } catch (error) {
+          console.error('Error loading quest data:', error);
+        }
+      };
+      
+      loadAndContinueQuest();
+    }
+    // Legacy support for old params
+    else if (params.continueInteractiveQuest === 'true' && params.objectiveCompleted === '3') {
+      console.log('Legacy: Continuing Quest 1 after dialogue - objective 3 completed');
       setCurrentObjectiveIndex(3);
       setShowQuestBubble(true);
-      setShowObjectiveTracker(true); // Show the objective tracker
+      setShowObjectiveTracker(true);
       
-      // IMPORTANT: Teleport player INSIDE the meeting room so they can "leave" it
-      // Meeting room zone: x: 0.60-0.95, y: 0.30-0.55
       const insideRoomPosition = { x: 0.75, y: 0.42 };
       setPlayerPos(insideRoomPosition);
       playerPosRef.current = insideRoomPosition;
-      console.log('Teleported player inside meeting room for final objective');
       
-      // Restore the active quest data from the player's current quest
       const loadQuestData = async () => {
         try {
           const response = await api.get('/quests');
           const quest = response.data.find((q: any) => q.quest_id === 'Q001_REUNION_TENDUE');
           if (quest) {
-            console.log('Quest data restored for final objective:', quest.quest_id);
             setActiveQuestData(quest);
           }
         } catch (error) {
@@ -394,7 +442,7 @@ export default function GameScreen() {
       };
       loadQuestData();
     }
-  }, [params.continueInteractiveQuest, params.objectiveCompleted]);
+  }, [params.continueInteractiveQuest, params.advanceToNextObjective, params.questId, params.objectiveCompleted]);
 
   // Challenge detection - Check if a challenge should start when quests are completed
   useEffect(() => {

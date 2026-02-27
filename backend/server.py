@@ -3268,7 +3268,7 @@ async def get_collaborator_details(player_id: str, current_user: dict = Depends(
     # Get quest details
     quest_details = []
     for qp in player.get("quest_progress", []):
-        quest_data = next((q for q in QUESTS if q["quest_id"] == qp["quest_id"]), None)
+        quest_data = next((q for q in ALL_QUESTS if q["quest_id"] == qp["quest_id"]), None)
         if quest_data:
             quest_details.append({
                 "quest_id": qp["quest_id"],
@@ -3283,7 +3283,7 @@ async def get_collaborator_details(player_id: str, current_user: dict = Depends(
     # Get challenge details
     challenge_details = []
     for cp in player.get("challenge_progress", []):
-        challenge_data = next((c for c in CHALLENGES if c["challenge_id"] == cp["challenge_id"]), None)
+        challenge_data = next((c for c in CHALLENGES_DATA if c["challenge_id"] == cp["challenge_id"]), None)
         if challenge_data:
             challenge_details.append({
                 "challenge_id": cp["challenge_id"],

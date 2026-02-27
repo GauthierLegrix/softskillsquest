@@ -372,6 +372,17 @@ export default function GameScreen() {
     if (params.continueInteractiveQuest === 'true' && params.advanceToNextObjective === 'true') {
       console.log('Continuing interactive quest after dialogue');
       
+      // Restore player position if provided
+      if (params.restorePosX && params.restorePosY) {
+        const restoredPos = {
+          x: parseFloat(params.restorePosX),
+          y: parseFloat(params.restorePosY)
+        };
+        console.log('Restoring player position:', restoredPos);
+        setPlayerPos(restoredPos);
+        playerPosRef.current = restoredPos;
+      }
+      
       const loadAndContinueQuest = async () => {
         try {
           // Get the questId from params or default to active quest

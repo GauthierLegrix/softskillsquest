@@ -1464,8 +1464,50 @@ export default function GameScreen() {
                 </TouchableOpacity>
               )}
               
-              {/* Regular chat button - disabled for specific NPCs during Quest 1 */}
+              {/* Listen button for Quest 2 DIALOGUE_CHOICE objective with Sarah */}
               {!isNpcChallengeRelated && (() => {
+                // Check if Quest 2 is active with DIALOGUE_CHOICE objective
+                const isQuest2Active = activeQuestData?.quest_id === 'Q002_DEADLINE_IMPOSSIBLE';
+                const currentObj = activeQuestData?.objectives?.[currentObjectiveIndex];
+                const isDialogueObjective = currentObj?.type === 'DIALOGUE_CHOICE' && currentObj?.target_npc === nearbyNPC.npc_id;
+                
+                if (isQuest2Active && isDialogueObjective) {
+                  return (
+                    <TouchableOpacity 
+                      style={styles.npcBubbleButtonQuest}
+                      onPress={() => {
+                        setHideNpcBubble(true);
+                        // Navigate to quest dialogue
+                        router.push({
+                          pathname: '/quest',
+                          params: { 
+                            questId: activeQuestData.quest_id,
+                            startState: 'S1_INTRO',
+                            fromInteractive: 'true'
+                          }
+                        });
+                      }}
+                    >
+                      <Ionicons name="ear" size={16} color={COLORS.dark} />
+                      <Text style={styles.npcBubbleButtonTextDark}>Écouter</Text>
+                    </TouchableOpacity>
+                  );
+                }
+                return null;
+              })()}
+              
+              {/* Regular chat button - disabled for specific NPCs during active quests */}
+              {!isNpcChallengeRelated && (() => {
+                // Check if Quest 2 has DIALOGUE_CHOICE active for this NPC
+                const isQuest2Active = activeQuestData?.quest_id === 'Q002_DEADLINE_IMPOSSIBLE';
+                const currentObj = activeQuestData?.objectives?.[currentObjectiveIndex];
+                const isDialogueObjective = currentObj?.type === 'DIALOGUE_CHOICE' && currentObj?.target_npc === nearbyNPC.npc_id;
+                
+                // If this NPC has the "Écouter" button, don't show "Discuter"
+                if (isQuest2Active && isDialogueObjective) {
+                  return null;
+                }
+                
                 // Check if Quest 1 is active (in_progress)
                 const quest1Progress = player?.quest_progress?.find((qp: any) => qp.quest_id === 'Q001_REUNION_TENDUE');
                 const isQuest1Active = quest1Progress?.status === 'in_progress' || activeQuestData?.quest_id === 'Q001_REUNION_TENDUE';

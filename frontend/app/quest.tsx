@@ -66,12 +66,16 @@ export default function QuestScreen() {
     questId: string; 
     startState?: string;
     fromInteractive?: string;
+    playerPosX?: string;
+    playerPosY?: string;
   }>();
   
   // Extract params - handle both string and array cases from Expo Router
   const questId = Array.isArray(params.questId) ? params.questId[0] : params.questId;
   const startState = Array.isArray(params.startState) ? params.startState[0] : params.startState;
   const fromInteractive = Array.isArray(params.fromInteractive) ? params.fromInteractive[0] : params.fromInteractive;
+  const playerPosX = Array.isArray(params.playerPosX) ? params.playerPosX[0] : params.playerPosX;
+  const playerPosY = Array.isArray(params.playerPosY) ? params.playerPosY[0] : params.playerPosY;
   
   // Check if we're in interactive mode - direct check, no state needed
   const isInteractiveMode = fromInteractive === 'true';
@@ -80,6 +84,7 @@ export default function QuestScreen() {
   console.log('questId:', questId);
   console.log('startState:', startState);
   console.log('fromInteractive:', fromInteractive);
+  console.log('playerPosX:', playerPosX, 'playerPosY:', playerPosY);
   console.log('isInteractiveMode:', isInteractiveMode);
   console.log('Raw params:', JSON.stringify(params));
   

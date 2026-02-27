@@ -157,19 +157,17 @@ const RadarChart = ({ data, size = 280 }: { data: Record<string, { score: number
 export default function QuizScreen() {
   const router = useRouter();
   const { loadPlayer } = useGameStore();
+  const [showIntro, setShowIntro] = useState(true);
   const [questions, setQuestions] = useState<Question[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showResults, setShowResults] = useState(false);
   const [results, setResults] = useState<any>(null);
   
-  useEffect(() => {
-    loadQuiz();
-  }, []);
-  
   const loadQuiz = async () => {
+    setIsLoading(true);
     try {
       const response = await api.get('/quiz');
       setQuestions(response.data.questions);
@@ -178,6 +176,11 @@ export default function QuizScreen() {
     } finally {
       setIsLoading(false);
     }
+  };
+  
+  const handleStartQuiz = () => {
+    setShowIntro(false);
+    loadQuiz();
   };
   
   const handleAnswer = (choiceId: string) => {

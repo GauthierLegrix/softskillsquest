@@ -5,6 +5,7 @@ Web-compatible mobile RPG game to teach soft skills in a corporate environment. 
 
 ## Core Features (Implemented)
 - JWT Authentication (login/register)
+- **User Roles**: Collaborateur (player) / Responsable RH (manager) - NEW
 - Free-roam movement on office map
 - Quest system with branching dialogues
 - NPC chat powered by OpenAI GPT-4
@@ -16,6 +17,29 @@ Web-compatible mobile RPG game to teach soft skills in a corporate environment. 
 - Badge system
 - **Career progression system** (7 levels)
 - **Interactive Quest System** (map-based objectives)
+- **HR Dashboard** (for RH role) - NEW
+
+## HR Manager (Responsable RH) System - NEW
+### Features
+- **Dashboard**: Overview of all tracked collaborators
+- **Add Collaborators**: By email (must exist in database)
+- **Detailed Stats View**: Full profile, skills, quests, challenges, badges
+- **Notifications**: Real-time alerts when collaborators complete quests/challenges
+- **Comparison**: Compare collaborators' performance
+- **Export**: PDF/Excel reports (TODO)
+
+### Relationship
+- One RH can track multiple collaborators
+- One collaborator has only one RH
+- Automatic assignment (no approval needed)
+
+### API Endpoints
+- `GET /api/rh/dashboard` - List all tracked collaborators
+- `POST /api/rh/add-collaborator` - Add collaborator by email
+- `DELETE /api/rh/collaborator/{id}` - Remove collaborator
+- `GET /api/rh/collaborator/{id}` - Detailed stats
+- `GET /api/rh/compare` - Comparison data
+- `GET /api/rh/notifications` - Recent activity alerts
 
 ## Career System
 ### Levels

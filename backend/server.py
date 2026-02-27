@@ -3301,7 +3301,7 @@ async def get_collaborator_details(player_id: str, current_user: dict = Depends(
     next_level_info = CAREER_LEVELS.get(next_level_id, {}) if next_level_id else None
     
     # Calculate promotion score
-    promotion_score_data = calculate_promotion_score(player, career_level, next_level_id) if next_level_id else None
+    promotion_score_data = calculate_promotion_score(player, next_level_id) if next_level_id else None
     
     # Get NPC relationship details
     relationships_details = []

@@ -196,6 +196,10 @@ export default function GameScreen() {
     questData?: string;
     continueInteractiveQuest?: string;
     objectiveCompleted?: string;
+    advanceToNextObjective?: string;
+    questId?: string;
+    restorePosX?: string;
+    restorePosY?: string;
   }>();
   const { player, npcs, loadNPCs, loadPlayer } = useGameStore();
   

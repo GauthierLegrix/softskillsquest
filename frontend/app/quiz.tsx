@@ -215,7 +215,9 @@ export default function QuizScreen() {
     }
   };
   
-  const handleContinue = () => {
+  const handleContinue = async () => {
+    // Reload player to get updated stats from quiz
+    await loadPlayer();
     router.replace('/game');
   };
   

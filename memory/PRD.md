@@ -136,6 +136,8 @@ quests.tsx → /game (startInteractiveQuest) → game.tsx gère objectifs 1-2
 - [x] **Fix interactive quest completion bug**
 - [x] **Interactive Quest #2** (Le deadline impossible)
 - [x] **Interactive Quest #3** (Le conflit d'équipe) - NEW objectives: CHAT_WITH_NPC, GO_TO_MARKER with trigger_countdown
+- [x] **Bug Fix: Quiz skills added to player stats** - loadPlayer() called after quiz completion
+- [x] **Bug Fix: HUD career progress bar** - now uses promotion.score to match profile page
 
 ### P1 (Next)
 - [ ] Fix Editor Mode (`SyntaxError` in game.tsx) - RECURRING ISSUE

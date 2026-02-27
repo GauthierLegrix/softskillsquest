@@ -1672,6 +1672,16 @@ export default function GameScreen() {
                   return null;
                 }
                 
+                // Check if Quest 3 has special buttons for this NPC
+                const isQuest3Active = activeQuestData?.quest_id === 'Q003_CONFLIT_EQUIPE';
+                const isQuest3ChatNpc = currentObj?.type === 'CHAT_WITH_NPC' && currentObj?.target_npc === nearbyNPC.npc_id;
+                const isQuest3DialogueNpc = currentObj?.type === 'DIALOGUE_CHOICE' && currentObj?.target_npc === nearbyNPC.npc_id && currentObj?.auto_trigger;
+                
+                // If Quest 3 has a special button for this NPC, don't show regular "Discuter"
+                if (isQuest3Active && (isQuest3ChatNpc || isQuest3DialogueNpc)) {
+                  return null;
+                }
+                
                 // Check if Quest 1 is active (in_progress)
                 const quest1Progress = player?.quest_progress?.find((qp: any) => qp.quest_id === 'Q001_REUNION_TENDUE');
                 const isQuest1Active = quest1Progress?.status === 'in_progress' || activeQuestData?.quest_id === 'Q001_REUNION_TENDUE';

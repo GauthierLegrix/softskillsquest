@@ -1407,7 +1407,6 @@ export default function GameScreen() {
           const marker = objective.marker;
           const isGoToMarker = objective.type === 'GO_TO_MARKER';
           const isInteractMarker = objective.type === 'INTERACT_MARKER';
-          const markerColor = marker.color === 'orange' ? '#FF6B00' : COLORS.primary;
           
           if (isGoToMarker || isInteractMarker) {
             return (
@@ -1433,17 +1432,14 @@ export default function GameScreen() {
                 <Animated.View 
                   style={[
                     styles.questMarkerHalo,
-                    { 
-                      transform: [{ scale: markerPulseAnim }],
-                      backgroundColor: markerColor,
-                    }
+                    { transform: [{ scale: markerPulseAnim }] }
                   ]}
                 />
-                <View style={[styles.questMarkerIcon, { backgroundColor: markerColor }]}>
+                <View style={styles.questMarkerIcon}>
                   <Ionicons 
                     name={isGoToMarker ? "location" : "easel"} 
                     size={22} 
-                    color={marker.color === 'orange' ? '#fff' : COLORS.dark} 
+                    color={COLORS.dark} 
                   />
                 </View>
               </TouchableOpacity>

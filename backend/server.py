@@ -3127,6 +3127,366 @@ async def get_player_career_status(current_user: dict = Depends(get_current_user
 async def health():
     return {"status": "healthy"}
 
+# ============== RH (HR) DASHBOARD ENDPOINTS ==============
+
+class AddCollaboratorRequest(BaseModel):
+    email: EmailStr
+
+async def require_rh_role(current_user: dict = Depends(get_current_user)):
+    """Dependency to ensure user is RH"""
+    if current_user.get("role") != "rh":
+        raise HTTPException(status_code=403, detail="Accès réservé aux Responsables RH")
+    return current_user
+
+@api_router.get("/rh/dashboard")
+async def get_rh_dashboard(current_user: dict = Depends(require_rh_role)):
+    """Get RH dashboard with all collaborators they track"""
+    rh_id = current_user["_id"]
+    
+    # Get all players tracked by this RH
+    collaborators = []
+    async for player in db.players.find({"rh_id": rh_id}):
+        # Get user info
+        user = await db.users.find_one({"_id": player["user_id"]})
+        if not user:
+            continue
+            
+        # Calculate completion stats
+        quests_completed = len([q for q in player.get("quest_progress", []) if q.get("status") == "completed"])
+        challenges_completed = len([c for c in player.get("challenge_progress", []) if c.get("status") == "completed"])
+        challenges_failed = len([c for c in player.get("challenge_progress", []) if c.get("status") == "failed"])
+        
+        # Get career info
+        career_level = player.get("career_level", "COLLABORATEUR")
+        career_title = CAREER_SYSTEM.get(career_level, {}).get("title", career_level)
+        
+        # Calculate average skill score
+        stats = player.get("stats", {})
+        avg_skill = sum(stats.values()) / len(stats) if stats else 0
+        
+        collaborators.append({
+            "id": str(player["_id"]),
+            "user_id": player["user_id"],
+            "username": user.get("username", "Inconnu"),
+            "email": user.get("email", ""),
+            "avatar": player.get("selected_avatar", "homme_1"),
+            "level": player.get("level", 1),
+            "xp": player.get("xp", 0),
+            "career_level": career_level,
+            "career_title": career_title,
+            "quests_completed": quests_completed,
+            "challenges_completed": challenges_completed,
+            "challenges_failed": challenges_failed,
+            "avg_skill": round(avg_skill, 1),
+            "stress": player.get("stress", 0),
+            "last_login": player.get("last_login").isoformat() if player.get("last_login") else None,
+            "created_at": player.get("created_at").isoformat() if player.get("created_at") else None
+        })
+    
+    # Sort by last_login (most recent first)
+    collaborators.sort(key=lambda x: x.get("last_login") or "", reverse=True)
+    
+    return {
+        "rh_username": current_user.get("username"),
+        "total_collaborators": len(collaborators),
+        "collaborators": collaborators
+    }
+
+@api_router.post("/rh/add-collaborator")
+async def add_collaborator(request: AddCollaboratorRequest, current_user: dict = Depends(require_rh_role)):
+    """Add a collaborator by email to track"""
+    rh_id = current_user["_id"]
+    
+    # Find user by email
+    user = await db.users.find_one({"email": request.email})
+    if not user:
+        raise HTTPException(status_code=404, detail="Aucun utilisateur trouvé avec cet email")
+    
+    # Check if user is a collaborateur (not another RH)
+    if user.get("role") == "rh":
+        raise HTTPException(status_code=400, detail="Impossible d'ajouter un autre Responsable RH")
+    
+    # Find player profile
+    player = await db.players.find_one({"user_id": user["_id"]})
+    if not player:
+        raise HTTPException(status_code=404, detail="Ce collaborateur n'a pas encore de profil joueur")
+    
+    # Check if already tracked by another RH
+    if player.get("rh_id") and player.get("rh_id") != rh_id:
+        raise HTTPException(status_code=400, detail="Ce collaborateur est déjà suivi par un autre Responsable RH")
+    
+    # Check if already tracked by this RH
+    if player.get("rh_id") == rh_id:
+        raise HTTPException(status_code=400, detail="Vous suivez déjà ce collaborateur")
+    
+    # Update player with RH id
+    await db.players.update_one(
+        {"_id": player["_id"]},
+        {"$set": {"rh_id": rh_id, "updated_at": datetime.utcnow()}}
+    )
+    
+    return {
+        "message": f"Collaborateur {user.get('username')} ajouté avec succès",
+        "collaborator": {
+            "id": str(player["_id"]),
+            "username": user.get("username"),
+            "email": user.get("email")
+        }
+    }
+
+@api_router.delete("/rh/collaborator/{player_id}")
+async def remove_collaborator(player_id: str, current_user: dict = Depends(require_rh_role)):
+    """Remove a collaborator from tracking"""
+    rh_id = current_user["_id"]
+    
+    # Find player
+    player = await db.players.find_one({"_id": player_id, "rh_id": rh_id})
+    if not player:
+        raise HTTPException(status_code=404, detail="Collaborateur non trouvé ou non suivi par vous")
+    
+    # Remove RH tracking
+    await db.players.update_one(
+        {"_id": player_id},
+        {"$set": {"rh_id": None, "updated_at": datetime.utcnow()}}
+    )
+    
+    return {"message": "Collaborateur retiré de votre suivi"}
+
+@api_router.get("/rh/collaborator/{player_id}")
+async def get_collaborator_details(player_id: str, current_user: dict = Depends(require_rh_role)):
+    """Get detailed stats for a specific collaborator"""
+    rh_id = current_user["_id"]
+    
+    # Find player
+    player = await db.players.find_one({"_id": player_id, "rh_id": rh_id})
+    if not player:
+        raise HTTPException(status_code=404, detail="Collaborateur non trouvé ou non suivi par vous")
+    
+    # Get user info
+    user = await db.users.find_one({"_id": player["user_id"]})
+    
+    # Get quest details
+    quest_details = []
+    for qp in player.get("quest_progress", []):
+        quest_data = next((q for q in QUESTS if q["quest_id"] == qp["quest_id"]), None)
+        if quest_data:
+            quest_details.append({
+                "quest_id": qp["quest_id"],
+                "title": quest_data.get("title", qp["quest_id"]),
+                "status": qp.get("status", "not_started"),
+                "choices_made": qp.get("choices_made", []),
+                "started_at": qp.get("started_at").isoformat() if qp.get("started_at") else None,
+                "completed_at": qp.get("completed_at").isoformat() if qp.get("completed_at") else None,
+                "completion_result": qp.get("completion_result", {})
+            })
+    
+    # Get challenge details
+    challenge_details = []
+    for cp in player.get("challenge_progress", []):
+        challenge_data = next((c for c in CHALLENGES if c["challenge_id"] == cp["challenge_id"]), None)
+        if challenge_data:
+            challenge_details.append({
+                "challenge_id": cp["challenge_id"],
+                "title": challenge_data.get("title", cp["challenge_id"]),
+                "status": cp.get("status", "not_started"),
+                "started_at": cp.get("started_at").isoformat() if cp.get("started_at") else None,
+                "completed_at": cp.get("completed_at").isoformat() if cp.get("completed_at") else None,
+                "messages_used": cp.get("messages_used", 0)
+            })
+    
+    # Get career progression info
+    career_level = player.get("career_level", "COLLABORATEUR")
+    career_info = CAREER_SYSTEM.get(career_level, {})
+    next_level_id = career_info.get("next_level")
+    next_level_info = CAREER_SYSTEM.get(next_level_id, {}) if next_level_id else None
+    
+    # Calculate promotion score
+    promotion_score_data = calculate_promotion_score(player, career_level, next_level_id) if next_level_id else None
+    
+    # Get NPC relationship details
+    relationships_details = []
+    for rel in player.get("relationships", []):
+        npc = next((n for n in NPCS if n["npc_id"] == rel["npc_id"]), None)
+        if npc:
+            relationships_details.append({
+                "npc_id": rel["npc_id"],
+                "npc_name": npc.get("name", rel["npc_id"]),
+                "npc_role": npc.get("role", ""),
+                "relationship_score": rel.get("relationship_score", 0),
+                "trust": rel.get("trust", 50),
+                "respect": rel.get("respect", 50),
+                "affinity": rel.get("affinity", 50),
+                "interaction_count": rel.get("interaction_count", 0)
+            })
+    
+    return {
+        "id": str(player["_id"]),
+        "user_id": player["user_id"],
+        "username": user.get("username", "Inconnu") if user else "Inconnu",
+        "email": user.get("email", "") if user else "",
+        "avatar": player.get("selected_avatar", "homme_1"),
+        "avatar_name": player.get("avatar_name", ""),
+        
+        # Progress
+        "level": player.get("level", 1),
+        "xp": player.get("xp", 0),
+        "xp_to_next_level": player.get("xp_to_next_level", 100),
+        "global_xp": player.get("global_xp", 0),
+        
+        # Career
+        "career_level": career_level,
+        "career_title": career_info.get("title", career_level),
+        "next_career_level": next_level_id,
+        "next_career_title": next_level_info.get("title") if next_level_info else None,
+        "promotion_score": promotion_score_data,
+        
+        # Stats
+        "stats": player.get("stats", {}),
+        "reputation": player.get("reputation", {}),
+        "stress": player.get("stress", 0),
+        "stress_history": player.get("stress_history", [])[-10:],  # Last 10 entries
+        
+        # Progress details
+        "quests": quest_details,
+        "challenges": challenge_details,
+        "relationships": relationships_details,
+        
+        # Inventory
+        "inventory": player.get("inventory", []),
+        "badges": player.get("badges", []),
+        
+        # Quiz results
+        "quiz_completed": player.get("quiz_completed", False),
+        "quiz_results": player.get("quiz_results", {}),
+        
+        # Activity
+        "current_day": player.get("current_day", 1),
+        "login_streak": player.get("login_streak", 0),
+        "last_login": player.get("last_login").isoformat() if player.get("last_login") else None,
+        "created_at": player.get("created_at").isoformat() if player.get("created_at") else None,
+        "updated_at": player.get("updated_at").isoformat() if player.get("updated_at") else None
+    }
+
+@api_router.get("/rh/compare")
+async def compare_collaborators(current_user: dict = Depends(require_rh_role)):
+    """Get comparison data for all collaborators"""
+    rh_id = current_user["_id"]
+    
+    collaborators = []
+    async for player in db.players.find({"rh_id": rh_id}):
+        user = await db.users.find_one({"_id": player["user_id"]})
+        if not user:
+            continue
+        
+        stats = player.get("stats", {})
+        quests_completed = len([q for q in player.get("quest_progress", []) if q.get("status") == "completed"])
+        challenges_completed = len([c for c in player.get("challenge_progress", []) if c.get("status") == "completed"])
+        challenges_failed = len([c for c in player.get("challenge_progress", []) if c.get("status") == "failed"])
+        
+        collaborators.append({
+            "id": str(player["_id"]),
+            "username": user.get("username", "Inconnu"),
+            "level": player.get("level", 1),
+            "global_xp": player.get("global_xp", 0),
+            "career_level": player.get("career_level", "COLLABORATEUR"),
+            "stats": stats,
+            "quests_completed": quests_completed,
+            "challenges_completed": challenges_completed,
+            "challenges_failed": challenges_failed,
+            "stress": player.get("stress", 0),
+            "login_streak": player.get("login_streak", 0)
+        })
+    
+    # Calculate averages for comparison
+    if collaborators:
+        avg_level = sum(c["level"] for c in collaborators) / len(collaborators)
+        avg_xp = sum(c["global_xp"] for c in collaborators) / len(collaborators)
+        avg_quests = sum(c["quests_completed"] for c in collaborators) / len(collaborators)
+        avg_stress = sum(c["stress"] for c in collaborators) / len(collaborators)
+        
+        # Average stats
+        stat_keys = list(collaborators[0]["stats"].keys()) if collaborators[0]["stats"] else []
+        avg_stats = {}
+        for key in stat_keys:
+            avg_stats[key] = round(sum(c["stats"].get(key, 0) for c in collaborators) / len(collaborators), 1)
+    else:
+        avg_level = avg_xp = avg_quests = avg_stress = 0
+        avg_stats = {}
+    
+    return {
+        "collaborators": collaborators,
+        "averages": {
+            "level": round(avg_level, 1),
+            "global_xp": round(avg_xp, 0),
+            "quests_completed": round(avg_quests, 1),
+            "stress": round(avg_stress, 1),
+            "stats": avg_stats
+        },
+        "total_collaborators": len(collaborators)
+    }
+
+@api_router.get("/rh/notifications")
+async def get_rh_notifications(current_user: dict = Depends(require_rh_role)):
+    """Get recent activity notifications for RH"""
+    rh_id = current_user["_id"]
+    notifications = []
+    
+    # Get all collaborators
+    async for player in db.players.find({"rh_id": rh_id}):
+        user = await db.users.find_one({"_id": player["user_id"]})
+        username = user.get("username", "Inconnu") if user else "Inconnu"
+        
+        # Check for recently completed quests (last 7 days)
+        for qp in player.get("quest_progress", []):
+            if qp.get("status") == "completed" and qp.get("completed_at"):
+                completed_at = qp["completed_at"]
+                if isinstance(completed_at, datetime) and (datetime.utcnow() - completed_at).days <= 7:
+                    quest_data = next((q for q in QUESTS if q["quest_id"] == qp["quest_id"]), None)
+                    quest_title = quest_data.get("title", qp["quest_id"]) if quest_data else qp["quest_id"]
+                    notifications.append({
+                        "type": "quest_completed",
+                        "player_id": str(player["_id"]),
+                        "username": username,
+                        "message": f'{username} a terminé la quête "{quest_title}"',
+                        "timestamp": completed_at.isoformat(),
+                        "icon": "trophy"
+                    })
+        
+        # Check for recently completed/failed challenges
+        for cp in player.get("challenge_progress", []):
+            if cp.get("completed_at"):
+                completed_at = cp["completed_at"]
+                if isinstance(completed_at, datetime) and (datetime.utcnow() - completed_at).days <= 7:
+                    challenge_data = next((c for c in CHALLENGES if c["challenge_id"] == cp["challenge_id"]), None)
+                    challenge_title = challenge_data.get("title", cp["challenge_id"]) if challenge_data else cp["challenge_id"]
+                    status = cp.get("status", "")
+                    if status == "completed":
+                        notifications.append({
+                            "type": "challenge_completed",
+                            "player_id": str(player["_id"]),
+                            "username": username,
+                            "message": f'{username} a réussi le défi "{challenge_title}"',
+                            "timestamp": completed_at.isoformat(),
+                            "icon": "checkmark-circle"
+                        })
+                    elif status == "failed":
+                        notifications.append({
+                            "type": "challenge_failed",
+                            "player_id": str(player["_id"]),
+                            "username": username,
+                            "message": f'{username} a échoué au défi "{challenge_title}"',
+                            "timestamp": completed_at.isoformat(),
+                            "icon": "close-circle"
+                        })
+    
+    # Sort by timestamp (most recent first)
+    notifications.sort(key=lambda x: x.get("timestamp", ""), reverse=True)
+    
+    return {
+        "notifications": notifications[:50],  # Limit to 50 most recent
+        "total": len(notifications)
+    }
+
 # Include router
 app.include_router(api_router)
 

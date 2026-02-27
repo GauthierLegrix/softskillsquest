@@ -341,4 +341,49 @@ const styles = StyleSheet.create({
     color: COLORS.dark,
     marginLeft: SPACING.sm,
   },
+  roleSection: {
+    marginBottom: SPACING.lg,
+  },
+  roleLabel: {
+    fontFamily: 'Montserrat_600SemiBold',
+    fontSize: FONTS.sizes.md,
+    color: COLORS.textPrimary,
+    marginBottom: SPACING.sm,
+    textAlign: 'center',
+  },
+  roleButtons: {
+    flexDirection: 'row',
+    gap: SPACING.sm,
+  },
+  roleButton: {
+    flex: 1,
+    backgroundColor: COLORS.backgroundLight,
+    borderRadius: 16,
+    padding: SPACING.md,
+    alignItems: 'center',
+    borderWidth: 2,
+    borderColor: '#e0e0e0',
+  },
+  roleButtonActive: {
+    backgroundColor: COLORS.dark,
+    borderColor: COLORS.dark,
+  },
+  roleButtonText: {
+    fontFamily: 'Montserrat_600SemiBold',
+    fontSize: FONTS.sizes.sm,
+    color: COLORS.dark,
+    marginTop: SPACING.xs,
+  },
+  roleButtonTextActive: {
+    color: COLORS.white,
+  },
+  roleDescription: {
+    fontFamily: 'Montserrat_400Regular',
+    fontSize: 11,
+    color: COLORS.textSecondary,
+    marginTop: 2,
+  },
+  roleDescriptionActive: {
+    color: 'rgba(255,255,255,0.7)',
+  },
 });

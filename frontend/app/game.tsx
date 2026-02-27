@@ -1598,6 +1598,68 @@ export default function GameScreen() {
                 return null;
               })()}
               
+              {/* Yellow chat button for Quest 3 CHAT_WITH_NPC objective with Emma */}
+              {!isNpcChallengeRelated && (() => {
+                const isQuest3Active = activeQuestData?.quest_id === 'Q003_CONFLIT_EQUIPE';
+                const currentObj = activeQuestData?.objectives?.[currentObjectiveIndex];
+                const isChatObjective = currentObj?.type === 'CHAT_WITH_NPC' && currentObj?.target_npc === nearbyNPC.npc_id;
+                
+                if (isQuest3Active && isChatObjective) {
+                  const minMessages = currentObj.min_messages || 3;
+                  const remaining = Math.max(0, minMessages - chatMessageCount);
+                  return (
+                    <TouchableOpacity 
+                      style={styles.npcBubbleButtonQuest}
+                      onPress={() => {
+                        setHideNpcBubble(true);
+                        handleStartChat(nearbyNPC);
+                      }}
+                    >
+                      <Ionicons name="chatbubbles" size={16} color={COLORS.dark} />
+                      <Text style={styles.npcBubbleButtonTextDark}>
+                        {remaining > 0 ? `Discuter (${remaining})` : 'Discuter'}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                }
+                return null;
+              })()}
+              
+              {/* Yellow dialogue button for Quest 3 DIALOGUE_CHOICE with Lucas (auto_trigger) */}
+              {!isNpcChallengeRelated && (() => {
+                const isQuest3Active = activeQuestData?.quest_id === 'Q003_CONFLIT_EQUIPE';
+                const currentObj = activeQuestData?.objectives?.[currentObjectiveIndex];
+                const isDialogueObjective = currentObj?.type === 'DIALOGUE_CHOICE' && 
+                                            currentObj?.target_npc === nearbyNPC.npc_id &&
+                                            currentObj?.auto_trigger;
+                
+                if (isQuest3Active && isDialogueObjective) {
+                  return (
+                    <TouchableOpacity 
+                      style={styles.npcBubbleButtonQuest}
+                      onPress={() => {
+                        setHideNpcBubble(true);
+                        // Navigate to quest dialogue with player position
+                        router.push({
+                          pathname: '/quest',
+                          params: { 
+                            questId: activeQuestData.quest_id,
+                            startState: 'S1_INTRO',
+                            fromInteractive: 'true',
+                            playerPosX: String(playerPosRef.current.x),
+                            playerPosY: String(playerPosRef.current.y)
+                          }
+                        });
+                      }}
+                    >
+                      <Ionicons name="ear" size={16} color={COLORS.dark} />
+                      <Text style={styles.npcBubbleButtonTextDark}>Écouter</Text>
+                    </TouchableOpacity>
+                  );
+                }
+                return null;
+              })()}
+              
               {/* Regular chat button - disabled for specific NPCs during active quests */}
               {!isNpcChallengeRelated && (() => {
                 // Check if Quest 2 has DIALOGUE_CHOICE active for this NPC

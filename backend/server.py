@@ -1031,7 +1031,7 @@ QUEST_003 = {
             "type": "DIALOGUE_CHOICE", 
             "target_npc": "NPC_LUCAS_DISCRET", 
             "text": "Lucas t'interpelle.",
-            "auto_trigger": true
+            "auto_trigger": True
         },
         {
             "id": "OBJ_4", 

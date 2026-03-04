@@ -31,30 +31,30 @@ export default function WelcomeScreen() {
       {/* Description */}
       <View style={styles.descriptionContainer}>
         <Text style={styles.description}>
-          Développe tes compétences relationnelles dans un RPG immersif
+          Un serious game pour développer tes soft skills
         </Text>
         
         {/* Features */}
         <View style={styles.features}>
           <View style={styles.featureItem}>
             <View style={[styles.featureIcon, { backgroundColor: COLORS.blue + '20' }]}>
-              <Ionicons name="business" size={24} color={COLORS.blue} />
+              <Ionicons name="flag" size={22} color={COLORS.blue} />
             </View>
-            <Text style={styles.featureText}>Explore un bureau virtuel</Text>
+            <Text style={styles.featureText}>Fais face à des quêtes et défis</Text>
           </View>
           
           <View style={styles.featureItem}>
             <View style={[styles.featureIcon, { backgroundColor: COLORS.green + '20' }]}>
-              <Ionicons name="people" size={24} color={COLORS.green} />
+              <Ionicons name="trophy" size={22} color={COLORS.green} />
             </View>
-            <Text style={styles.featureText}>Interagis avec tes collègues</Text>
+            <Text style={styles.featureText}>Fais évoluer ta carrière</Text>
           </View>
           
           <View style={styles.featureItem}>
             <View style={[styles.featureIcon, { backgroundColor: COLORS.orange + '20' }]}>
-              <Ionicons name="trending-up" size={24} color={COLORS.orange} />
+              <Ionicons name="sparkles" size={22} color={COLORS.orange} />
             </View>
-            <Text style={styles.featureText}>Fais évoluer ta carrière</Text>
+            <Text style={styles.featureText}>Améliore tes compétences pro</Text>
           </View>
         </View>
       </View>
@@ -72,7 +72,7 @@ export default function WelcomeScreen() {
       {/* Footer */}
       <View style={styles.footer}>
         <Text style={styles.footerText}>
-          Apprends en jouant. Progresse en pratiquant.
+          Progresser et se former en jouant
         </Text>
       </View>
     </View>
@@ -91,8 +91,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   logo: {
-    width: 200,
-    height: 200,
+    width: 120,
+    height: 120,
   },
   descriptionContainer: {
     flex: 1,
@@ -117,8 +117,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: SPACING.md,
   },
   featureIcon: {
-    width: 48,
-    height: 48,
+    width: 44,
+    height: 44,
     borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
   },
   featureText: {
     fontFamily: 'Montserrat_500Medium',
-    fontSize: 15,
+    fontSize: 13,
     color: COLORS.textPrimary,
     flex: 1,
   },

@@ -10,11 +10,26 @@ import {
   ScrollView,
   ActivityIndicator,
   Image,
+  Modal,
+  FlatList,
 } from 'react-native';
 import { useRouter, Link } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useGameStore } from '../../src/store/gameStore';
 import { COLORS, SPACING, FONTS } from '../../src/theme/colors';
+
+const SECTORS = [
+  'Finance & Stratégie',
+  'Technologie & Innovation',
+  'Industrie & Production',
+  'Commerce & Distribution',
+  'Médias & Communication',
+  'Conseil & Services professionnels',
+  'Santé & Recherche',
+  'Logistique & Transport',
+  'Énergie & Environnement',
+  'Luxe & Création',
+];
 
 export default function RegisterScreen() {
   const router = useRouter();
@@ -22,20 +37,16 @@ export default function RegisterScreen() {
   const [email, setEmail] = useState('');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const [selectedRole, setSelectedRole] = useState<'collaborateur' | 'rh'>('collaborateur');
+  const [selectedSector, setSelectedSector] = useState('');
+  const [showSectorModal, setShowSectorModal] = useState(false);
 
   const handleRegister = async () => {
-    if (!email || !username || !password || !confirmPassword) {
+    if (!email || !username || !password) {
       setError('Veuillez remplir tous les champs');
-      return;
-    }
-
-    if (password !== confirmPassword) {
-      setError('Les mots de passe ne correspondent pas');
       return;
     }
 
@@ -81,12 +92,11 @@ export default function RegisterScreen() {
               resizeMode="contain"
             />
             <Text style={styles.title}>Inscription</Text>
-            <Text style={styles.subtitle}>Crée ton compte et commence l'aventure</Text>
+            <Text style={styles.subtitle}>Commence l'aventure</Text>
           </View>
 
           {/* Role Selection */}
           <View style={styles.roleSection}>
-            <Text style={styles.roleLabel}>Je suis :</Text>
             <View style={styles.roleButtons}>
               <TouchableOpacity
                 style={[
@@ -95,11 +105,6 @@ export default function RegisterScreen() {
                 ]}
                 onPress={() => setSelectedRole('collaborateur')}
               >
-                <Ionicons 
-                  name="person" 
-                  size={24} 
-                  color={selectedRole === 'collaborateur' ? COLORS.white : COLORS.dark} 
-                />
                 <Text style={[
                   styles.roleButtonText,
                   selectedRole === 'collaborateur' && styles.roleButtonTextActive
@@ -117,11 +122,6 @@ export default function RegisterScreen() {
                 ]}
                 onPress={() => setSelectedRole('rh')}
               >
-                <Ionicons 
-                  name="briefcase" 
-                  size={24} 
-                  color={selectedRole === 'rh' ? COLORS.white : COLORS.dark} 
-                />
                 <Text style={[
                   styles.roleButtonText,
                   selectedRole === 'rh' && styles.roleButtonTextActive
@@ -132,6 +132,20 @@ export default function RegisterScreen() {
                 ]}>Suivre mes équipes</Text>
               </TouchableOpacity>
             </View>
+            
+            {/* Sector Dropdown */}
+            <TouchableOpacity 
+              style={styles.sectorDropdown}
+              onPress={() => setShowSectorModal(true)}
+            >
+              <Text style={[
+                styles.sectorDropdownText,
+                !selectedSector && styles.sectorDropdownPlaceholder
+              ]}>
+                {selectedSector || "Quel secteur d'entreprise ?"}
+              </Text>
+              <Ionicons name="chevron-down" size={20} color={COLORS.textSecondary} />
+            </TouchableOpacity>
           </View>
 
           {/* Register Form */}
@@ -191,18 +205,6 @@ export default function RegisterScreen() {
               </TouchableOpacity>
             </View>
 
-            <View style={styles.inputContainer}>
-              <Ionicons name="lock-closed" size={20} color={COLORS.dark} style={styles.inputIcon} />
-              <TextInput
-                style={styles.input}
-                placeholder="Confirmer le mot de passe"
-                placeholderTextColor={COLORS.textSecondary}
-                value={confirmPassword}
-                onChangeText={setConfirmPassword}
-                secureTextEntry={!showPassword}
-              />
-            </View>
-
             <TouchableOpacity
               style={[styles.registerButton, isLoading && styles.registerButtonDisabled]}
               onPress={handleRegister}
@@ -229,6 +231,49 @@ export default function RegisterScreen() {
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
+      
+      {/* Sector Selection Modal */}
+      <Modal
+        visible={showSectorModal}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setShowSectorModal(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalTitle}>Secteur d'entreprise</Text>
+              <TouchableOpacity onPress={() => setShowSectorModal(false)}>
+                <Ionicons name="close" size={24} color={COLORS.dark} />
+              </TouchableOpacity>
+            </View>
+            <FlatList
+              data={SECTORS}
+              keyExtractor={(item) => item}
+              renderItem={({ item }) => (
+                <TouchableOpacity
+                  style={[
+                    styles.sectorItem,
+                    selectedSector === item && styles.sectorItemActive
+                  ]}
+                  onPress={() => {
+                    setSelectedSector(item);
+                    setShowSectorModal(false);
+                  }}
+                >
+                  <Text style={[
+                    styles.sectorItemText,
+                    selectedSector === item && styles.sectorItemTextActive
+                  ]}>{item}</Text>
+                  {selectedSector === item && (
+                    <Ionicons name="checkmark" size={20} color={COLORS.primary} />
+                  )}
+                </TouchableOpacity>
+              )}
+            />
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -344,13 +389,6 @@ const styles = StyleSheet.create({
   roleSection: {
     marginBottom: SPACING.lg,
   },
-  roleLabel: {
-    fontFamily: 'Montserrat_600SemiBold',
-    fontSize: FONTS.sizes.md,
-    color: COLORS.textPrimary,
-    marginBottom: SPACING.sm,
-    textAlign: 'center',
-  },
   roleButtons: {
     flexDirection: 'row',
     gap: SPACING.sm,
@@ -372,7 +410,6 @@ const styles = StyleSheet.create({
     fontFamily: 'Montserrat_600SemiBold',
     fontSize: FONTS.sizes.sm,
     color: COLORS.dark,
-    marginTop: SPACING.xs,
   },
   roleButtonTextActive: {
     color: COLORS.white,
@@ -385,5 +422,69 @@ const styles = StyleSheet.create({
   },
   roleDescriptionActive: {
     color: 'rgba(255,255,255,0.7)',
+  },
+  sectorDropdown: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: COLORS.backgroundLight,
+    borderRadius: 16,
+    padding: SPACING.md,
+    marginTop: SPACING.md,
+    borderWidth: 1,
+    borderColor: '#e0e0e0',
+  },
+  sectorDropdownText: {
+    fontFamily: 'Montserrat_500Medium',
+    fontSize: FONTS.sizes.md,
+    color: COLORS.textPrimary,
+  },
+  sectorDropdownPlaceholder: {
+    color: COLORS.textSecondary,
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    justifyContent: 'flex-end',
+  },
+  modalContent: {
+    backgroundColor: COLORS.white,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    padding: SPACING.lg,
+    maxHeight: '70%',
+  },
+  modalHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: SPACING.md,
+  },
+  modalTitle: {
+    fontFamily: 'Montserrat_700Bold',
+    fontSize: FONTS.sizes.lg,
+    color: COLORS.dark,
+  },
+  sectorItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: SPACING.md,
+    borderBottomWidth: 1,
+    borderBottomColor: '#f0f0f0',
+  },
+  sectorItemActive: {
+    backgroundColor: 'rgba(255, 107, 0, 0.08)',
+    marginHorizontal: -SPACING.lg,
+    paddingHorizontal: SPACING.lg,
+  },
+  sectorItemText: {
+    fontFamily: 'Montserrat_500Medium',
+    fontSize: FONTS.sizes.md,
+    color: COLORS.dark,
+  },
+  sectorItemTextActive: {
+    color: COLORS.primary,
+    fontFamily: 'Montserrat_600SemiBold',
   },
 });
